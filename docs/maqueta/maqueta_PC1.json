@@ -1,0 +1,684 @@
+{
+ "maqueta": {
+  "id": "MAQ-PC1",
+  "version": "0.1",
+  "fecha": "2026-11-18",
+  "descripcion": "Maqueta digital estructural del portátil PC1. Descomposición jerárquica activo, sistema, equipo y componente con un identificador único por elemento, atributos, documentación, tags vinculados y configuración as-built.",
+  "fuentes": [
+   {
+    "id": "DOC-01",
+    "titulo": "Lenovo PSREF IdeaPad Slim 3 15IRH10",
+    "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRH10/IdeaPad_Slim_3_15IRH10_Spec.PDF"
+   },
+   {
+    "id": "DOC-02",
+    "titulo": "Intel Core i7-13620H, ficha de producto",
+    "url": "https://www.intel.com/content/www/us/en/products/sku/232130.html"
+   },
+   {
+    "id": "DOC-03",
+    "titulo": "Evidencias de la Fase 0 (lectura de sensores y actuadores)",
+    "url": "docs/fase0_sensores_extra.txt, docs/fase0_prueba_caso_c.txt, docs/fase0_diagnostico_admin_2.txt"
+   },
+   {
+    "id": "DOC-04",
+    "titulo": "Concepto de operación (CONOPS) v0.2",
+    "url": "docs/CONOPS_Gemelo_Termico_Caride_Alex.docx"
+   }
+  ]
+ },
+ "elementos": [
+  {
+   "id": "PC1",
+   "padre": null,
+   "nivel": "activo",
+   "nombre": "Portátil Lenovo IdeaPad Slim 3 15IRH10",
+   "atributos": {
+    "fabricante": "Lenovo",
+    "modelo": "83K1",
+    "familia": "IdeaPad Slim 3 15IRH10",
+    "numero_serie": "PF5BV25F",
+    "peso": "1,59 kg (versión de 50 Wh e IPS)",
+    "entorno": "funcionamiento de 5 a 35 °C"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.PRO",
+   "padre": "PC1",
+   "nivel": "sistema",
+   "nombre": "Sistema de procesamiento",
+   "atributos": {},
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": []
+  },
+  {
+   "id": "PC1.CPU",
+   "padre": "PC1.PRO",
+   "nivel": "equipo",
+   "nombre": "Paquete del procesador",
+   "atributos": {
+    "fabricante": "Intel",
+    "modelo": "Core i7-13620H",
+    "nucleos": "6 de rendimiento y 4 de eficiencia, 16 hilos",
+    "frecuencia_max": "4,9 GHz (P) y 3,6 GHz (E)",
+    "cache": "24 MB",
+    "potencia_base": "45 W",
+    "potencia_turbo_max": "115 W",
+    "tjmax": "100 °C",
+    "potencia_sostenida_observada": "unos 22 W en el modo actual del fabricante"
+   },
+   "sensor": "sí",
+   "actuador": "sí (real)",
+   "tags": [
+    "PC1.CPU.temperature",
+    "PC1.CPU.temperature.max",
+    "PC1.CPU.tjmax.distance",
+    "PC1.CPU.power",
+    "PC1.CPU.load",
+    "PC1.CPU.clock.pcore",
+    "PC1.CPU.powerlimit.command",
+    "PC1.CPU.powerlimit.command.feedback",
+    "PC1.CPU.cores.temperature"
+   ],
+   "documentos": [
+    "DOC-01",
+    "DOC-02",
+    "DOC-03"
+   ]
+  },
+  {
+   "id": "PC1.CPU.PCORE",
+   "padre": "PC1.CPU",
+   "nivel": "componente",
+   "nombre": "Núcleos de rendimiento (6)",
+   "atributos": {
+    "cantidad": "6",
+    "frecuencia_max": "4,9 GHz"
+   },
+   "sensor": "sí (por núcleo)",
+   "actuador": "no",
+   "tags": [
+    "PC1.CPU.PCOREn.temperature (n de 1 a 6, opcional)"
+   ],
+   "documentos": [
+    "DOC-02"
+   ]
+  },
+  {
+   "id": "PC1.CPU.ECORE",
+   "padre": "PC1.CPU",
+   "nivel": "componente",
+   "nombre": "Núcleos de eficiencia (4)",
+   "atributos": {
+    "cantidad": "4",
+    "frecuencia_max": "3,6 GHz"
+   },
+   "sensor": "sí (por núcleo)",
+   "actuador": "no",
+   "tags": [
+    "PC1.CPU.ECOREn.temperature (n de 1 a 4, opcional)"
+   ],
+   "documentos": [
+    "DOC-02"
+   ]
+  },
+  {
+   "id": "PC1.GPU",
+   "padre": "PC1.CPU",
+   "nivel": "componente",
+   "nombre": "Gráfica integrada Intel UHD",
+   "atributos": {
+    "memoria": "compartida con el sistema",
+    "driver": "32.0.101.7076"
+   },
+   "sensor": "solo carga",
+   "actuador": "no",
+   "tags": [
+    "PC1.GPU.load"
+   ],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.PCH",
+   "padre": "PC1.CPU",
+   "nivel": "componente",
+   "nombre": "Chipset integrado en el encapsulado (plataforma SoC)",
+   "atributos": {},
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.VRM",
+   "padre": "PC1.PRO",
+   "nivel": "equipo",
+   "nombre": "Reguladores de tensión de la placa",
+   "atributos": {
+    "nota": "alimentan el procesador, disipan parte de su potencia"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": []
+  },
+  {
+   "id": "PC1.MEM",
+   "padre": "PC1",
+   "nivel": "sistema",
+   "nombre": "Sistema de memoria",
+   "atributos": {
+    "configuracion": "doble canal, DDR5-5600 funcionando a 4800 por limitación de la plataforma"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.RAM1",
+   "padre": "PC1.MEM",
+   "nivel": "equipo",
+   "nombre": "Módulo de memoria soldado",
+   "atributos": {
+    "fabricante": "Kingston",
+    "modelo": "LV56S46BS6HA-8KM",
+    "capacidad": "8 GB",
+    "ubicacion": "Controller0-ChannelA"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.RAM2",
+   "padre": "PC1.MEM",
+   "nivel": "equipo",
+   "nombre": "Módulo de memoria SODIMM (sustituible)",
+   "atributos": {
+    "fabricante": "Micron Technology",
+    "modelo": "MTC4C10163S1SC56BD1",
+    "numero_serie": "4A7C17F8",
+    "capacidad": "8 GB",
+    "limite_alto": "55 °C",
+    "limite_critico": "85 °C"
+   },
+   "sensor": "sí",
+   "actuador": "no",
+   "tags": [
+    "PC1.RAM2.temperature"
+   ],
+   "documentos": [
+    "DOC-03"
+   ]
+  },
+  {
+   "id": "PC1.ALM",
+   "padre": "PC1",
+   "nivel": "sistema",
+   "nombre": "Sistema de almacenamiento",
+   "atributos": {
+    "ranuras": "2 x M.2 2242 PCIe 4.0 x4"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.SSD1",
+   "padre": "PC1.ALM",
+   "nivel": "equipo",
+   "nombre": "Unidad SSD NVMe",
+   "atributos": {
+    "fabricante": "Micron",
+    "modelo": "MTFDKCD1T0QGN-1BN1AABLA",
+    "capacidad": "1 TB",
+    "firmware": "1002V8LN",
+    "interfaz": "NVMe PCIe 4.0 x4, M.2 2242",
+    "temperatura_aviso": "85 °C",
+    "temperatura_critica": "87 °C"
+   },
+   "sensor": "sí",
+   "actuador": "no",
+   "tags": [
+    "PC1.SSD1.temperature"
+   ],
+   "documentos": [
+    "DOC-01",
+    "DOC-03"
+   ]
+  },
+  {
+   "id": "PC1.SSD2",
+   "padre": "PC1.ALM",
+   "nivel": "equipo",
+   "nombre": "Segunda ranura M.2 (vacía)",
+   "atributos": {
+    "estado": "libre"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.REF",
+   "padre": "PC1",
+   "nivel": "sistema",
+   "nombre": "Sistema de refrigeración",
+   "atributos": {
+    "control": "curva propia del controlador embebido, no modificable por software"
+   },
+   "sensor": "parcial",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-03"
+   ]
+  },
+  {
+   "id": "PC1.EC",
+   "padre": "PC1.REF",
+   "nivel": "equipo",
+   "nombre": "Controlador embebido de Lenovo",
+   "atributos": {
+    "firmware": "1.21"
+   },
+   "sensor": "no",
+   "actuador": "no (solo lectura de RPM)",
+   "tags": [],
+   "documentos": [
+    "DOC-03"
+   ]
+  },
+  {
+   "id": "PC1.FAN1",
+   "padre": "PC1.REF",
+   "nivel": "equipo",
+   "nombre": "Ventilador 1",
+   "atributos": {
+    "rango": "1900 a 5400 RPM",
+    "origen_lectura": "WMI de Lenovo, identificador 0x04030001"
+   },
+   "sensor": "sí",
+   "actuador": "solo simulado",
+   "tags": [
+    "PC1.FAN1.rpm",
+    "SIM.PC1.FAN1.command"
+   ],
+   "documentos": [
+    "DOC-03"
+   ]
+  },
+  {
+   "id": "PC1.FAN2",
+   "padre": "PC1.REF",
+   "nivel": "equipo",
+   "nombre": "Ventilador 2",
+   "atributos": {
+    "rango": "1900 a 5400 RPM",
+    "nota": "el identificador de lectura devuelve 0"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-03"
+   ]
+  },
+  {
+   "id": "PC1.HSK",
+   "padre": "PC1.REF",
+   "nivel": "equipo",
+   "nombre": "Disipador y heatpipes",
+   "atributos": {
+    "nota": "sin documentación pública del número de heatpipes"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": []
+  },
+  {
+   "id": "PC1.ENE",
+   "padre": "PC1",
+   "nivel": "sistema",
+   "nombre": "Sistema de energía",
+   "atributos": {},
+   "sensor": "parcial",
+   "actuador": "no",
+   "tags": [],
+   "documentos": []
+  },
+  {
+   "id": "PC1.BAT",
+   "padre": "PC1.ENE",
+   "nivel": "equipo",
+   "nombre": "Batería de litio",
+   "atributos": {
+    "modelo": "L24N3PK2",
+    "capacidad_diseno": "50 Wh",
+    "capacidad_plena": "49,87 Wh",
+    "ciclos": "110",
+    "carga_minima": "no cargar por debajo de 10 °C"
+   },
+   "sensor": "sí (sin temperatura)",
+   "actuador": "no",
+   "tags": [
+    "PC1.BAT.voltage",
+    "PC1.BAT.current",
+    "PC1.BAT.power"
+   ],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.ADP",
+   "padre": "PC1.ENE",
+   "nivel": "equipo",
+   "nombre": "Adaptador de corriente",
+   "atributos": {
+    "potencia": "65 W",
+    "conector": "clavija redonda, también admite USB-C PD de 45 a 65 W"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.POWER",
+   "padre": "PC1.ENE",
+   "nivel": "equipo",
+   "nombre": "Gestión de energía de Windows",
+   "atributos": {
+    "plan": "Equilibrado",
+    "modo_efectivo_observado": "Máxima eficiencia",
+    "limite_procesador_fabrica": "100 % con cargador y con batería"
+   },
+   "sensor": "sí",
+   "actuador": "sí (real, límite del procesador)",
+   "tags": [
+    "PC1.POWER.source",
+    "PC1.POWER.mode"
+   ],
+   "documentos": [
+    "DOC-03"
+   ]
+  },
+  {
+   "id": "PC1.COM",
+   "padre": "PC1",
+   "nivel": "sistema",
+   "nombre": "Comunicaciones",
+   "atributos": {},
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": []
+  },
+  {
+   "id": "PC1.WLAN",
+   "padre": "PC1.COM",
+   "nivel": "equipo",
+   "nombre": "Tarjeta Wi-Fi 6 y Bluetooth",
+   "atributos": {
+    "fabricante": "Realtek",
+    "modelo": "RTL8852BE",
+    "formato": "M.2",
+    "driver": "6001.15.123.353"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.IHM",
+   "padre": "PC1",
+   "nivel": "sistema",
+   "nombre": "Interfaz física",
+   "atributos": {},
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": []
+  },
+  {
+   "id": "PC1.LCD",
+   "padre": "PC1.IHM",
+   "nivel": "equipo",
+   "nombre": "Pantalla",
+   "atributos": {
+    "panel": "LEN 9194 (LEN153WUXGA)",
+    "tipo": "IPS 15,3 pulgadas, 1920x1200, 300 nits, 60 Hz"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.CHA",
+   "padre": "PC1",
+   "nivel": "sistema",
+   "nombre": "Chasis",
+   "atributos": {
+    "material": "base de PC-ABS, tapa de aluminio o PC-ABS según versión (por confirmar en la unidad)"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-01"
+   ]
+  },
+  {
+   "id": "PC1.SW",
+   "padre": "PC1",
+   "nivel": "sistema",
+   "nombre": "Firmware y software de control",
+   "atributos": {},
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": []
+  },
+  {
+   "id": "PC1.SW.BIOS",
+   "padre": "PC1.SW",
+   "nivel": "componente",
+   "nombre": "BIOS",
+   "atributos": {
+    "version": "QDCN21WW",
+    "fecha": "2024-12-02"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": []
+  },
+  {
+   "id": "PC1.SW.IPF",
+   "padre": "PC1.SW",
+   "nivel": "componente",
+   "nombre": "Intel Innovation Platform Framework",
+   "atributos": {
+    "version": "2.2.10000.20",
+    "funcion": "gestión térmica y de potencia de la plataforma"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": []
+  },
+  {
+   "id": "PC1.SW.OS",
+   "padre": "PC1.SW",
+   "nivel": "componente",
+   "nombre": "Windows 11 Home",
+   "atributos": {
+    "version": "10.0.26300",
+    "instalacion": "2025-11-28"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": []
+  },
+  {
+   "id": "PC1.SW.LHM",
+   "padre": "PC1.SW",
+   "nivel": "componente",
+   "nombre": "LibreHardwareMonitor",
+   "atributos": {
+    "version": "0.9.6",
+    "ruta": "tools/LibreHardwareMonitor-0.9.6"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-03"
+   ]
+  },
+  {
+   "id": "PC1.SW.PAWNIO",
+   "padre": "PC1.SW",
+   "nivel": "componente",
+   "nombre": "Controlador PawnIO",
+   "atributos": {
+    "version": "2.2.0",
+    "instalacion": "2026-11-11"
+   },
+   "sensor": "no",
+   "actuador": "no",
+   "tags": [],
+   "documentos": [
+    "DOC-03"
+   ]
+  }
+ ],
+ "relaciones_termicas": [
+  {
+   "desde": "PC1.CPU",
+   "hasta": "PC1.HSK",
+   "tipo": "conducción",
+   "estado": "documentado por diseño"
+  },
+  {
+   "desde": "PC1.VRM",
+   "hasta": "PC1.HSK",
+   "tipo": "conducción",
+   "estado": "supuesto"
+  },
+  {
+   "desde": "PC1.HSK",
+   "hasta": "PC1.FAN1",
+   "tipo": "convección forzada",
+   "estado": "documentado por diseño"
+  },
+  {
+   "desde": "PC1.HSK",
+   "hasta": "PC1.FAN2",
+   "tipo": "convección forzada",
+   "estado": "supuesto"
+  },
+  {
+   "desde": "PC1.SSD1",
+   "hasta": "PC1.CHA",
+   "tipo": "conducción y aire interior",
+   "estado": "supuesto"
+  },
+  {
+   "desde": "PC1.RAM1",
+   "hasta": "PC1.CHA",
+   "tipo": "conducción y aire interior",
+   "estado": "supuesto"
+  },
+  {
+   "desde": "PC1.RAM2",
+   "hasta": "PC1.CHA",
+   "tipo": "conducción y aire interior",
+   "estado": "supuesto"
+  },
+  {
+   "desde": "PC1.WLAN",
+   "hasta": "PC1.CHA",
+   "tipo": "conducción y aire interior",
+   "estado": "supuesto"
+  },
+  {
+   "desde": "PC1.BAT",
+   "hasta": "PC1.CHA",
+   "tipo": "conducción",
+   "estado": "supuesto"
+  }
+ ],
+ "historial": [
+  {
+   "fecha": "2025-11-28",
+   "elemento": "PC1.SW.OS",
+   "evento": "Instalación de Windows 11 Home registrada por el sistema"
+  },
+  {
+   "fecha": "2026-11-11",
+   "elemento": "PC1.SW.LHM",
+   "evento": "Instalación de LibreHardwareMonitor 0.9.6 (Fase 0)"
+  },
+  {
+   "fecha": "2026-11-11",
+   "elemento": "PC1.SW.PAWNIO",
+   "evento": "Instalación del controlador PawnIO 2.2.0 (Fase 0)"
+  },
+  {
+   "fecha": "2026-11-11",
+   "elemento": "PC1.POWER",
+   "evento": "Pruebas del límite del procesador al 60 %, restituido al 100 % de fábrica"
+  },
+  {
+   "fecha": "2026-11-18",
+   "elemento": "PC1",
+   "evento": "Primera configuración as-built registrada en esta maqueta"
+  },
+  {
+   "fecha": null,
+   "elemento": "PC1.HSK",
+   "evento": "Limpieza del disipador o cambio de pasta térmica, sin registro previo"
+  },
+  {
+   "fecha": "2026-11-25",
+   "elemento": "PC1.CPU",
+   "evento": "Se lee la temperatura de cada núcleo (PC1.CPU.cores.temperature, P1 a P6 y E1 a E4). Sin cambio físico"
+  }
+ ]
+}

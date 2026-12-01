@@ -1,0 +1,59 @@
+{
+ "csv": "data\\ensayos\\carga_larga_20261118_1619.csv",
+ "muestras": 881,
+ "duracion_s": 959.515822,
+ "cargador_todo_el_ensayo": true,
+ "modos": [
+  "eficiencia"
+ ],
+ "carga": {
+  "Tmax_paquete": 72.0,
+  "Tmax_nucleo": 72.0,
+  "dist_min_tjmax": 28.0,
+  "P_media": 21.46266666666667,
+  "P_ultimos_60s": 21.684666666666665,
+  "P_max": 25.07,
+  "f_media": 3217.9066666666668,
+  "rpm_max": 4000.0,
+  "T_ssd_max": 55.0,
+  "T_ram_max": 44.0,
+  "T_final": 66.0,
+  "carga_media": 99.85219047619047
+ },
+ "validacion_modelo_caso_c": {
+  "rmse_simulacion_libre": 1.665221382163085,
+  "mae_modelo": 2.1065724340976266,
+  "mae_persistencia": 1.8731155778894473,
+  "mae_lineal": 4.515772782719771,
+  "n": 796,
+  "p95_modelo": 8.898925085048473,
+  "n_transitorios": 156,
+  "mae_modelo_transitorios": 5.294679213158198,
+  "mae_persistencia_transitorios": 6.519230769230769,
+  "mae_lineal_transitorios": 9.850373380055931,
+  "mae_modelo_estable": 1.3294714067016122,
+  "mae_persistencia_estable": 0.740625
+ },
+ "recalibrado": {
+  "Cj": 6.092096702321247,
+  "Rjh": 1.002797482043471,
+  "Ch": 241.1236662269556,
+  "Rha_2600": 0.6904088840659529,
+  "Ta": 33.812349194612096,
+  "rmse": 1.1701488232018586,
+  "tau_disipador_s": 408.27212667512515,
+  "Rtot_carga": 1.5159910999968749,
+  "rmse_inverso_caso_c": 2.5862641675129407,
+  "pred_mae_modelo": 1.9100858037202169,
+  "pred_mae_persistencia": 1.8731155778894473,
+  "pred_mae_lineal": 4.515772782719771,
+  "pred_n": 796,
+  "pred_p95_modelo": 9.263344873495129,
+  "pred_n_transitorios": 156,
+  "pred_mae_modelo_transitorios": 5.266128374244279,
+  "pred_mae_persistencia_transitorios": 6.519230769230769,
+  "pred_mae_lineal_transitorios": 9.850373380055931,
+  "pred_mae_modelo_estable": 1.0920504271549765,
+  "pred_mae_persistencia_estable": 0.740625
+ }
+}

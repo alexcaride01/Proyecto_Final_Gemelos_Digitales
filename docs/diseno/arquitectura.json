@@ -1,0 +1,598 @@
+{
+ "documento": {
+  "id": "SDD-GD-PC1",
+  "version": "0.5",
+  "fecha": "2026-12-01"
+ },
+ "decisiones": [
+  {
+   "id": "D-01",
+   "tema": "Despliegue",
+   "decision": "Despliegue híbrido. El conector y el vigilante se ejecutan como procesos nativos de Windows y el resto de servicios en contenedores orquestados con Docker Compose sobre WSL2.",
+   "alternativas": "Todo nativo, o todo en contenedores",
+   "justificacion": "Los contenedores no ven los sensores ni el plan de energía de Windows, y el vigilante tiene que funcionar antes que Docker y aunque Docker falle. El resto gana reproducibilidad en otra máquina.",
+   "requisitos": [
+    "REQ-0121",
+    "REQ-0014",
+    "REQ-0080"
+   ]
+  },
+  {
+   "id": "D-02",
+   "tema": "Bus de mensajes",
+   "decision": "MQTT con Eclipse Mosquitto 2, escuchando solo en la interfaz local y con usuario y contraseña por servicio.",
+   "alternativas": "NATS, ZeroMQ o llamadas REST entre servicios",
+   "justificacion": "Es el bus que recomienda la guía, es ligero, ofrece suscripción por temas y mensajes retenidos con el último valor de cada tag.",
+   "requisitos": [
+    "REQ-0120",
+    "REQ-0101"
+   ]
+  },
+  {
+   "id": "D-03",
+   "tema": "Almacenamiento",
+   "decision": "InfluxDB 2.7 como historian de series temporales, SQLite para configuración, eventos, auditoría y versiones de modelo, y un lago de datos en ficheros JSONL diarios comprimidos al cerrar el día.",
+   "alternativas": "Solo SQLite, o TimescaleDB",
+   "justificacion": "InfluxDB comprime las series y cumple los 120 días a 1 s con menos de 1 GB. SQLite basta para datos estructurados y el lago conserva el dato crudo antes de procesarlo, como pide la guía. Cierra TBD-05.",
+   "requisitos": [
+    "REQ-0090",
+    "REQ-0091"
+   ]
+  },
+  {
+   "id": "D-04",
+   "tema": "Lenguaje",
+   "decision": "Python 3.12 en todos los servicios. pythonnet para LibreHardwareMonitorLib, ctypes para las funciones de energía de Windows y llamadas a powercfg para el límite.",
+   "alternativas": "C# para el conector, o scripts de PowerShell",
+   "justificacion": "Un único lenguaje para todo el gemelo, con numpy y scipy para el modelo y Flet para la interfaz. Las llamadas ya se probaron en la Fase 0.",
+   "requisitos": [
+    "REQ-0010",
+    "REQ-0013"
+   ]
+  },
+  {
+   "id": "D-05",
+   "tema": "Formato de mensaje",
+   "decision": "Un único formato para todas las señales con la estructura de tag de la guía, valor, calidad, coherencia, marca UTC, origen real o simulado y número de secuencia.",
+   "alternativas": "Formatos distintos por servicio",
+   "justificacion": "Resuelve de raíz si un dato es fiable, permite detectar pérdidas y hace intercambiables el conector y el simulador.",
+   "requisitos": [
+    "REQ-0090",
+    "REQ-0070",
+    "REQ-0082"
+   ]
+  },
+  {
+   "id": "D-06",
+   "tema": "Escritura sobre el activo",
+   "decision": "Dos escritores con listas blancas distintas. El conector solo acepta el límite del procesador entre el 60 y el 100 %. El vigilante solo puede escribir el valor de fábrica del 100 %.",
+   "alternativas": "Un único escritor",
+   "justificacion": "La vuelta a fábrica no puede depender del conector, que es justo uno de los procesos que pueden fallar. Restituir el 100 % es siempre seguro.",
+   "requisitos": [
+    "REQ-0013",
+    "REQ-0033",
+    "REQ-0080"
+   ]
+  },
+  {
+   "id": "D-07",
+   "tema": "Latido y vuelta a fábrica",
+   "decision": "El servicio de control publica un latido cada segundo. El vigilante restituye el 100 % si pierde cinco latidos seguidos, si no puede conectar con el bus o al arrancar el equipo.",
+   "alternativas": "Vigilancia dentro del propio control",
+   "justificacion": "Un proceso que vigila a otro tiene que ser independiente de él. El límite sobrevive a los reinicios, por lo que el arranque también es un caso de fallo.",
+   "requisitos": [
+    "REQ-0080",
+    "REQ-0083"
+   ]
+  },
+  {
+   "id": "D-08",
+   "tema": "Modelo",
+   "decision": "El modelo térmico se ejecuta como servicio con entradas, salidas y parámetros declarados, equivalente a una FMU según la guía. Sus parámetros se guardan versionados en un repositorio de modelos con su ficha MOD-001.",
+   "alternativas": "Modelo embebido en el control",
+   "justificacion": "Permite recalibrar y revalidar sin tocar el control, y deja trazada cada versión con su error de validación.",
+   "requisitos": [
+    "REQ-0020",
+    "REQ-0021",
+    "REQ-0085"
+   ]
+  },
+  {
+   "id": "D-09",
+   "tema": "Interfaz",
+   "decision": "Cuadro de mando web en React con una escena 3D del portátil (Three.js) y paneles de telemetría, servido por un servidor local en Python que hace de puente con el bus por WebSocket. Las credenciales del bus y el PIN del administrador se quedan en el servidor. La primera versión en Flet se conserva como alternativa.",
+   "alternativas": "Flet en modo web (primera versión), Grafana",
+   "justificacion": "El alumno pidió una interfaz más atractiva con el modelo 3D como protagonista. El servidor intermedio evita exponer credenciales al navegador y mantiene todo en local, sin recursos de internet.",
+   "requisitos": [
+    "REQ-0050",
+    "REQ-0110"
+   ]
+  },
+  {
+   "id": "D-10",
+   "tema": "Roles",
+   "decision": "Rol de operador por defecto, rol de administrador protegido por contraseña local con su resumen criptográfico en SQLite y rol de observador de solo lectura.",
+   "alternativas": "Sin roles",
+   "justificacion": "La guía pide operación orientada a roles, y los límites de seguridad deben cambiarse con una acción deliberada.",
+   "requisitos": [
+    "REQ-0130"
+   ]
+  },
+  {
+   "id": "D-11",
+   "tema": "Sincronización horaria",
+   "decision": "Reloj de Windows sincronizado por NTP, ya activo en el equipo. Solo el conector y el simulador ponen la marca de tiempo de las señales, siempre en UTC.",
+   "alternativas": "Marca de tiempo en cada servicio",
+   "justificacion": "Una sola fuente de tiempo evita desfases entre contenedores y host.",
+   "requisitos": [
+    "REQ-0090"
+   ]
+  },
+  {
+   "id": "D-12",
+   "tema": "Entornos",
+   "decision": "Dos perfiles de Compose. El perfil real usa el conector y el perfil sim sustituye el conector por el simulador con las mismas señales. El entorno de desarrollo es el perfil sim.",
+   "alternativas": "Una sola configuración",
+   "justificacion": "La guía recomienda separar desarrollo y producción. El perfil sim permite desarrollar, probar y hacer la demostración sin cargar el equipo.",
+   "requisitos": [
+    "REQ-0070",
+    "REQ-0071"
+   ]
+  },
+  {
+   "id": "D-13",
+   "tema": "Consumo propio",
+   "decision": "El conector y el vigilante se excluyen de EcoQoS. Cada contenedor tiene límites de CPU y memoria, y la máquina virtual de WSL2 se acota a 1,5 GB.",
+   "alternativas": "Sin límites",
+   "justificacion": "El gemelo se ejecuta en el mismo equipo que vigila y no debe calentarlo ni competir con la carga del usuario.",
+   "requisitos": [
+    "REQ-0014",
+    "REQ-0110"
+   ]
+  },
+  {
+   "id": "D-14",
+   "tema": "Escritura del límite",
+   "decision": "El límite se lee y escribe con la API de energía de Windows (powrprof) dentro del propio proceso, en las tres clases de núcleo (PROCTHROTTLEMAX, PROCTHROTTLEMAX1 y PROCTHROTTLEMAX2) y con cargador y batería. La lectura devuelve el mínimo de todas.",
+   "alternativas": "powercfg.exe, solo PROCTHROTTLEMAX",
+   "justificacion": "Con la CPU saturada powercfg tardaba más de 5 s y la orden no se aplicaba (prueba bc1). El i7-13620H es híbrido y PROCTHROTTLEMAX solo limita los núcleos de eficiencia (caracterización del 24/11).",
+   "requisitos": [
+    "REQ-0013",
+    "REQ-0030",
+    "REQ-0080"
+   ]
+  },
+  {
+   "id": "D-15",
+   "tema": "Prioridad de los procesos nativos",
+   "decision": "El conector y el vigilante corren con prioridad alta de Windows (no tiempo real).",
+   "alternativas": "Prioridad normal",
+   "justificacion": "Con una carga de 16 hilos los procesos nativos perdían hasta 7 s de ciclos y los datos llegaban obsoletos. Consumen menos del 0,1 % de la CPU, así que no restan rendimiento a la carga.",
+   "requisitos": [
+    "REQ-0010",
+    "REQ-0020",
+    "REQ-0083"
+   ]
+  },
+  {
+   "id": "D-16",
+   "tema": "Activo virtual",
+   "decision": "Con datos simulados el control publica sus órdenes en gd/pc1/sim/cmd/powerlimit y gd/pc1/sim/cmd/fan, que el conector no escucha. El simulador no publica mientras el conector emita latido. El ventilador virtual solo puede acelerar sobre la curva de fábrica.",
+   "alternativas": "Mismos temas que el activo real",
+   "justificacion": "Garantiza que una prueba en simulación nunca limite el procesador real ni mezcle datos.",
+   "requisitos": [
+    "REQ-0070",
+    "REQ-0071"
+   ]
+  },
+  {
+   "id": "D-17",
+   "tema": "Elección del actuador",
+   "decision": "Con el simulador el modelo publica la temperatura prevista a 30 s con el ventilador al máximo y el control usa el ventilador virtual solo si con él basta. Si no, como en el turbo, baja el límite. Para subir el límite exige que el pico previsto con el escalón subido quede por debajo de 83 °C.",
+   "alternativas": "Siempre primero el ventilador",
+   "justificacion": "El ventilador no frena el turbo (manda la resistencia chip a difusor) y esperar a que suba haría perder los segundos clave. Sin la condición del pico el control oscilaba (prueba bc3).",
+   "requisitos": [
+    "REQ-0030",
+    "REQ-0031"
+   ]
+  },
+  {
+   "id": "D-18",
+   "tema": "Relanzamiento del vigilante",
+   "decision": "La tarea del vigilante tiene un segundo disparador cada minuto con la opción de ignorar si ya está en marcha.",
+   "alternativas": "Reinicio por código de error",
+   "justificacion": "El Programador de tareas no relanza una tarea cuando el programa termina con error, solo cuando no llega a arrancar. Así el vigilante vuelve en menos de un minuto si termina por cualquier motivo.",
+   "requisitos": [
+    "REQ-0080",
+    "REQ-0121"
+   ]
+  },
+  {
+   "id": "D-19",
+   "tema": "Agrupación de servicios ligeros",
+   "decision": "Diagnóstico, alertas y escenarios corren como hilos de un solo proceso en el contenedor gd-usuario. Cada uno conserva su cliente del bus con su usuario y su lista de control de acceso y su latido con su nombre. Si uno falla, el proceso termina y Docker lo reinicia.",
+   "alternativas": "Un contenedor por servicio, subir el límite de CPU de REQ-0110",
+   "justificacion": "Con ocho contenedores la máquina virtual de WSL2 y Docker Desktop superaban el 3 % de CPU de REQ-0110, aunque los servicios solo usaban un 0,7 %. Agrupar los tres servicios ligeros reduce el número de procesos y contenedores sin cambiar su lógica ni sus interfaces.",
+   "requisitos": [
+    "REQ-0110",
+    "REQ-0084"
+   ]
+  },
+  {
+   "id": "D-20",
+   "tema": "Explicabilidad y contrafactual en el cuadro de mando",
+   "decision": "La temperatura sin el gemelo (rc.Fantasma) se calcula en el servicio del modelo y se publica como tag, la temperatura de cada núcleo viaja en una sola señal con diez valores cada 2 s, cada orden del control guarda su contexto (regla, umbrales, pico previsto) en el evento y en SQLite, y la repetición de episodios la sirve el servidor del cuadro de mando leyendo InfluxDB.",
+   "alternativas": "Calcular el fantasma en la interfaz, diez señales separadas por núcleo, reconstruir el motivo de cada orden a partir de la telemetría",
+   "justificacion": "Calculado en el modelo, el fantasma queda en el historian y se puede repetir y auditar. Una señal por núcleo habría aumentado un 50 % los mensajes del bus y el consumo de REQ-0110. Guardar el contexto en el momento de decidir es la única forma de explicar la orden tal como se tomó. La repetición reutiliza el historian sin servicios nuevos.",
+   "requisitos": [
+    "REQ-0102",
+    "REQ-0110",
+    "REQ-0130"
+   ]
+  },
+  {
+   "id": "D-21",
+   "tema": "Tabla de escalones del límite",
+   "decision": "El control baja y sube el límite por la tabla 100, 99, 90, 80, 70 y 60 % (rc.ESCALONES_LIMITE, común al control y al modelo) en lugar de escalones del 10 %. El modelo calcula el pico si se subiera al escalón siguiente de la misma tabla.",
+   "alternativas": "Escalones fijos del 10 %, buscar con el modelo el límite máximo que evita el freno en cada instante",
+   "justificacion": "Cualquier valor por debajo del 100 % quita el turbo, que es lo que lleva el chip al freno, y al 99 % la frecuencia queda en unos 2376 MHz frente a 2113 al 90 %. La tabla mantiene la regla sencilla y verificable y pierde mucho menos rendimiento.",
+   "requisitos": [
+    "REQ-0030",
+    "REQ-0031",
+    "REQ-0141"
+   ]
+  },
+  {
+   "id": "D-22",
+   "tema": "Mantenimiento predictivo de la refrigeración",
+   "decision": "El diagnóstico guarda cada resistencia térmica medida en carga sostenida (data/diagnostico/resistencias.jsonl), ajusta una recta a su desvío frente al modelo y publica GD.PC1.diag.mantenimiento con la fecha prevista para llegar al 15 %. Avisa con DIA-MANTENIMIENTO si cae dentro de 30 días. El histórico se puede reconstruir desde InfluxDB.",
+   "alternativas": "Solo el aviso al superar el 15 % (REQ-0060), revisiones periódicas fijas",
+   "justificacion": "Anticipa la limpieza o el cambio de pasta en lugar de esperar a que la refrigeración ya esté degradada, con los datos que el gemelo ya mide. La temperatura ambiente no se mide y se declara como limitación.",
+   "requisitos": [
+    "REQ-0060",
+    "REQ-0085"
+   ]
+  },
+  {
+   "id": "D-23",
+   "tema": "Realimentación del límite caducada",
+   "decision": "El predictor (modelo, escenarios y fantasma) y el control descartan durante 6 s una lectura de PC1.CPU.powerlimit.command.feedback que contradice la última orden. La lectura válida llega con el resultado de la orden.",
+   "alternativas": "Leer el límite en el bucle principal del conector, filtrar por la marca temporal de la lectura frente a la de la orden",
+   "justificacion": "El conector lee el límite cada 5 s en un hilo aparte (D-15, REQ-0010) y vacía la cola una vez por segundo, así que una lectura anterior a la orden podía llegar después. En el A/B abB2 eso borró la demanda recordada y el control subió el límite con la carga alta (38 s de freno). La guarda no toca el conector ni sus tiempos.",
+   "requisitos": [
+    "REQ-0031",
+    "REQ-0140"
+   ]
+  }
+ ],
+ "unidades": [
+  {
+   "id": "UD-01",
+   "nombre": "gd-conector",
+   "tipo": "nativo",
+   "componente": "CON",
+   "ejecucion": "Tarea programada al iniciar sesión con privilegios máximos",
+   "tecnologia": "Python 3.12 en entorno virtual, pythonnet, LibreHardwareMonitorLib, PawnIO y la API de energía de Windows (powrprof), prioridad alta",
+   "recursos": "Menos del 1 % de CPU y 120 MB"
+  },
+  {
+   "id": "UD-02",
+   "nombre": "gd-vigilante",
+   "tipo": "nativo",
+   "componente": "VIG",
+   "ejecucion": "Tarea programada de SYSTEM al arrancar el sistema y cada minuto si se ha parado",
+   "tecnologia": "Python 3.12, cliente MQTT y la API de energía de Windows (powrprof), prioridad alta",
+   "recursos": "Menos del 0,2 % de CPU y 40 MB"
+  },
+  {
+   "id": "UD-03",
+   "nombre": "mosquitto",
+   "tipo": "contenedor",
+   "componente": "BD",
+   "ejecucion": "Docker Compose, imagen eclipse-mosquitto 2",
+   "tecnologia": "Broker MQTT, puerto 1883 solo en la interfaz local",
+   "recursos": "0,1 CPU y 32 MB"
+  },
+  {
+   "id": "UD-04",
+   "nombre": "influxdb",
+   "tipo": "contenedor",
+   "componente": "BD",
+   "ejecucion": "Docker Compose, imagen influxdb 2.7",
+   "tecnologia": "Historian de series temporales, puerto 8086 solo en la interfaz local",
+   "recursos": "0,3 CPU y 300 MB"
+  },
+  {
+   "id": "UD-05",
+   "nombre": "gd-registrador",
+   "tipo": "contenedor",
+   "componente": "BD",
+   "ejecucion": "Docker Compose",
+   "tecnologia": "Python, escribe lago JSONL, InfluxDB y SQLite",
+   "recursos": "0,1 CPU y 64 MB"
+  },
+  {
+   "id": "UD-06",
+   "nombre": "gd-modelo",
+   "tipo": "contenedor",
+   "componente": "MOD",
+   "ejecucion": "Docker Compose",
+   "tecnologia": "Python, numpy y scipy, MOD-001 v1.1 (RC de tres nodos, presupuesto de turbo, ley del límite y observador de Kalman)",
+   "recursos": "0,2 CPU y 128 MB"
+  },
+  {
+   "id": "UD-07",
+   "nombre": "gd-diagnostico",
+   "tipo": "contenedor",
+   "componente": "DIA",
+   "ejecucion": "Docker Compose, hilo del contenedor común gd-usuario (D-19)",
+   "tecnologia": "Python, reglas de diagnóstico y control de versiones del modelo",
+   "recursos": "Comparte 0,3 CPU y 224 MB con las otras dos"
+  },
+  {
+   "id": "UD-08",
+   "nombre": "gd-control",
+   "tipo": "contenedor",
+   "componente": "CTL",
+   "ejecucion": "Docker Compose",
+   "tecnologia": "Python, regla de control con histéresis y latido",
+   "recursos": "0,1 CPU y 48 MB"
+  },
+  {
+   "id": "UD-09",
+   "nombre": "gd-alertas",
+   "tipo": "contenedor",
+   "componente": "ALE",
+   "ejecucion": "Docker Compose, hilo del contenedor común gd-usuario (D-19)",
+   "tecnologia": "Python, servicio central de avisos e informes",
+   "recursos": "Comparte 0,3 CPU y 224 MB con las otras dos"
+  },
+  {
+   "id": "UD-10",
+   "nombre": "gd-escenarios",
+   "tipo": "contenedor",
+   "componente": "ESC",
+   "ejecucion": "Docker Compose, hilo del contenedor común gd-usuario (D-19)",
+   "tecnologia": "Python, simulación de qué pasaría si con el modelo calibrado",
+   "recursos": "Comparte 0,3 CPU y 224 MB con las otras dos"
+  },
+  {
+   "id": "UD-11",
+   "nombre": "gd-simulador",
+   "tipo": "contenedor",
+   "componente": "SIM",
+   "ejecucion": "Docker Compose, solo en el perfil sim",
+   "tecnologia": "Python, activo virtual con ventilador virtual",
+   "recursos": "0,2 CPU y 96 MB"
+  },
+  {
+   "id": "UD-12",
+   "nombre": "gd-ihm",
+   "tipo": "nativo",
+   "componente": "IHM",
+   "ejecucion": "Proceso nativo, src/dashboard/servidor.py",
+   "tecnologia": "Servidor FastAPI con WebSocket e interfaz React, Three.js y Tailwind compilada, puerto 8550 solo en la interfaz local",
+   "recursos": "Unos 60 MB, la representación 3D la hace el navegador"
+  }
+ ],
+ "temas": [
+  {
+   "tema": "gd/pc1/tag/{tag}",
+   "publica": "Conector o simulador",
+   "consume": "Registrador, modelo, diagnóstico, interfaz",
+   "retenido": "sí",
+   "qos": "0",
+   "frecuencia": "1 s o 5 s según el tag"
+  },
+  {
+   "tema": "gd/pc1/gd/{tag}",
+   "publica": "Modelo y alertas",
+   "consume": "Control, registrador, interfaz",
+   "retenido": "sí",
+   "qos": "0",
+   "frecuencia": "1 s"
+  },
+  {
+   "tema": "gd/pc1/cmd/powerlimit",
+   "publica": "Control",
+   "consume": "Conector",
+   "retenido": "no",
+   "qos": "1",
+   "frecuencia": "Por evento, como mucho cada 20 s"
+  },
+  {
+   "tema": "gd/pc1/latido/{servicio}",
+   "publica": "Todos los servicios",
+   "consume": "Vigilante y diagnóstico",
+   "retenido": "no",
+   "qos": "0",
+   "frecuencia": "1 s"
+  },
+  {
+   "tema": "gd/pc1/alerta",
+   "publica": "Cualquier servicio",
+   "consume": "Alertas",
+   "retenido": "no",
+   "qos": "1",
+   "frecuencia": "Por evento"
+  },
+  {
+   "tema": "gd/pc1/config",
+   "publica": "Interfaz (administrador)",
+   "consume": "Control, alertas, diagnóstico",
+   "retenido": "sí",
+   "qos": "1",
+   "frecuencia": "Por cambio"
+  },
+  {
+   "tema": "gd/pc1/escenario/peticion y /resultado",
+   "publica": "Interfaz y escenarios",
+   "consume": "Escenarios e interfaz",
+   "retenido": "no",
+   "qos": "1",
+   "frecuencia": "A demanda"
+  },
+  {
+   "tema": "gd/pc1/sistema/estado y /parada",
+   "publica": "Diagnóstico e interfaz",
+   "consume": "Todos los servicios",
+   "retenido": "sí",
+   "qos": "1",
+   "frecuencia": "Por cambio"
+  },
+  {
+   "tema": "gd/pc1/sim/cmd/powerlimit y /fan",
+   "publica": "Control (solo con datos simulados)",
+   "consume": "Simulador",
+   "retenido": "no",
+   "qos": "1",
+   "frecuencia": "Por evento"
+  },
+  {
+   "tema": "gd/pc1/sim/config",
+   "publica": "Interfaz",
+   "consume": "Simulador",
+   "retenido": "sí",
+   "qos": "1",
+   "frecuencia": "Por evento"
+  },
+  {
+   "tema": "gd/pc1/evento/{servicio}",
+   "publica": "Control y vigilante",
+   "consume": "Interfaz, registrador",
+   "retenido": "no",
+   "qos": "1",
+   "frecuencia": "Por evento"
+  }
+ ],
+ "campos_mensaje": [
+  {
+   "campo": "t",
+   "tipo": "texto",
+   "descripcion": "Nombre del tag según la nomenclatura de la maqueta, por ejemplo PC1.CPU.temperature"
+  },
+  {
+   "campo": "v",
+   "tipo": "número o texto",
+   "descripcion": "Valor en la unidad del catálogo"
+  },
+  {
+   "campo": "q",
+   "tipo": "entero",
+   "descripcion": "Calidad de comunicación, 0 correcta y 1 fallo en la lectura"
+  },
+  {
+   "campo": "k",
+   "tipo": "entero",
+   "descripcion": "Código de coherencia del valor (tabla siguiente)"
+  },
+  {
+   "campo": "ts",
+   "tipo": "texto",
+   "descripcion": "Marca temporal UTC en formato ISO 8601 con milisegundos"
+  },
+  {
+   "campo": "src",
+   "tipo": "texto",
+   "descripcion": "Origen del dato, real o sim"
+  },
+  {
+   "campo": "seq",
+   "tipo": "entero",
+   "descripcion": "Número de secuencia por tag para detectar pérdidas"
+  }
+ ],
+ "codigos_k": [
+  {
+   "codigo": "0",
+   "significado": "Valor correcto"
+  },
+  {
+   "codigo": "10",
+   "significado": "No inicializado"
+  },
+  {
+   "codigo": "20",
+   "significado": "Sensor congelado, sin cambios durante 60 s con el procesador en carga"
+  },
+  {
+   "codigo": "30",
+   "significado": "Fuera de rango superior, más de un 10 % por encima del rango físico"
+  },
+  {
+   "codigo": "40",
+   "significado": "Fuera de rango inferior"
+  },
+  {
+   "codigo": "50",
+   "significado": "Dato obsoleto, más de 3 s sin actualizar"
+  }
+ ],
+ "presupuesto_lazo_ms": [
+  {
+   "paso": "Lectura de sensores en el conector",
+   "ms": 120
+  },
+  {
+   "paso": "Publicación en el bus",
+   "ms": 5
+  },
+  {
+   "paso": "Predicción del modelo",
+   "ms": 15
+  },
+  {
+   "paso": "Decisión del control",
+   "ms": 5
+  },
+  {
+   "paso": "Envío de la orden",
+   "ms": 5
+  },
+  {
+   "paso": "Validación y escritura con powercfg",
+   "ms": 400
+  },
+  {
+   "paso": "Lectura de la confirmación",
+   "ms": 100
+  }
+ ],
+ "arranque_s": [
+  {
+   "paso": "Vigilante restituye el 100 %",
+   "inicio": 0,
+   "fin": 2
+  },
+  {
+   "paso": "Docker Desktop y WSL2",
+   "inicio": 5,
+   "fin": 45
+  },
+  {
+   "paso": "Mosquitto e InfluxDB",
+   "inicio": 45,
+   "fin": 52
+  },
+  {
+   "paso": "Registrador, modelo, diagnóstico",
+   "inicio": 52,
+   "fin": 58
+  },
+  {
+   "paso": "Control, alertas, escenarios, interfaz",
+   "inicio": 58,
+   "fin": 64
+  },
+  {
+   "paso": "Conector conecta y publica",
+   "inicio": 50,
+   "fin": 60
+  },
+  {
+   "paso": "Control pasa a modo automático",
+   "inicio": 64,
+   "fin": 68
+  }
+ ]
+}

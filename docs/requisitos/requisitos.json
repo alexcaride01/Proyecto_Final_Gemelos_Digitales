@@ -1,0 +1,828 @@
+{
+ "documento": {
+  "id": "SRS-GD-PC1",
+  "version": "0.9",
+  "fecha": "2026-12-01"
+ },
+ "componentes": [
+  {
+   "id": "CON",
+   "nombre": "Conector edge",
+   "descripcion": "Proceso nativo de Windows que lee los sensores, asigna V, Q y K y escribe el único tag permitido"
+  },
+  {
+   "id": "BD",
+   "nombre": "Plataforma de datos",
+   "descripcion": "Base de datos local de series temporales y bus de mensajes"
+  },
+  {
+   "id": "MOD",
+   "nombre": "Modelo térmico",
+   "descripcion": "Modelo RC del paquete del procesador, ejecutado como proceso de backend"
+  },
+  {
+   "id": "DIA",
+   "nombre": "Diagnóstico",
+   "descripcion": "Reglas sobre la calidad de los datos y el estado de la refrigeración"
+  },
+  {
+   "id": "CTL",
+   "nombre": "Servicio de control",
+   "descripcion": "Decide el límite del procesador a partir de la predicción, con histéresis y límites de seguridad"
+  },
+  {
+   "id": "VIG",
+   "nombre": "Vigilante",
+   "descripcion": "Proceso independiente que restituye la configuración de fábrica si el gemelo falla"
+  },
+  {
+   "id": "ALE",
+   "nombre": "Alertas y recomendaciones",
+   "descripcion": "Servicio central de avisos al usuario"
+  },
+  {
+   "id": "ESC",
+   "nombre": "Análisis de escenarios",
+   "descripcion": "Responde a preguntas de qué pasaría si con el modelo calibrado"
+  },
+  {
+   "id": "SIM",
+   "nombre": "Simulador del activo",
+   "descripcion": "Sustituto del conector que publica las mismas señales a partir del modelo"
+  },
+  {
+   "id": "IHM",
+   "nombre": "Cuadro de mando",
+   "descripcion": "Interfaz local en Flet"
+  },
+  {
+   "id": "SIS",
+   "nombre": "Sistema completo",
+   "descripcion": "Requisitos que afectan al conjunto del gemelo"
+  }
+ ],
+ "secciones": [
+  {
+   "id": "EXT",
+   "titulo": "Interfaces externas"
+  },
+  {
+   "id": "PRE",
+   "titulo": "Predicción de la temperatura"
+  },
+  {
+   "id": "CTR",
+   "titulo": "Control del límite del procesador"
+  },
+  {
+   "id": "ESC",
+   "titulo": "Análisis de escenarios"
+  },
+  {
+   "id": "IHM",
+   "titulo": "Cuadro de mando"
+  },
+  {
+   "id": "SOS",
+   "titulo": "Apoyo al mantenimiento del activo"
+  },
+  {
+   "id": "SIM",
+   "titulo": "Simulador del activo"
+  },
+  {
+   "id": "SGD",
+   "titulo": "Vigilancia y sostenimiento del gemelo"
+  },
+  {
+   "id": "DAT",
+   "titulo": "Datos"
+  },
+  {
+   "id": "SEG",
+   "titulo": "Seguridad"
+  },
+  {
+   "id": "REN",
+   "titulo": "Rendimiento"
+  },
+  {
+   "id": "RES",
+   "titulo": "Restricciones de diseño"
+  },
+  {
+   "id": "HUM",
+   "titulo": "Factores humanos"
+  },
+  {
+   "id": "VAL",
+   "titulo": "Criterios de validación"
+  }
+ ],
+ "requisitos": [
+  {
+   "id": "REQ-0010",
+   "seccion": "EXT",
+   "enunciado": "El conector leerá de LibreHardwareMonitor la temperatura del paquete y del núcleo más caliente, la distancia a TjMax, la potencia, la carga y la frecuencia del procesador con un periodo de 1 s y una desviación máxima de 0,2 s.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-01",
+    "OPE-01"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "CON",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0011",
+   "seccion": "EXT",
+   "enunciado": "El conector leerá las RPM del ventilador 1 mediante la WMI de Lenovo con un periodo máximo de 2 s.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-01"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "CON",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0012",
+   "seccion": "EXT",
+   "enunciado": "El conector leerá el origen de la alimentación, el modo de energía efectivo, la temperatura del SSD, la temperatura de la memoria SODIMM y la tensión, la corriente y la potencia de la batería con un periodo máximo de 5 s.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-01",
+    "SOS-01"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "CON",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0013",
+   "seccion": "EXT",
+   "enunciado": "El conector escribirá únicamente el límite del estado máximo del procesador, para cargador y batería, leerá el valor aplicado como confirmación en menos de 1 s y rechazará cualquier otra escritura sobre el activo.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-03",
+    "PLA-06"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "CON",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0014",
+   "seccion": "EXT",
+   "enunciado": "El conector se ejecutará con permisos de administrador y quedará excluido de la política EcoQoS de Windows.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-01"
+   ],
+   "verificacion": "I",
+   "lugar": "Lab",
+   "componente": "CON",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0020",
+   "seccion": "PRE",
+   "enunciado": "El modelo térmico calculará como proceso de backend la temperatura prevista del paquete a 30 s y a 60 s al menos una vez por segundo.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-01",
+    "PLA-03"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "MOD",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0021",
+   "seccion": "PRE",
+   "enunciado": "La predicción a 30 s tendrá un error absoluto medio inferior a 3 °C sobre datos de validación no usados en la calibración y, en los transitorios en que la temperatura cambia 3 °C o más en 30 s, un error menor que el de una predicción por persistencia y el de una extrapolación lineal.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-01"
+   ],
+   "verificacion": "A",
+   "lugar": "Des",
+   "componente": "MOD",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0022",
+   "seccion": "PRE",
+   "enunciado": "El error de la predicción a 30 s del modelo térmico será menor que el de una predicción por persistencia y que el de una extrapolación lineal sobre los mismos datos de validación.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-01"
+   ],
+   "verificacion": "A",
+   "lugar": "Des",
+   "componente": "MOD",
+   "estado": "Retirado",
+   "fusionado_en": "REQ-0021"
+  },
+  {
+   "id": "REQ-0023",
+   "seccion": "PRE",
+   "enunciado": "El modelo térmico estimará el tiempo restante hasta alcanzar la temperatura objetivo con la carga actual y lo publicará al menos una vez por segundo.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-02"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "MOD",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0030",
+   "seccion": "CTR",
+   "enunciado": "El servicio de control reducirá el límite del procesador al siguiente escalón de la tabla 100, 99, 90, 80, 70 y 60 % en menos de 2 s desde que la temperatura máxima prevista en los próximos 30 s supere la temperatura objetivo configurada, de 90 °C por defecto, menos un margen de actuación de 2 °C.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-03"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "CTL",
+   "tbd": [
+    "TBD-01",
+    "TBD-06"
+   ],
+   "estado": "Verificado",
+   "nota": "Revisado en la v0.8. Antes bajaba en escalones del 10 %. Cualquier valor por debajo del 100 % ya quita el turbo, así que el primer escalón al 99 % evita el freno con mucha menos pérdida de rendimiento. Desde el 26/11 cuenta el pico previsto dentro de los 30 s y no solo la temperatura a los 30 s, porque con turbo a carga parcial el pico llega antes (A/B abB3)."
+  },
+  {
+   "id": "REQ-0031",
+   "seccion": "CTR",
+   "enunciado": "El servicio de control restituirá el límite al escalón superior de la misma tabla cuando la temperatura prevista a 30 s quede al menos 7 °C por debajo de la temperatura objetivo (el margen de 2 °C más una histéresis de 5 °C) y el modelo prevea que con el escalón subido la temperatura de los 30 s siguientes también quedaría por debajo de ese umbral, y no modificará el límite más de una vez cada 20 s.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-03"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "CTL",
+   "tbd": [
+    "TBD-01",
+    "TBD-06"
+   ],
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0032",
+   "seccion": "CTR",
+   "enunciado": "El servicio de control no modificará el límite más de una vez cada 10 s.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-03"
+   ],
+   "verificacion": "A",
+   "lugar": "Lab",
+   "componente": "CTL",
+   "tbd": [
+    "TBD-06"
+   ],
+   "estado": "Retirado",
+   "fusionado_en": "REQ-0031"
+  },
+  {
+   "id": "REQ-0033",
+   "seccion": "CTR",
+   "enunciado": "El servicio de control nunca fijará un límite inferior al mínimo de seguridad, del 60 % por defecto, ni superior al 100 %.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-03"
+   ],
+   "verificacion": "I",
+   "lugar": "Des",
+   "componente": "CTL",
+   "tbd": [
+    "TBD-02"
+   ],
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0034",
+   "seccion": "CTR",
+   "enunciado": "El servicio de alertas avisará al usuario en menos de 2 s cuando el límite esté en el mínimo de seguridad y la temperatura prevista siga por encima de la temperatura objetivo.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-04"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "ALE",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0035",
+   "seccion": "CTR",
+   "enunciado": "El sistema ofrecerá un modo recomendación en el que el límite propuesto se muestra al usuario sin aplicarse.",
+   "prioridad": "Deseable",
+   "origen": [
+    "OPE-06"
+   ],
+   "verificacion": "D",
+   "lugar": "Lab",
+   "componente": "CTL",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0040",
+   "seccion": "ESC",
+   "enunciado": "El servicio de escenarios calculará en menos de 5 s la evolución de la temperatura durante los 10 min siguientes si se mantiene la carga actual, si se aplica un límite elegido por el usuario o si se suben las RPM un 15 %, indicando que este último caso es un resultado simulado.",
+   "prioridad": "Deseable",
+   "origen": [
+    "OPE-07"
+   ],
+   "verificacion": "T",
+   "lugar": "Des",
+   "componente": "ESC",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0041",
+   "seccion": "ESC",
+   "enunciado": "El servicio de escenarios calculará el efecto de aplicar un límite elegido por el usuario y el de subir las RPM un 15 %, indicando que este último es un resultado simulado.",
+   "prioridad": "Deseable",
+   "origen": [
+    "OPE-07"
+   ],
+   "verificacion": "D",
+   "lugar": "Des",
+   "componente": "ESC",
+   "estado": "Retirado",
+   "fusionado_en": "REQ-0040"
+  },
+  {
+   "id": "REQ-0050",
+   "seccion": "IHM",
+   "enunciado": "El cuadro de mando mostrará, actualizados al menos una vez por segundo, la temperatura real frente a la prevista a 30 s, la potencia, la frecuencia, las RPM, el límite aplicado y un testigo de throttling inminente activo mientras la temperatura prevista supere la temperatura objetivo menos el margen de actuación.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-05"
+   ],
+   "verificacion": "D",
+   "lugar": "Lab",
+   "componente": "IHM",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0051",
+   "seccion": "IHM",
+   "enunciado": "El cuadro de mando mostrará un testigo de throttling inminente que se activará mientras la temperatura prevista a 30 s supere la temperatura objetivo menos el margen.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-05"
+   ],
+   "verificacion": "D",
+   "lugar": "Lab",
+   "componente": "IHM",
+   "estado": "Retirado",
+   "fusionado_en": "REQ-0050"
+  },
+  {
+   "id": "REQ-0052",
+   "seccion": "IHM",
+   "enunciado": "El cuadro de mando mostrará el historial de acciones del gemelo con la predicción que motivó cada una.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-05"
+   ],
+   "verificacion": "D",
+   "lugar": "Lab",
+   "componente": "IHM",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0060",
+   "seccion": "SOS",
+   "enunciado": "El sistema estimará la resistencia térmica del conjunto en cada carga sostenida y avisará cuando se aleje más de un 15 % de la de referencia.",
+   "prioridad": "Deseable",
+   "origen": [
+    "SOS-02"
+   ],
+   "verificacion": "A",
+   "lugar": "Ope",
+   "componente": "DIA",
+   "tbd": [
+    "TBD-07"
+   ],
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0061",
+   "seccion": "SOS",
+   "enunciado": "El sistema generará un informe semanal con los eventos de throttling evitados, el tiempo con límite activo y el rendimiento relativo.",
+   "prioridad": "Deseable",
+   "origen": [
+    "SOS-03"
+   ],
+   "verificacion": "D",
+   "lugar": "Ope",
+   "componente": "ALE",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0070",
+   "seccion": "SIM",
+   "enunciado": "El simulador publicará las mismas señales que el conector con el origen marcado como simulado, se podrá intercambiar con el conector sin modificar los demás servicios y el cuadro de mando indicará de forma permanente si los datos son reales o simulados.",
+   "prioridad": "Deseable",
+   "origen": [
+    "ADI-01",
+    "PLA-04"
+   ],
+   "verificacion": "D",
+   "lugar": "Des",
+   "componente": "SIM",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0071",
+   "seccion": "SIM",
+   "enunciado": "El simulador permitirá fijar la temperatura ambiente, la carga y un factor de degradación de la refrigeración para reproducir escenarios de demostración.",
+   "prioridad": "Deseable",
+   "origen": [
+    "ADI-01"
+   ],
+   "verificacion": "D",
+   "lugar": "Des",
+   "componente": "SIM",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0072",
+   "seccion": "SIM",
+   "enunciado": "El cuadro de mando indicará de forma permanente si los datos que muestra son reales o simulados.",
+   "prioridad": "Deseable",
+   "origen": [
+    "PLA-04",
+    "ADI-01"
+   ],
+   "verificacion": "D",
+   "lugar": "Des",
+   "componente": "IHM",
+   "estado": "Retirado",
+   "fusionado_en": "REQ-0070"
+  },
+  {
+   "id": "REQ-0080",
+   "seccion": "SGD",
+   "enunciado": "El vigilante, ejecutado como proceso independiente del servicio de control, restituirá el límite del procesador al 100 % en menos de 5 s cuando el control deje de emitir su latido o el gemelo se detenga, y también al arrancar el equipo si el gemelo no está activo.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "SGD-02"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "VIG",
+   "tbd": [
+    "TBD-08"
+   ],
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0081",
+   "seccion": "SGD",
+   "enunciado": "El vigilante se ejecutará como proceso independiente del servicio de control y restituirá el 100 % al arrancar el equipo si el gemelo no está activo.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "SGD-02"
+   ],
+   "verificacion": "D",
+   "lugar": "Lab",
+   "componente": "VIG",
+   "estado": "Retirado",
+   "fusionado_en": "REQ-0080"
+  },
+  {
+   "id": "REQ-0082",
+   "seccion": "SGD",
+   "enunciado": "El conector marcará con calidad de comunicación 1 toda muestra que no se haya podido leer y con el código de sensor congelado todo valor que no cambie durante 60 s con el procesador en carga.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "SGD-03"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "CON",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0083",
+   "seccion": "SGD",
+   "enunciado": "El servicio de control no actuará cuando la última muestra válida de temperatura tenga más de 3 s de antigüedad.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "SGD-03"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "CTL",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0084",
+   "seccion": "SGD",
+   "enunciado": "El sistema mostrará al administrador el estado de cada servicio y registrará sus incidencias en un log centralizado.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "SGD-01"
+   ],
+   "verificacion": "D",
+   "lugar": "Lab",
+   "componente": "SIS",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0085",
+   "seccion": "SGD",
+   "enunciado": "El sistema registrará la versión del modelo y la fecha de su última calibración y avisará cuando hayan pasado más de 30 días o cambie la configuración registrada en la maqueta.",
+   "prioridad": "Deseable",
+   "origen": [
+    "SGD-04"
+   ],
+   "verificacion": "D",
+   "lugar": "Ope",
+   "componente": "DIA",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0090",
+   "seccion": "DAT",
+   "enunciado": "Cada muestra almacenada incluirá marca temporal UTC en formato ISO 8601, valor, calidad de comunicación y código de coherencia.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "SOS-01",
+    "PLA-05"
+   ],
+   "verificacion": "I",
+   "lugar": "Lab",
+   "componente": "BD",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0091",
+   "seccion": "DAT",
+   "enunciado": "La plataforma de datos almacenará la telemetría de forma continua en una base de datos local de series temporales y conservará al menos 120 días de datos con resolución de 1 s.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-02",
+    "SOS-01"
+   ],
+   "verificacion": "A",
+   "lugar": "Ope",
+   "componente": "BD",
+   "tbd": [
+    "TBD-05"
+   ],
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0100",
+   "seccion": "SEG",
+   "enunciado": "El conector rechazará cualquier escritura sobre el activo distinta del tag PC1.CPU.powerlimit.command.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-06"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "CON",
+   "estado": "Retirado",
+   "fusionado_en": "REQ-0013"
+  },
+  {
+   "id": "REQ-0101",
+   "seccion": "SEG",
+   "enunciado": "Ningún servicio del gemelo abrirá puertos accesibles desde fuera del propio equipo.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-06"
+   ],
+   "verificacion": "I",
+   "lugar": "Lab",
+   "componente": "SIS",
+   "estado": "Retirado",
+   "fusionado_en": "REQ-0120"
+  },
+  {
+   "id": "REQ-0102",
+   "seccion": "SEG",
+   "enunciado": "El sistema registrará cada cambio del límite del procesador con su valor, su motivo y su marca temporal.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-06",
+    "OPE-05"
+   ],
+   "verificacion": "I",
+   "lugar": "Lab",
+   "componente": "CTL",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0110",
+   "seccion": "REN",
+   "enunciado": "Los procesos propios del gemelo, es decir los nativos (conector, vigilante y servidor del cuadro de mando) y los contenedores de sus servicios, consumirán de media menos del 3 % de la CPU. Con la plataforma de contenedores (Docker Desktop y la máquina virtual de WSL2) el consumo medio total será menor del 4 % de la CPU y la memoria total menor de 2 GB.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-03"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "SIS",
+   "estado": "Verificado",
+   "nota": "Revisado en la v0.7. El 3 % se aplicaba también a la plataforma de contenedores, que consume por sí sola unos 2,8 % aunque el gemelo use menos del 0,6 %, y no depende del diseño del gemelo."
+  },
+  {
+   "id": "REQ-0120",
+   "seccion": "RES",
+   "enunciado": "El sistema funcionará sin conexión a internet, sin servicios en la nube y sin abrir puertos accesibles desde fuera del propio equipo.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-06"
+   ],
+   "verificacion": "D",
+   "lugar": "Lab",
+   "componente": "SIS",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0121",
+   "seccion": "RES",
+   "enunciado": "El sistema se podrá desplegar en otra máquina de forma reproducible, con el conector y el vigilante como procesos nativos de Windows y el resto de servicios en contenedores orquestados con un único fichero.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-07"
+   ],
+   "verificacion": "T",
+   "lugar": "Des",
+   "componente": "SIS",
+   "estado": "Verificado",
+   "nota": "Revisado en la v0.7 (inspección) y en la v0.9 (prueba). Se verifica con src/verificacion/prueba_instalacion.py sobre una instalación hecha desde el paquete de src/infra/empaquetar.py con el perfil sim. La prueba del 01/12/2026 se hizo en una carpeta y un proyecto de Docker aparte del mismo equipo, porque el alumno no dispone de otra máquina."
+  },
+  {
+   "id": "REQ-0122",
+   "seccion": "RES",
+   "enunciado": "El sistema usará exclusivamente software gratuito y los sensores que ya integra el equipo.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "PLA-01"
+   ],
+   "verificacion": "I",
+   "lugar": "Des",
+   "componente": "SIS",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0130",
+   "seccion": "HUM",
+   "enunciado": "El usuario podrá pausar y reanudar el modo automático desde el cuadro de mando con una sola acción, la pausa restituirá el límite al 100 % y la temperatura objetivo y el límite mínimo solo se podrán modificar con el rol de administrador.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-03",
+    "OPE-05"
+   ],
+   "verificacion": "D",
+   "lugar": "Lab",
+   "componente": "IHM",
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0131",
+   "seccion": "HUM",
+   "enunciado": "La temperatura objetivo y el límite mínimo de seguridad solo se podrán modificar con el rol de administrador.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-03"
+   ],
+   "verificacion": "D",
+   "lugar": "Lab",
+   "componente": "IHM",
+   "estado": "Retirado",
+   "fusionado_en": "REQ-0130"
+  },
+  {
+   "id": "REQ-0140",
+   "seccion": "VAL",
+   "enunciado": "En los ensayos de carga sostenida con el gemelo activo no se producirá ningún evento de throttling térmico, entendido como cualquier intervalo en que la temperatura del paquete alcance 94 °C o más, temperatura a la que el firmware de la plataforma empieza a reducir la frecuencia.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-03"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "SIS",
+   "tbd": [
+    "TBD-04"
+   ],
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0141",
+   "seccion": "VAL",
+   "enunciado": "Con una carga sostenida que lleve al perfil de fábrica hasta la temperatura objetivo, una tarea de referencia de duración fija no tardará con el gemelo activo más de un 20 % de lo que tarda con el perfil de fábrica, y con cargas que no alcancen la temperatura objetivo el gemelo no reducirá el límite.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-03"
+   ],
+   "verificacion": "T",
+   "lugar": "Lab",
+   "componente": "SIS",
+   "tbd": [
+    "TBD-09"
+   ],
+   "estado": "Verificado"
+  },
+  {
+   "id": "REQ-0142",
+   "seccion": "VAL",
+   "enunciado": "La temperatura del paquete se mantendrá por debajo de la temperatura objetivo durante al menos el 95 % del tiempo de carga sostenida con el gemelo activo.",
+   "prioridad": "Imprescindible",
+   "origen": [
+    "OPE-03"
+   ],
+   "verificacion": "A",
+   "lugar": "Lab",
+   "componente": "SIS",
+   "tbd": [
+    "TBD-01"
+   ],
+   "estado": "Verificado"
+  }
+ ],
+ "tbd": [
+  {
+   "id": "TBD-01",
+   "descripcion": "Temperatura objetivo por defecto",
+   "valor": "90 °C con un margen de actuación de 2 °C",
+   "estado": "Provisional por simulación",
+   "cierre": "Ensayo de carga larga hecho el 18/11/2026 en el modo actual (máximo 72 °C, sin throttling). Falta un ensayo en un modo de más potencia"
+  },
+  {
+   "id": "TBD-02",
+   "descripcion": "Límite mínimo de seguridad del procesador",
+   "valor": "60 %",
+   "estado": "Provisional por simulación",
+   "cierre": "Ensayos de usabilidad"
+  },
+  {
+   "id": "TBD-03",
+   "descripcion": "Política de actuación con batería",
+   "valor": "La misma regla de control que con cargador",
+   "estado": "Decidido",
+   "cierre": "Revisión con los datos de uso diario"
+  },
+  {
+   "id": "TBD-04",
+   "descripcion": "Definición de evento de throttling",
+   "valor": "Temperatura del paquete de 94 °C o más, donde actúa el freno térmico del firmware (5,5 °C por debajo de TjMax)",
+   "estado": "Decidido",
+   "cierre": "Medido en los ensayos del 22/11 y del 24/11, la frecuencia empieza a bajar entre 94 y 95 °C"
+  },
+  {
+   "id": "TBD-05",
+   "descripcion": "Tecnología de base de datos y de bus",
+   "valor": "Bus MQTT con Mosquitto, historian InfluxDB 2.7, SQLite y lago JSONL",
+   "estado": "Decidido",
+   "cierre": "Documento de diseño v0.1 (D-02 y D-03)"
+  },
+  {
+   "id": "TBD-06",
+   "descripcion": "Escalón, histéresis e intervalo mínimo entre cambios",
+   "valor": "Escalones de la tabla 100, 99, 90, 80, 70 y 60 %, histéresis de 5 °C e intervalo de 20 s",
+   "estado": "Decidido",
+   "cierre": "Fase 3 y mejora del 26/11 (primer escalón al 99 %), repetición del A/B"
+  },
+  {
+   "id": "TBD-07",
+   "descripcion": "Umbral de deriva de la resistencia térmica",
+   "valor": "15 %, unos 1,7 °C a 22 W, detectado promediando la meseta",
+   "estado": "Provisional por simulación",
+   "cierre": "Datos de uso diario de la Fase 1"
+  },
+  {
+   "id": "TBD-08",
+   "descripcion": "Tiempo de restitución del vigilante",
+   "valor": "5 s, equivalente a cinco latidos perdidos de 1 s",
+   "estado": "Decidido",
+   "cierre": "Prueba de caída en la Fase 3"
+  },
+  {
+   "id": "TBD-09",
+   "descripcion": "Pérdida de rendimiento admisible",
+   "valor": "20 % en carga sostenida con riesgo térmico y 0 % sin riesgo",
+   "estado": "Decidido",
+   "cierre": "Experimento A/B del 26/11/2026 (docs/verificacion/ab_20261126_1701.json), pérdida de trabajo del 11,5 % sin un solo segundo de throttling, dentro del 20 %"
+  }
+ ]
+}

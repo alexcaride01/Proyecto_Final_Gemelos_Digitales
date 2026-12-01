@@ -1,0 +1,175 @@
+{
+ "fecha": "2026-11-18",
+ "supuestos": {
+  "Ta_ajuste": 25.0,
+  "P_reposo": 7.0,
+  "exponente_rpm": 0.7,
+  "retardo_actuador_s": 6.0,
+  "tau_actuador_s": 6.0,
+  "error_modelo_interno": 0.1,
+  "sensor": "1 °C de resolución y ruido de 0,3 °C",
+  "curva_ventilador": "2600 RPM hasta 50 °C, 4000 entre 60 y 80 °C y 5400 a 92 °C, según el ensayo de carga larga",
+  "throttling_firmware": "potencia al 55 % al llegar a 100 °C, hasta bajar de 97 °C"
+ },
+ "ajuste": {
+  "Cj": 10.821751035291042,
+  "Rjh": 1.22945778004683,
+  "Ch": 799.9999999999984,
+  "Rha_2600": 0.9414925179785968,
+  "Th0": 42.32628597514809,
+  "rmse": 1.3075243092354845,
+  "tau_chip_s": 13.30488600406841,
+  "tau_disipador_s": 1736.760238420338,
+  "pend_potencia": 0.011666991426344512,
+  "pend_frecuencia": 0.0062811934258634764
+ },
+ "modelo_simulacion": {
+  "origen": "recalibrado con el ensayo de carga larga",
+  "Cj": 6.092096702321247,
+  "Rjh": 1.002797482043471,
+  "Ch": 241.1236662269556,
+  "Rha_2600": 0.6904088840659529,
+  "desfase_Ta": 8.812349194612096,
+  "tau_chip_s": 6.10913923345308,
+  "tau_disipador_s": 408.27212667512515,
+  "Rtot_carga": 1.513473802846196,
+  "T_estacionaria_22W_25C": 67.10877285722842
+ },
+ "linea_base": {
+  "sostenida_25": {
+   "Tmax": 97.5088353373364,
+   "eventos": 0,
+   "t_primer_evento": null,
+   "pct_bajo_obj": 4.2105263157894735,
+   "perf": 1.0,
+   "cambios": 0,
+   "Lmin_alcanzado": 100.0
+  },
+  "sostenida_32": {
+   "Tmax": 100.38109056002747,
+   "eventos": 53,
+   "t_primer_evento": 87.0,
+   "pct_bajo_obj": 1.7543859649122806,
+   "perf": 0.9543859649122807,
+   "cambios": 0,
+   "Lmin_alcanzado": 100.0
+  },
+  "picos_25": {
+   "Tmax": 94.28426058003394,
+   "eventos": 0,
+   "t_primer_evento": null,
+   "pct_bajo_obj": 48.24561403508772,
+   "perf": 1.0,
+   "cambios": 0,
+   "Lmin_alcanzado": 100.0
+  },
+  "picos_32": {
+   "Tmax": 100.08336674051887,
+   "eventos": 12,
+   "t_primer_evento": 148.0,
+   "pct_bajo_obj": 36.84210526315789,
+   "perf": 0.9947368421052631,
+   "cambios": 0,
+   "Lmin_alcanzado": 100.0
+  },
+  "actual_25": {
+   "Tmax": 67.03243092628864,
+   "eventos": 0,
+   "t_primer_evento": null,
+   "pct_bajo_obj": 100.0,
+   "perf": 1.0,
+   "cambios": 0,
+   "Lmin_alcanzado": 100.0
+  },
+  "actual_32": {
+   "Tmax": 74.03084637806049,
+   "eventos": 0,
+   "t_primer_evento": null,
+   "pct_bajo_obj": 100.0,
+   "perf": 1.0,
+   "cambios": 0,
+   "Lmin_alcanzado": 100.0
+  }
+ },
+ "eleccion": {
+  "Tobj": 90.0,
+  "margen": 2.0,
+  "hist": 5.0,
+  "intervalo": 20.0,
+  "ok": true,
+  "perf": 0.825563128951197,
+  "cambios": 122,
+  "Tmax": 88.61727827479807,
+  "pct": 100.0
+ },
+ "resultado": {
+  "sostenida_25": {
+   "Tmax": 83.36141570195062,
+   "eventos": 0,
+   "t_primer_evento": null,
+   "pct_bajo_obj": 100.0,
+   "perf": 0.83148578552672,
+   "cambios": 3,
+   "Lmin_alcanzado": 70.00000000000009
+  },
+  "sostenida_32": {
+   "Tmax": 88.36953945627876,
+   "eventos": 0,
+   "t_primer_evento": null,
+   "pct_bajo_obj": 100.0,
+   "perf": 0.8235516464624716,
+   "cambios": 3,
+   "Lmin_alcanzado": 70.00000000000009
+  },
+  "picos_25": {
+   "Tmax": 83.32734599872839,
+   "eventos": 0,
+   "t_primer_evento": null,
+   "pct_bajo_obj": 100.0,
+   "perf": 0.8726208682412622,
+   "cambios": 21,
+   "Lmin_alcanzado": 70.30725839075423
+  },
+  "picos_32": {
+   "Tmax": 88.61727827479807,
+   "eventos": 0,
+   "t_primer_evento": null,
+   "pct_bajo_obj": 100.0,
+   "perf": 0.8504220359955067,
+   "cambios": 21,
+   "Lmin_alcanzado": 70.01569103054292
+  },
+  "actual_25": {
+   "Tmax": 67.03243092628864,
+   "eventos": 0,
+   "t_primer_evento": null,
+   "pct_bajo_obj": 100.0,
+   "perf": 1.0,
+   "cambios": 0,
+   "Lmin_alcanzado": 100.0
+  },
+  "actual_32": {
+   "Tmax": 74.03084637806049,
+   "eventos": 0,
+   "t_primer_evento": null,
+   "pct_bajo_obj": 100.0,
+   "perf": 1.0,
+   "cambios": 0,
+   "Lmin_alcanzado": 100.0
+  }
+ },
+ "limite_minimo_alcanzado": 70.00000000000009,
+ "perdida_rendimiento_pct": {
+  "sostenida_25": 16.851421447327997,
+  "sostenida_32": 13.708742925807204,
+  "picos_25": 12.737913175873782,
+  "picos_32": 14.507837651245358,
+  "actual_25": 0.0,
+  "actual_32": 0.0
+ },
+ "deriva_R15_dT_22W": 1.6852318586489923,
+ "barrido": {
+  "combinaciones": 81,
+  "validas": 4
+ }
+}
