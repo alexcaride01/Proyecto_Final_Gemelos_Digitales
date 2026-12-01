@@ -1,0 +1,32 @@
+{
+ "reposo": {
+  "segundos": 120,
+  "carga_media": 7.4,
+  "P_media": 5.71,
+  "T_inicio": 45.0,
+  "T_ultimo_minuto": 43.1,
+  "T_max": 46.0,
+  "rpm_ultimo_minuto": 2100.0,
+  "f_media": 1152.0
+ },
+ "v01_100": {
+  "segundos": 82,
+  "carga_media": 99.7,
+  "P_media": 36.49,
+  "T_inicio": 66.0,
+  "T_ultimo_minuto": 89.9,
+  "T_max": 95.0,
+  "rpm_ultimo_minuto": 3738.0,
+  "f_media": 3056.0
+ },
+ "v02_0": {
+  "segundos": 40,
+  "carga_media": 12.4,
+  "P_media": 7.06,
+  "T_inicio": 73.5,
+  "T_ultimo_minuto": 54.8,
+  "T_max": 73.5,
+  "rpm_ultimo_minuto": 4000.0,
+  "f_media": 1548.0
+ }
+}

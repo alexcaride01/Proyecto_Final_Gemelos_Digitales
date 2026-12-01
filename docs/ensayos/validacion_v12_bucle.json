@@ -1,0 +1,47 @@
+{
+ "bc4": {
+  "gpu_media_en_carga": 0.1,
+  "v1.1": {
+   "s_con_limite_en_carga": 236,
+   "s_en_carga_que_permitirian_subir": 0,
+   "pico_subir_minimo_en_carga": 85.2,
+   "permite_subir_al_acabar": true
+  },
+  "v1.2": {
+   "s_con_limite_en_carga": 236,
+   "s_en_carga_que_permitirian_subir": 0,
+   "pico_subir_minimo_en_carga": 91.3,
+   "permite_subir_al_acabar": true
+  }
+ },
+ "bc5": {
+  "gpu_media_en_carga": 68.9,
+  "v1.1": {
+   "s_con_limite_en_carga": 96,
+   "s_en_carga_que_permitirian_subir": 0,
+   "pico_subir_minimo_en_carga": 83.3,
+   "permite_subir_al_acabar": null
+  },
+  "v1.2": {
+   "s_con_limite_en_carga": 96,
+   "s_en_carga_que_permitirian_subir": 0,
+   "pico_subir_minimo_en_carga": 88.3,
+   "permite_subir_al_acabar": null
+  }
+ },
+ "bc6": {
+  "gpu_media_en_carga": 0.2,
+  "v1.1": {
+   "s_con_limite_en_carga": 235,
+   "s_en_carga_que_permitirian_subir": 0,
+   "pico_subir_minimo_en_carga": 86.4,
+   "permite_subir_al_acabar": true
+  },
+  "v1.2": {
+   "s_con_limite_en_carga": 235,
+   "s_en_carga_que_permitirian_subir": 0,
+   "pico_subir_minimo_en_carga": 91.7,
+   "permite_subir_al_acabar": true
+  }
+ }
+}

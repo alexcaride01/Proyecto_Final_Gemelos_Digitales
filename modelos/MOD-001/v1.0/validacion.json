@@ -1,0 +1,1315 @@
+{
+ "version": "v1.0",
+ "umbral_anticipacion": 88.0,
+ "conjuntos": {
+  "escalones (calibración)": {
+   "rol": "calibracion",
+   "fichero": "data\\ensayos\\escalones_20261122_1447.csv",
+   "segundos": 3305,
+   "variantes": {
+    "completo": {
+     "h30": {
+      "n": 3245,
+      "mae_modelo": 2.836414904492871,
+      "mae_persistencia": 3.3987673343605547,
+      "mae_lineal": 6.561479198767334,
+      "p95_modelo": 18.716480196120045,
+      "sesgo_modelo": -0.4086941595729923,
+      "n_transitorios": 519,
+      "mae_modelo_transitorios": 2.450052445946307,
+      "mae_persistencia_transitorios": 6.300578034682081,
+      "mae_lineal_transitorios": 13.337186897880539,
+      "n_cambio_carga": 453
+     },
+     "h60": {
+      "n": 3215,
+      "mae_modelo": 5.091223287607932,
+      "mae_persistencia": 5.97760497667185,
+      "mae_lineal": 13.338724727838258,
+      "p95_modelo": 28.965873993971638,
+      "sesgo_modelo": -0.8708054427040448,
+      "n_transitorios": 554,
+      "mae_modelo_transitorios": 2.350018073035004,
+      "mae_persistencia_transitorios": 7.180505415162455,
+      "mae_lineal_transitorios": 26.949458483754512,
+      "n_cambio_carga": 820
+     },
+     "anticipacion": {
+      "episodios": 2,
+      "previstos": 2,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 25.5,
+      "T_max": 94.5,
+      "segundos": 3305
+     }
+    },
+    "sin_politica": {
+     "h30": {
+      "n": 3245,
+      "mae_modelo": 3.0549510047524024,
+      "mae_persistencia": 3.3987673343605547,
+      "mae_lineal": 6.561479198767334,
+      "p95_modelo": 18.716480196120045,
+      "sesgo_modelo": -0.060718454800571316,
+      "n_transitorios": 519,
+      "mae_modelo_transitorios": 3.633380051470387,
+      "mae_persistencia_transitorios": 6.300578034682081,
+      "mae_lineal_transitorios": 13.337186897880539,
+      "n_cambio_carga": 453
+     },
+     "h60": {
+      "n": 3215,
+      "mae_modelo": 5.602935180439973,
+      "mae_persistencia": 5.97760497667185,
+      "mae_lineal": 13.338724727838258,
+      "p95_modelo": 29.06275562351644,
+      "sesgo_modelo": -0.09731034199096524,
+      "n_transitorios": 554,
+      "mae_modelo_transitorios": 4.57437757630966,
+      "mae_persistencia_transitorios": 7.180505415162455,
+      "mae_lineal_transitorios": 26.949458483754512,
+      "n_cambio_carga": 820
+     },
+     "anticipacion": {
+      "episodios": 2,
+      "previstos": 2,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 25.5,
+      "T_max": 94.5,
+      "segundos": 3305
+     }
+    },
+    "sin_ventilador": {
+     "h30": {
+      "n": 3245,
+      "mae_modelo": 2.8360844791087567,
+      "mae_persistencia": 3.3987673343605547,
+      "mae_lineal": 6.561479198767334,
+      "p95_modelo": 18.709107886135367,
+      "sesgo_modelo": -0.41010931400699846,
+      "n_transitorios": 519,
+      "mae_modelo_transitorios": 2.4469442665599312,
+      "mae_persistencia_transitorios": 6.300578034682081,
+      "mae_lineal_transitorios": 13.337186897880539,
+      "n_cambio_carga": 453
+     },
+     "h60": {
+      "n": 3215,
+      "mae_modelo": 5.0916182056579355,
+      "mae_persistencia": 5.97760497667185,
+      "mae_lineal": 13.338724727838258,
+      "p95_modelo": 28.965873993971638,
+      "sesgo_modelo": -0.8778074897742327,
+      "n_transitorios": 554,
+      "mae_modelo_transitorios": 2.3456285686307736,
+      "mae_persistencia_transitorios": 7.180505415162455,
+      "mae_lineal_transitorios": 26.949458483754512,
+      "n_cambio_carga": 820
+     },
+     "anticipacion": {
+      "episodios": 2,
+      "previstos": 2,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 25.5,
+      "T_max": 94.5,
+      "segundos": 3305
+     }
+    },
+    "solo_circuito": {
+     "h30": {
+      "n": 3245,
+      "mae_modelo": 3.191936924984468,
+      "mae_persistencia": 3.3987673343605547,
+      "mae_lineal": 6.561479198767334,
+      "p95_modelo": 18.954776121500238,
+      "sesgo_modelo": 0.016980354780277842,
+      "n_transitorios": 519,
+      "mae_modelo_transitorios": 3.324458059592941,
+      "mae_persistencia_transitorios": 6.300578034682081,
+      "mae_lineal_transitorios": 13.337186897880539,
+      "n_cambio_carga": 453
+     },
+     "h60": {
+      "n": 3215,
+      "mae_modelo": 5.6747034197917765,
+      "mae_persistencia": 5.97760497667185,
+      "mae_lineal": 13.338724727838258,
+      "p95_modelo": 28.664844725340192,
+      "sesgo_modelo": 0.0493838199547488,
+      "n_transitorios": 554,
+      "mae_modelo_transitorios": 4.2828297089005245,
+      "mae_persistencia_transitorios": 7.180505415162455,
+      "mae_lineal_transitorios": 26.949458483754512,
+      "n_cambio_carga": 820
+     },
+     "anticipacion": {
+      "episodios": 2,
+      "previstos": 2,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 19.5,
+      "T_max": 94.5,
+      "segundos": 3305
+     }
+    },
+    "dos_nodos": {
+     "h30": {
+      "n": 3245,
+      "mae_modelo": 2.865069111310247,
+      "mae_persistencia": 3.3987673343605547,
+      "mae_lineal": 6.561479198767334,
+      "p95_modelo": 18.675721314431307,
+      "sesgo_modelo": -0.38067701340775645,
+      "n_transitorios": 519,
+      "mae_modelo_transitorios": 2.569046543836249,
+      "mae_persistencia_transitorios": 6.300578034682081,
+      "mae_lineal_transitorios": 13.337186897880539,
+      "n_cambio_carga": 453
+     },
+     "h60": {
+      "n": 3215,
+      "mae_modelo": 5.136908501733812,
+      "mae_persistencia": 5.97760497667185,
+      "mae_lineal": 13.338724727838258,
+      "p95_modelo": 28.93342478371693,
+      "sesgo_modelo": -0.8105537228066401,
+      "n_transitorios": 554,
+      "mae_modelo_transitorios": 2.4550513077060203,
+      "mae_persistencia_transitorios": 7.180505415162455,
+      "mae_lineal_transitorios": 26.949458483754512,
+      "n_cambio_carga": 820
+     },
+     "anticipacion": {
+      "episodios": 2,
+      "previstos": 2,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 19.5,
+      "T_max": 94.5,
+      "segundos": 3305
+     }
+    }
+   }
+  },
+  "carga larga 18/11": {
+   "rol": "validacion",
+   "fichero": "data\\ensayos\\carga_larga_20261118_1619.csv",
+   "segundos": 961,
+   "variantes": {
+    "completo": {
+     "h30": {
+      "n": 901,
+      "mae_modelo": 1.6784847707670636,
+      "mae_persistencia": 1.7641509433962264,
+      "mae_lineal": 4.090455049944506,
+      "p95_modelo": 8.599581653517916,
+      "sesgo_modelo": 0.145900423211778,
+      "n_transitorios": 81,
+      "mae_modelo_transitorios": 1.9026285250856063,
+      "mae_persistencia_transitorios": 3.9660493827160495,
+      "mae_lineal_transitorios": 8.941358024691358,
+      "n_cambio_carga": 73
+     },
+     "h60": {
+      "n": 871,
+      "mae_modelo": 2.40555124130787,
+      "mae_persistencia": 2.642843474933027,
+      "mae_lineal": 7.626004592422503,
+      "p95_modelo": 13.465215748986232,
+      "sesgo_modelo": 0.6684864494292265,
+      "n_transitorios": 114,
+      "mae_modelo_transitorios": 1.7963530072176956,
+      "mae_persistencia_transitorios": 4.098684210526316,
+      "mae_lineal_transitorios": 14.212719298245615,
+      "n_cambio_carga": 105
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": null,
+      "T_max": 71.0,
+      "segundos": 961
+     }
+    },
+    "sin_politica": {
+     "h30": {
+      "n": 901,
+      "mae_modelo": 1.6784847707670636,
+      "mae_persistencia": 1.7641509433962264,
+      "mae_lineal": 4.090455049944506,
+      "p95_modelo": 8.599581653517916,
+      "sesgo_modelo": 0.145900423211778,
+      "n_transitorios": 81,
+      "mae_modelo_transitorios": 1.9026285250856063,
+      "mae_persistencia_transitorios": 3.9660493827160495,
+      "mae_lineal_transitorios": 8.941358024691358,
+      "n_cambio_carga": 73
+     },
+     "h60": {
+      "n": 871,
+      "mae_modelo": 2.40555124130787,
+      "mae_persistencia": 2.642843474933027,
+      "mae_lineal": 7.626004592422503,
+      "p95_modelo": 13.465215748986232,
+      "sesgo_modelo": 0.6684864494292265,
+      "n_transitorios": 114,
+      "mae_modelo_transitorios": 1.7963530072176956,
+      "mae_persistencia_transitorios": 4.098684210526316,
+      "mae_lineal_transitorios": 14.212719298245615,
+      "n_cambio_carga": 105
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": null,
+      "T_max": 71.0,
+      "segundos": 961
+     }
+    },
+    "sin_ventilador": {
+     "h30": {
+      "n": 901,
+      "mae_modelo": 1.677762617770914,
+      "mae_persistencia": 1.7641509433962264,
+      "mae_lineal": 4.090455049944506,
+      "p95_modelo": 8.588488972631112,
+      "sesgo_modelo": 0.13688119800043758,
+      "n_transitorios": 81,
+      "mae_modelo_transitorios": 1.904577240821094,
+      "mae_persistencia_transitorios": 3.9660493827160495,
+      "mae_lineal_transitorios": 8.941358024691358,
+      "n_cambio_carga": 73
+     },
+     "h60": {
+      "n": 871,
+      "mae_modelo": 2.4038491960734354,
+      "mae_persistencia": 2.642843474933027,
+      "mae_lineal": 7.626004592422503,
+      "p95_modelo": 13.44107847241969,
+      "sesgo_modelo": 0.6237669855472564,
+      "n_transitorios": 114,
+      "mae_modelo_transitorios": 1.812530394738777,
+      "mae_persistencia_transitorios": 4.098684210526316,
+      "mae_lineal_transitorios": 14.212719298245615,
+      "n_cambio_carga": 105
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": null,
+      "T_max": 71.0,
+      "segundos": 961
+     }
+    },
+    "solo_circuito": {
+     "h30": {
+      "n": 901,
+      "mae_modelo": 4.1626462541955105,
+      "mae_persistencia": 1.7641509433962264,
+      "mae_lineal": 4.090455049944506,
+      "p95_modelo": 9.210232180786441,
+      "sesgo_modelo": 3.512072761641062,
+      "n_transitorios": 81,
+      "mae_modelo_transitorios": 2.92345674576943,
+      "mae_persistencia_transitorios": 3.9660493827160495,
+      "mae_lineal_transitorios": 8.941358024691358,
+      "n_cambio_carga": 73
+     },
+     "h60": {
+      "n": 871,
+      "mae_modelo": 5.101198774508142,
+      "mae_persistencia": 2.642843474933027,
+      "mae_lineal": 7.626004592422503,
+      "p95_modelo": 16.592253218442472,
+      "sesgo_modelo": 4.261569339104736,
+      "n_transitorios": 114,
+      "mae_modelo_transitorios": 3.6150278274299628,
+      "mae_persistencia_transitorios": 4.098684210526316,
+      "mae_lineal_transitorios": 14.212719298245615,
+      "n_cambio_carga": 105
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": null,
+      "T_max": 71.0,
+      "segundos": 961
+     }
+    },
+    "dos_nodos": {
+     "h30": {
+      "n": 901,
+      "mae_modelo": 1.6809759929805508,
+      "mae_persistencia": 1.7641509433962264,
+      "mae_lineal": 4.090455049944506,
+      "p95_modelo": 8.502767097482163,
+      "sesgo_modelo": 0.016828957239335227,
+      "n_transitorios": 81,
+      "mae_modelo_transitorios": 1.8501187092785836,
+      "mae_persistencia_transitorios": 3.9660493827160495,
+      "mae_lineal_transitorios": 8.941358024691358,
+      "n_cambio_carga": 73
+     },
+     "h60": {
+      "n": 871,
+      "mae_modelo": 2.436063302540781,
+      "mae_persistencia": 2.642843474933027,
+      "mae_lineal": 7.626004592422503,
+      "p95_modelo": 13.312160493406068,
+      "sesgo_modelo": 0.5044043280331322,
+      "n_transitorios": 114,
+      "mae_modelo_transitorios": 1.7995904886920495,
+      "mae_persistencia_transitorios": 4.098684210526316,
+      "mae_lineal_transitorios": 14.212719298245615,
+      "n_cambio_carga": 105
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": null,
+      "T_max": 71.0,
+      "segundos": 961
+     }
+    }
+   }
+  },
+  "caso C, fase 0": {
+   "rol": "validacion",
+   "fichero": "docs\\fase0_prueba_caso_c.csv",
+   "segundos": 166,
+   "variantes": {
+    "completo": {
+     "h30": {
+      "n": 106,
+      "mae_modelo": 2.628630995994378,
+      "mae_persistencia": 4.2075471698113205,
+      "mae_lineal": 5.617924528301887,
+      "p95_modelo": 7.370140850916025,
+      "sesgo_modelo": 1.5800905726964698,
+      "n_transitorios": 63,
+      "mae_modelo_transitorios": 2.8096046689097034,
+      "mae_persistencia_transitorios": 5.158730158730159,
+      "mae_lineal_transitorios": 7.079365079365079,
+      "n_cambio_carga": 20
+     },
+     "h60": {
+      "n": 76,
+      "mae_modelo": 5.517111421470804,
+      "mae_persistencia": 6.114035087719299,
+      "mae_lineal": 15.6359649122807,
+      "p95_modelo": 9.484132682438382,
+      "sesgo_modelo": 5.428376650177245,
+      "n_transitorios": 46,
+      "mae_modelo_transitorios": 6.059841297966339,
+      "mae_persistencia_transitorios": 6.282608695652174,
+      "mae_lineal_transitorios": 15.847826086956522,
+      "n_cambio_carga": 19
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": null,
+      "T_max": 70.0,
+      "segundos": 166
+     }
+    },
+    "sin_politica": {
+     "h30": {
+      "n": 106,
+      "mae_modelo": 2.628630995994378,
+      "mae_persistencia": 4.2075471698113205,
+      "mae_lineal": 5.617924528301887,
+      "p95_modelo": 7.370140850916025,
+      "sesgo_modelo": 1.5800905726964698,
+      "n_transitorios": 63,
+      "mae_modelo_transitorios": 2.8096046689097034,
+      "mae_persistencia_transitorios": 5.158730158730159,
+      "mae_lineal_transitorios": 7.079365079365079,
+      "n_cambio_carga": 20
+     },
+     "h60": {
+      "n": 76,
+      "mae_modelo": 5.517111421470804,
+      "mae_persistencia": 6.114035087719299,
+      "mae_lineal": 15.6359649122807,
+      "p95_modelo": 9.484132682438382,
+      "sesgo_modelo": 5.428376650177245,
+      "n_transitorios": 46,
+      "mae_modelo_transitorios": 6.059841297966339,
+      "mae_persistencia_transitorios": 6.282608695652174,
+      "mae_lineal_transitorios": 15.847826086956522,
+      "n_cambio_carga": 19
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": null,
+      "T_max": 70.0,
+      "segundos": 166
+     }
+    },
+    "sin_ventilador": {
+     "h30": {
+      "n": 106,
+      "mae_modelo": 2.6381365709163886,
+      "mae_persistencia": 4.2075471698113205,
+      "mae_lineal": 5.617924528301887,
+      "p95_modelo": 7.4294846497741585,
+      "sesgo_modelo": 1.6376183792457089,
+      "n_transitorios": 63,
+      "mae_modelo_transitorios": 2.8104422395235047,
+      "mae_persistencia_transitorios": 5.158730158730159,
+      "mae_lineal_transitorios": 7.079365079365079,
+      "n_cambio_carga": 20
+     },
+     "h60": {
+      "n": 76,
+      "mae_modelo": 5.73675752005454,
+      "mae_persistencia": 6.114035087719299,
+      "mae_lineal": 15.6359649122807,
+      "p95_modelo": 9.80602204529578,
+      "sesgo_modelo": 5.685100806415143,
+      "n_transitorios": 46,
+      "mae_modelo_transitorios": 6.264571881992356,
+      "mae_persistencia_transitorios": 6.282608695652174,
+      "mae_lineal_transitorios": 15.847826086956522,
+      "n_cambio_carga": 19
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": null,
+      "T_max": 70.0,
+      "segundos": 166
+     }
+    },
+    "solo_circuito": {
+     "h30": {
+      "n": 106,
+      "mae_modelo": 2.5388931116130795,
+      "mae_persistencia": 4.2075471698113205,
+      "mae_lineal": 5.617924528301887,
+      "p95_modelo": 7.9262721673663545,
+      "sesgo_modelo": 2.0899131274368954,
+      "n_transitorios": 63,
+      "mae_modelo_transitorios": 2.731377405880893,
+      "mae_persistencia_transitorios": 5.158730158730159,
+      "mae_lineal_transitorios": 7.079365079365079,
+      "n_cambio_carga": 20
+     },
+     "h60": {
+      "n": 76,
+      "mae_modelo": 6.450870551632455,
+      "mae_persistencia": 6.114035087719299,
+      "mae_lineal": 15.6359649122807,
+      "p95_modelo": 10.317275935455417,
+      "sesgo_modelo": 6.429373610136614,
+      "n_transitorios": 46,
+      "mae_modelo_transitorios": 7.059212686766864,
+      "mae_persistencia_transitorios": 6.282608695652174,
+      "mae_lineal_transitorios": 15.847826086956522,
+      "n_cambio_carga": 19
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": null,
+      "T_max": 70.0,
+      "segundos": 166
+     }
+    },
+    "dos_nodos": {
+     "h30": {
+      "n": 106,
+      "mae_modelo": 2.8357445150276734,
+      "mae_persistencia": 4.2075471698113205,
+      "mae_lineal": 5.617924528301887,
+      "p95_modelo": 7.605953040940024,
+      "sesgo_modelo": 1.7585582681215608,
+      "n_transitorios": 63,
+      "mae_modelo_transitorios": 3.016729318052628,
+      "mae_persistencia_transitorios": 5.158730158730159,
+      "mae_lineal_transitorios": 7.079365079365079,
+      "n_cambio_carga": 20
+     },
+     "h60": {
+      "n": 76,
+      "mae_modelo": 5.601443448131048,
+      "mae_persistencia": 6.114035087719299,
+      "mae_lineal": 15.6359649122807,
+      "p95_modelo": 9.610478547874862,
+      "sesgo_modelo": 5.536374940683505,
+      "n_transitorios": 46,
+      "mae_modelo_transitorios": 6.104649112632153,
+      "mae_persistencia_transitorios": 6.282608695652174,
+      "mae_lineal_transitorios": 15.847826086956522,
+      "n_cambio_carga": 19
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": null,
+      "T_max": 70.0,
+      "segundos": 166
+     }
+    }
+   }
+  },
+  "carga variable V1": {
+   "rol": "validacion",
+   "fichero": "data\\ensayos\\variable_v1_20261122_1647.csv",
+   "segundos": 1512,
+   "variantes": {
+    "completo": {
+     "h30": {
+      "n": 1452,
+      "mae_modelo": 10.002647495872125,
+      "mae_persistencia": 12.108815426997245,
+      "mae_lineal": 22.041322314049587,
+      "p95_modelo": 35.24727820061407,
+      "sesgo_modelo": -2.107362839703945,
+      "n_transitorios": 425,
+      "mae_modelo_transitorios": 3.0665614764889098,
+      "mae_persistencia_transitorios": 8.27764705882353,
+      "mae_lineal_transitorios": 21.627058823529413,
+      "n_cambio_carga": 751
+     },
+     "h60": {
+      "n": 1422,
+      "mae_modelo": 16.399955835787537,
+      "mae_persistencia": 18.19971870604782,
+      "mae_lineal": 43.920534458509145,
+      "p95_modelo": 46.28542372011763,
+      "sesgo_modelo": -3.610994864689604,
+      "n_transitorios": 233,
+      "mae_modelo_transitorios": 3.528979386852219,
+      "mae_persistencia_transitorios": 10.877682403433477,
+      "mae_lineal_transitorios": 45.967811158798284,
+      "n_cambio_carga": 1139
+     },
+     "anticipacion": {
+      "episodios": 5,
+      "previstos": 3,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 16.666666666666668,
+      "T_max": 95.0,
+      "segundos": 1512
+     }
+    },
+    "sin_politica": {
+     "h30": {
+      "n": 1452,
+      "mae_modelo": 11.51497118026883,
+      "mae_persistencia": 12.108815426997245,
+      "mae_lineal": 22.041322314049587,
+      "p95_modelo": 35.24727820061407,
+      "sesgo_modelo": 0.04213307936772902,
+      "n_transitorios": 425,
+      "mae_modelo_transitorios": 5.899510508090234,
+      "mae_persistencia_transitorios": 8.27764705882353,
+      "mae_lineal_transitorios": 21.627058823529413,
+      "n_cambio_carga": 751
+     },
+     "h60": {
+      "n": 1422,
+      "mae_modelo": 18.342028529059913,
+      "mae_persistencia": 18.19971870604782,
+      "mae_lineal": 43.920534458509145,
+      "p95_modelo": 46.28542372011763,
+      "sesgo_modelo": 0.06222312016480756,
+      "n_transitorios": 233,
+      "mae_modelo_transitorios": 8.321283113532756,
+      "mae_persistencia_transitorios": 10.877682403433477,
+      "mae_lineal_transitorios": 45.967811158798284,
+      "n_cambio_carga": 1139
+     },
+     "anticipacion": {
+      "episodios": 5,
+      "previstos": 4,
+      "falsas_alarmas": 4,
+      "antelacion_media_s": 15.0,
+      "T_max": 95.0,
+      "segundos": 1512
+     }
+    },
+    "sin_ventilador": {
+     "h30": {
+      "n": 1452,
+      "mae_modelo": 10.001284942214415,
+      "mae_persistencia": 12.108815426997245,
+      "mae_lineal": 22.041322314049587,
+      "p95_modelo": 35.255614588497885,
+      "sesgo_modelo": -2.106664825401769,
+      "n_transitorios": 425,
+      "mae_modelo_transitorios": 3.060842867132941,
+      "mae_persistencia_transitorios": 8.27764705882353,
+      "mae_lineal_transitorios": 21.627058823529413,
+      "n_cambio_carga": 751
+     },
+     "h60": {
+      "n": 1422,
+      "mae_modelo": 16.40029588550913,
+      "mae_persistencia": 18.19971870604782,
+      "mae_lineal": 43.920534458509145,
+      "p95_modelo": 46.33412070814956,
+      "sesgo_modelo": -3.608089051852582,
+      "n_transitorios": 233,
+      "mae_modelo_transitorios": 3.476420673308171,
+      "mae_persistencia_transitorios": 10.877682403433477,
+      "mae_lineal_transitorios": 45.967811158798284,
+      "n_cambio_carga": 1139
+     },
+     "anticipacion": {
+      "episodios": 5,
+      "previstos": 3,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 17.0,
+      "T_max": 95.0,
+      "segundos": 1512
+     }
+    },
+    "solo_circuito": {
+     "h30": {
+      "n": 1452,
+      "mae_modelo": 11.697730627031229,
+      "mae_persistencia": 12.108815426997245,
+      "mae_lineal": 22.041322314049587,
+      "p95_modelo": 33.19869039692842,
+      "sesgo_modelo": 0.25391153947171397,
+      "n_transitorios": 425,
+      "mae_modelo_transitorios": 6.248018162452936,
+      "mae_persistencia_transitorios": 8.27764705882353,
+      "mae_lineal_transitorios": 21.627058823529413,
+      "n_cambio_carga": 751
+     },
+     "h60": {
+      "n": 1422,
+      "mae_modelo": 18.277154194576152,
+      "mae_persistencia": 18.19971870604782,
+      "mae_lineal": 43.920534458509145,
+      "p95_modelo": 44.73703528544197,
+      "sesgo_modelo": 0.40634214173420796,
+      "n_transitorios": 233,
+      "mae_modelo_transitorios": 8.210928968986094,
+      "mae_persistencia_transitorios": 10.877682403433477,
+      "mae_lineal_transitorios": 45.967811158798284,
+      "n_cambio_carga": 1139
+     },
+     "anticipacion": {
+      "episodios": 5,
+      "previstos": 4,
+      "falsas_alarmas": 4,
+      "antelacion_media_s": 14.75,
+      "T_max": 95.0,
+      "segundos": 1512
+     }
+    },
+    "dos_nodos": {
+     "h30": {
+      "n": 1452,
+      "mae_modelo": 10.112425740573183,
+      "mae_persistencia": 12.108815426997245,
+      "mae_lineal": 22.041322314049587,
+      "p95_modelo": 34.77338749938877,
+      "sesgo_modelo": -2.0801012232210643,
+      "n_transitorios": 425,
+      "mae_modelo_transitorios": 3.627433173310875,
+      "mae_persistencia_transitorios": 8.27764705882353,
+      "mae_lineal_transitorios": 21.627058823529413,
+      "n_cambio_carga": 751
+     },
+     "h60": {
+      "n": 1422,
+      "mae_modelo": 16.413237183946286,
+      "mae_persistencia": 18.19971870604782,
+      "mae_lineal": 43.920534458509145,
+      "p95_modelo": 46.10511526188051,
+      "sesgo_modelo": -3.492763401451933,
+      "n_transitorios": 233,
+      "mae_modelo_transitorios": 4.128516720353876,
+      "mae_persistencia_transitorios": 10.877682403433477,
+      "mae_lineal_transitorios": 45.967811158798284,
+      "n_cambio_carga": 1139
+     },
+     "anticipacion": {
+      "episodios": 5,
+      "previstos": 3,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 13.666666666666666,
+      "T_max": 95.0,
+      "segundos": 1512
+     }
+    }
+   }
+  },
+  "carga variable V1 cortado": {
+   "rol": "validacion",
+   "fichero": "data\\ensayos\\variable_v1corte_20261122_1624.csv",
+   "segundos": 242,
+   "variantes": {
+    "completo": {
+     "h30": {
+      "n": 182,
+      "mae_modelo": 11.545041182095819,
+      "mae_persistencia": 15.214285714285714,
+      "mae_lineal": 20.37912087912088,
+      "p95_modelo": 39.993119165215454,
+      "sesgo_modelo": -2.6147363559157166,
+      "n_transitorios": 50,
+      "mae_modelo_transitorios": 4.070711767694831,
+      "mae_persistencia_transitorios": 11.34,
+      "mae_lineal_transitorios": 28.07,
+      "n_cambio_carga": 67
+     },
+     "h60": {
+      "n": 152,
+      "mae_modelo": 23.62133715060809,
+      "mae_persistencia": 28.13157894736842,
+      "mae_lineal": 45.421052631578945,
+      "p95_modelo": 50.315152927986986,
+      "sesgo_modelo": -10.824317218406078,
+      "n_transitorios": 17,
+      "mae_modelo_transitorios": 6.36213033876951,
+      "mae_persistencia_transitorios": 13.088235294117647,
+      "mae_lineal_transitorios": 82.5,
+      "n_cambio_carga": 102
+     },
+     "anticipacion": {
+      "episodios": 1,
+      "previstos": 1,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 16.0,
+      "T_max": 95.0,
+      "segundos": 242
+     }
+    },
+    "sin_politica": {
+     "h30": {
+      "n": 182,
+      "mae_modelo": 13.503449022075682,
+      "mae_persistencia": 15.214285714285714,
+      "mae_lineal": 20.37912087912088,
+      "p95_modelo": 39.993119165215454,
+      "sesgo_modelo": 0.3380388709552911,
+      "n_transitorios": 50,
+      "mae_modelo_transitorios": 5.50579418175784,
+      "mae_persistencia_transitorios": 11.34,
+      "mae_lineal_transitorios": 28.07,
+      "n_cambio_carga": 67
+     },
+     "h60": {
+      "n": 152,
+      "mae_modelo": 28.203009775297765,
+      "mae_persistencia": 28.13157894736842,
+      "mae_lineal": 45.421052631578945,
+      "p95_modelo": 50.315152927986986,
+      "sesgo_modelo": -5.309480824322074,
+      "n_transitorios": 17,
+      "mae_modelo_transitorios": 7.017505740220953,
+      "mae_persistencia_transitorios": 13.088235294117647,
+      "mae_lineal_transitorios": 82.5,
+      "n_cambio_carga": 102
+     },
+     "anticipacion": {
+      "episodios": 1,
+      "previstos": 1,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 16.0,
+      "T_max": 95.0,
+      "segundos": 242
+     }
+    },
+    "sin_ventilador": {
+     "h30": {
+      "n": 182,
+      "mae_modelo": 11.5381366125428,
+      "mae_persistencia": 15.214285714285714,
+      "mae_lineal": 20.37912087912088,
+      "p95_modelo": 39.99146565018271,
+      "sesgo_modelo": -2.6055644053152545,
+      "n_transitorios": 50,
+      "mae_modelo_transitorios": 4.048930974375918,
+      "mae_persistencia_transitorios": 11.34,
+      "mae_lineal_transitorios": 28.07,
+      "n_cambio_carga": 67
+     },
+     "h60": {
+      "n": 152,
+      "mae_modelo": 23.618148405386695,
+      "mae_persistencia": 28.13157894736842,
+      "mae_lineal": 45.421052631578945,
+      "p95_modelo": 50.3074388597213,
+      "sesgo_modelo": -10.75434835081382,
+      "n_transitorios": 17,
+      "mae_modelo_transitorios": 6.207891408992304,
+      "mae_persistencia_transitorios": 13.088235294117647,
+      "mae_lineal_transitorios": 82.5,
+      "n_cambio_carga": 102
+     },
+     "anticipacion": {
+      "episodios": 1,
+      "previstos": 1,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 16.0,
+      "T_max": 95.0,
+      "segundos": 242
+     }
+    },
+    "solo_circuito": {
+     "h30": {
+      "n": 182,
+      "mae_modelo": 14.864892404182593,
+      "mae_persistencia": 15.214285714285714,
+      "mae_lineal": 20.37912087912088,
+      "p95_modelo": 42.02507217015719,
+      "sesgo_modelo": -2.9026012105434567,
+      "n_transitorios": 50,
+      "mae_modelo_transitorios": 6.32351219745957,
+      "mae_persistencia_transitorios": 11.34,
+      "mae_lineal_transitorios": 28.07,
+      "n_cambio_carga": 67
+     },
+     "h60": {
+      "n": 152,
+      "mae_modelo": 28.931125923072997,
+      "mae_persistencia": 28.13157894736842,
+      "mae_lineal": 45.421052631578945,
+      "p95_modelo": 52.01341204770421,
+      "sesgo_modelo": -8.359163888436395,
+      "n_transitorios": 17,
+      "mae_modelo_transitorios": 7.45982442766357,
+      "mae_persistencia_transitorios": 13.088235294117647,
+      "mae_lineal_transitorios": 82.5,
+      "n_cambio_carga": 102
+     },
+     "anticipacion": {
+      "episodios": 1,
+      "previstos": 1,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 8.0,
+      "T_max": 95.0,
+      "segundos": 242
+     }
+    },
+    "dos_nodos": {
+     "h30": {
+      "n": 182,
+      "mae_modelo": 12.033180162959523,
+      "mae_persistencia": 15.214285714285714,
+      "mae_lineal": 20.37912087912088,
+      "p95_modelo": 39.76904828122788,
+      "sesgo_modelo": -2.570233763306098,
+      "n_transitorios": 50,
+      "mae_modelo_transitorios": 5.173002065980398,
+      "mae_persistencia_transitorios": 11.34,
+      "mae_lineal_transitorios": 28.07,
+      "n_cambio_carga": 67
+     },
+     "h60": {
+      "n": 152,
+      "mae_modelo": 23.733375828807276,
+      "mae_persistencia": 28.13157894736842,
+      "mae_lineal": 45.421052631578945,
+      "p95_modelo": 50.05780821527156,
+      "sesgo_modelo": -10.6911601402603,
+      "n_transitorios": 17,
+      "mae_modelo_transitorios": 6.882905106178995,
+      "mae_persistencia_transitorios": 13.088235294117647,
+      "mae_lineal_transitorios": 82.5,
+      "n_cambio_carga": 102
+     },
+     "anticipacion": {
+      "episodios": 1,
+      "previstos": 1,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 8.0,
+      "T_max": 95.0,
+      "segundos": 242
+     }
+    }
+   }
+  },
+  "carga variable V2": {
+   "rol": "validacion",
+   "fichero": "data\\ensayos\\variable_v2_20261122_2030.csv",
+   "segundos": 1512,
+   "variantes": {
+    "completo": {
+     "h30": {
+      "n": 1452,
+      "mae_modelo": 9.305040494927033,
+      "mae_persistencia": 10.59228650137741,
+      "mae_lineal": 20.090220385674932,
+      "p95_modelo": 33.44250832082885,
+      "sesgo_modelo": -1.635532644680848,
+      "n_transitorios": 370,
+      "mae_modelo_transitorios": 2.928445544330799,
+      "mae_persistencia_transitorios": 7.359459459459459,
+      "mae_lineal_transitorios": 19.917567567567566,
+      "n_cambio_carga": 777
+     },
+     "h60": {
+      "n": 1422,
+      "mae_modelo": 15.084709085274392,
+      "mae_persistencia": 16.276371308016877,
+      "mae_lineal": 40.24683544303797,
+      "p95_modelo": 42.53688758927002,
+      "sesgo_modelo": -3.274346741690985,
+      "n_transitorios": 194,
+      "mae_modelo_transitorios": 3.4852839095395804,
+      "mae_persistencia_transitorios": 9.396907216494846,
+      "mae_lineal_transitorios": 43.57216494845361,
+      "n_cambio_carga": 1156
+     },
+     "anticipacion": {
+      "episodios": 5,
+      "previstos": 5,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 16.8,
+      "T_max": 94.0,
+      "segundos": 1512
+     }
+    },
+    "sin_politica": {
+     "h30": {
+      "n": 1452,
+      "mae_modelo": 10.509765400153219,
+      "mae_persistencia": 10.59228650137741,
+      "mae_lineal": 20.090220385674932,
+      "p95_modelo": 33.526619741900085,
+      "sesgo_modelo": 0.031827532611615125,
+      "n_transitorios": 370,
+      "mae_modelo_transitorios": 5.024750818456537,
+      "mae_persistencia_transitorios": 7.359459459459459,
+      "mae_lineal_transitorios": 19.917567567567566,
+      "n_cambio_carga": 777
+     },
+     "h60": {
+      "n": 1422,
+      "mae_modelo": 17.232853204442193,
+      "mae_persistencia": 16.276371308016877,
+      "mae_lineal": 40.24683544303797,
+      "p95_modelo": 42.53688758927002,
+      "sesgo_modelo": 0.07637078643440064,
+      "n_transitorios": 194,
+      "mae_modelo_transitorios": 7.832405784141428,
+      "mae_persistencia_transitorios": 9.396907216494846,
+      "mae_lineal_transitorios": 43.57216494845361,
+      "n_cambio_carga": 1156
+     },
+     "anticipacion": {
+      "episodios": 5,
+      "previstos": 5,
+      "falsas_alarmas": 1,
+      "antelacion_media_s": 16.8,
+      "T_max": 94.0,
+      "segundos": 1512
+     }
+    },
+    "sin_ventilador": {
+     "h30": {
+      "n": 1452,
+      "mae_modelo": 9.30535277591802,
+      "mae_persistencia": 10.59228650137741,
+      "mae_lineal": 20.090220385674932,
+      "p95_modelo": 33.450467814645656,
+      "sesgo_modelo": -1.6372889550844285,
+      "n_transitorios": 370,
+      "mae_modelo_transitorios": 2.9261283078198583,
+      "mae_persistencia_transitorios": 7.359459459459459,
+      "mae_lineal_transitorios": 19.917567567567566,
+      "n_cambio_carga": 777
+     },
+     "h60": {
+      "n": 1422,
+      "mae_modelo": 15.089915966620735,
+      "mae_persistencia": 16.276371308016877,
+      "mae_lineal": 40.24683544303797,
+      "p95_modelo": 42.53050616930826,
+      "sesgo_modelo": -3.28202790143368,
+      "n_transitorios": 194,
+      "mae_modelo_transitorios": 3.462493594618762,
+      "mae_persistencia_transitorios": 9.396907216494846,
+      "mae_lineal_transitorios": 43.57216494845361,
+      "n_cambio_carga": 1156
+     },
+     "anticipacion": {
+      "episodios": 5,
+      "previstos": 5,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 16.8,
+      "T_max": 94.0,
+      "segundos": 1512
+     }
+    },
+    "solo_circuito": {
+     "h30": {
+      "n": 1452,
+      "mae_modelo": 10.434671380280488,
+      "mae_persistencia": 10.59228650137741,
+      "mae_lineal": 20.090220385674932,
+      "p95_modelo": 34.10565053453053,
+      "sesgo_modelo": -1.138739665790978,
+      "n_transitorios": 370,
+      "mae_modelo_transitorios": 4.438112833207193,
+      "mae_persistencia_transitorios": 7.359459459459459,
+      "mae_lineal_transitorios": 19.917567567567566,
+      "n_cambio_carga": 777
+     },
+     "h60": {
+      "n": 1422,
+      "mae_modelo": 16.900929628169738,
+      "mae_persistencia": 16.276371308016877,
+      "mae_lineal": 40.24683544303797,
+      "p95_modelo": 42.96905118977679,
+      "sesgo_modelo": -1.1488209429900182,
+      "n_transitorios": 194,
+      "mae_modelo_transitorios": 6.366486364368854,
+      "mae_persistencia_transitorios": 9.396907216494846,
+      "mae_lineal_transitorios": 43.57216494845361,
+      "n_cambio_carga": 1156
+     },
+     "anticipacion": {
+      "episodios": 5,
+      "previstos": 5,
+      "falsas_alarmas": 1,
+      "antelacion_media_s": 14.0,
+      "T_max": 94.0,
+      "segundos": 1512
+     }
+    },
+    "dos_nodos": {
+     "h30": {
+      "n": 1452,
+      "mae_modelo": 9.291783684174582,
+      "mae_persistencia": 10.59228650137741,
+      "mae_lineal": 20.090220385674932,
+      "p95_modelo": 33.37472104168905,
+      "sesgo_modelo": -1.6069043062109138,
+      "n_transitorios": 370,
+      "mae_modelo_transitorios": 3.030633119276616,
+      "mae_persistencia_transitorios": 7.359459459459459,
+      "mae_lineal_transitorios": 19.917567567567566,
+      "n_cambio_carga": 777
+     },
+     "h60": {
+      "n": 1422,
+      "mae_modelo": 15.122447213488508,
+      "mae_persistencia": 16.276371308016877,
+      "mae_lineal": 40.24683544303797,
+      "p95_modelo": 42.34361036100449,
+      "sesgo_modelo": -3.1781931018956864,
+      "n_transitorios": 194,
+      "mae_modelo_transitorios": 3.775963007504666,
+      "mae_persistencia_transitorios": 9.396907216494846,
+      "mae_lineal_transitorios": 43.57216494845361,
+      "n_cambio_carga": 1156
+     },
+     "anticipacion": {
+      "episodios": 5,
+      "previstos": 5,
+      "falsas_alarmas": 0,
+      "antelacion_media_s": 14.4,
+      "T_max": 94.0,
+      "segundos": 1512
+     }
+    }
+   }
+  },
+  "uso diario 20261122": {
+   "rol": "validacion",
+   "fichero": "data\\ensayos\\uso_20261122.csv",
+   "segundos": 5936,
+   "variantes": {
+    "completo": {
+     "h30": {
+      "n": 5816,
+      "n_transitorios": 219,
+      "n_cambio_carga": 192,
+      "p95_modelo": 4.403088110460406,
+      "mae_modelo": 1.2462398976006075,
+      "mae_persistencia": 1.1362467260839253,
+      "mae_lineal": 3.5733168773906656,
+      "sesgo_modelo": 0.05726161326126747,
+      "mae_modelo_transitorios": 3.0860086377908225,
+      "mae_persistencia_transitorios": 4.081597548007756,
+      "mae_lineal_transitorios": 10.510821292299994
+     },
+     "h60": {
+      "n": 5756,
+      "n_transitorios": 254,
+      "n_cambio_carga": 326,
+      "p95_modelo": 5.4366038472151255,
+      "mae_modelo": 1.4840586644654323,
+      "mae_persistencia": 1.2800401248964748,
+      "mae_lineal": 6.11169405123421,
+      "sesgo_modelo": -0.0010375668550357516,
+      "mae_modelo_transitorios": 3.1399717676492034,
+      "mae_persistencia_transitorios": 3.773109696904325,
+      "mae_lineal_transitorios": 11.473897098479128
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 1,
+      "antelacion_media_s": null,
+      "T_max": 84.0,
+      "segundos": 5936
+     }
+    },
+    "sin_politica": {
+     "h30": {
+      "n": 5816,
+      "n_transitorios": 219,
+      "n_cambio_carga": 192,
+      "p95_modelo": 4.403088110460406,
+      "mae_modelo": 1.2462398976006075,
+      "mae_persistencia": 1.1362467260839253,
+      "mae_lineal": 3.5733168773906656,
+      "sesgo_modelo": 0.05726161326126747,
+      "mae_modelo_transitorios": 3.0860086377908225,
+      "mae_persistencia_transitorios": 4.081597548007756,
+      "mae_lineal_transitorios": 10.510821292299994
+     },
+     "h60": {
+      "n": 5756,
+      "n_transitorios": 254,
+      "n_cambio_carga": 326,
+      "p95_modelo": 5.4366038472151255,
+      "mae_modelo": 1.4840586644654323,
+      "mae_persistencia": 1.2800401248964748,
+      "mae_lineal": 6.11169405123421,
+      "sesgo_modelo": -0.0010375668550357516,
+      "mae_modelo_transitorios": 3.1399717676492034,
+      "mae_persistencia_transitorios": 3.773109696904325,
+      "mae_lineal_transitorios": 11.473897098479128
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 1,
+      "antelacion_media_s": null,
+      "T_max": 84.0,
+      "segundos": 5936
+     }
+    },
+    "sin_ventilador": {
+     "h30": {
+      "n": 5816,
+      "n_transitorios": 219,
+      "n_cambio_carga": 192,
+      "p95_modelo": 4.394648436046499,
+      "mae_modelo": 1.2462657026387276,
+      "mae_persistencia": 1.1362467260839253,
+      "mae_lineal": 3.5733168773906656,
+      "sesgo_modelo": 0.06596401869422085,
+      "mae_modelo_transitorios": 3.0866049592689584,
+      "mae_persistencia_transitorios": 4.081597548007756,
+      "mae_lineal_transitorios": 10.510821292299994
+     },
+     "h60": {
+      "n": 5756,
+      "n_transitorios": 254,
+      "n_cambio_carga": 326,
+      "p95_modelo": 5.468498127469936,
+      "mae_modelo": 1.4857062402053,
+      "mae_persistencia": 1.2800401248964748,
+      "mae_lineal": 6.11169405123421,
+      "sesgo_modelo": 0.02372219487537922,
+      "mae_modelo_transitorios": 3.1406609032410637,
+      "mae_persistencia_transitorios": 3.773109696904325,
+      "mae_lineal_transitorios": 11.473897098479128
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 1,
+      "antelacion_media_s": null,
+      "T_max": 84.0,
+      "segundos": 5936
+     }
+    },
+    "solo_circuito": {
+     "h30": {
+      "n": 5816,
+      "n_transitorios": 219,
+      "n_cambio_carga": 192,
+      "p95_modelo": 5.709615777350576,
+      "mae_modelo": 1.6628598158972674,
+      "mae_persistencia": 1.1362467260839253,
+      "mae_lineal": 3.5733168773906656,
+      "sesgo_modelo": 0.46399143890909555,
+      "mae_modelo_transitorios": 3.004649540684875,
+      "mae_persistencia_transitorios": 4.081597548007756,
+      "mae_lineal_transitorios": 10.510821292299994
+     },
+     "h60": {
+      "n": 5756,
+      "n_transitorios": 254,
+      "n_cambio_carga": 326,
+      "p95_modelo": 6.875449223941348,
+      "mae_modelo": 1.9159273278218203,
+      "mae_persistencia": 1.2800401248964748,
+      "mae_lineal": 6.11169405123421,
+      "sesgo_modelo": 0.4024198936546366,
+      "mae_modelo_transitorios": 3.2384233001532508,
+      "mae_persistencia_transitorios": 3.773109696904325,
+      "mae_lineal_transitorios": 11.473897098479128
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 1,
+      "antelacion_media_s": null,
+      "T_max": 84.0,
+      "segundos": 5936
+     }
+    },
+    "dos_nodos": {
+     "h30": {
+      "n": 5816,
+      "n_transitorios": 219,
+      "n_cambio_carga": 192,
+      "p95_modelo": 4.44699692918506,
+      "mae_modelo": 1.2528695975142126,
+      "mae_persistencia": 1.1362467260839253,
+      "mae_lineal": 3.5733168773906656,
+      "sesgo_modelo": 0.027869290847108652,
+      "mae_modelo_transitorios": 3.025264561725533,
+      "mae_persistencia_transitorios": 4.081597548007756,
+      "mae_lineal_transitorios": 10.510821292299994
+     },
+     "h60": {
+      "n": 5756,
+      "n_transitorios": 254,
+      "n_cambio_carga": 326,
+      "p95_modelo": 5.55709769245757,
+      "mae_modelo": 1.4981126865193826,
+      "mae_persistencia": 1.2800401248964748,
+      "mae_lineal": 6.11169405123421,
+      "sesgo_modelo": -0.058392742538613235,
+      "mae_modelo_transitorios": 3.1281006267595686,
+      "mae_persistencia_transitorios": 3.773109696904325,
+      "mae_lineal_transitorios": 11.473897098479128
+     },
+     "anticipacion": {
+      "episodios": 0,
+      "previstos": 0,
+      "falsas_alarmas": 1,
+      "antelacion_media_s": null,
+      "T_max": 84.0,
+      "segundos": 5936
+     }
+    }
+   }
+  }
+ }
+}

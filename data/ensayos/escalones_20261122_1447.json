@@ -1,0 +1,102 @@
+{
+ "reposo": {
+  "segundos": 180,
+  "carga_media": 8.3,
+  "P_media": 5.99,
+  "T_inicio": 47.0,
+  "T_ultimo_minuto": 45.4,
+  "T_max": 48.0,
+  "rpm_ultimo_minuto": 2100.0,
+  "f_media": 1272.0
+ },
+ "carga_25": {
+  "segundos": 481,
+  "carga_media": 28.3,
+  "P_media": 20.6,
+  "T_inicio": 56.0,
+  "T_ultimo_minuto": 68.6,
+  "T_max": 71.0,
+  "rpm_ultimo_minuto": 4000.0,
+  "f_media": 3054.0
+ },
+ "enfriamiento_25": {
+  "segundos": 300,
+  "carga_media": 4.7,
+  "P_media": 4.55,
+  "T_inicio": 57.0,
+  "T_ultimo_minuto": 44.9,
+  "T_max": 59.0,
+  "rpm_ultimo_minuto": 2300.0,
+  "f_media": 1325.0
+ },
+ "carga_50": {
+  "segundos": 480,
+  "carga_media": 55.8,
+  "P_media": 26.28,
+  "T_inicio": 60.0,
+  "T_ultimo_minuto": 76.8,
+  "T_max": 85.0,
+  "rpm_ultimo_minuto": 4000.0,
+  "f_media": 2883.0
+ },
+ "enfriamiento_50": {
+  "segundos": 300,
+  "carga_media": 6.0,
+  "P_media": 5.04,
+  "T_inicio": 65.0,
+  "T_ultimo_minuto": 45.9,
+  "T_max": 65.0,
+  "rpm_ultimo_minuto": 2623.0,
+  "f_media": 1175.0
+ },
+ "carga_75": {
+  "segundos": 480,
+  "carga_media": 78.5,
+  "P_media": 26.72,
+  "T_inicio": 65.0,
+  "T_ultimo_minuto": 77.8,
+  "T_max": 94.0,
+  "rpm_ultimo_minuto": 4000.0,
+  "f_media": 2704.0
+ },
+ "enfriamiento_75": {
+  "segundos": 300,
+  "carga_media": 6.5,
+  "P_media": 5.04,
+  "T_inicio": 68.0,
+  "T_ultimo_minuto": 45.4,
+  "T_max": 68.0,
+  "rpm_ultimo_minuto": 2600.0,
+  "f_media": 1330.0
+ },
+ "carga_100": {
+  "segundos": 481,
+  "carga_media": 99.8,
+  "P_media": 26.9,
+  "T_inicio": 70.0,
+  "T_ultimo_minuto": 77.3,
+  "T_max": 94.5,
+  "rpm_ultimo_minuto": 4000.0,
+  "f_media": 2563.0
+ },
+ "enfriamiento_100": {
+  "segundos": 301,
+  "carga_media": 5.3,
+  "P_media": 4.87,
+  "T_inicio": 71.0,
+  "T_ultimo_minuto": 44.5,
+  "T_max": 71.0,
+  "rpm_ultimo_minuto": 2587.0,
+  "f_media": 1278.0
+ },
+ "fin": {
+  "segundos": 1,
+  "carga_media": 27.0,
+  "P_media": 11.6,
+  "T_inicio": 46.0,
+  "T_ultimo_minuto": 46.0,
+  "T_max": 46.0,
+  "rpm_ultimo_minuto": 2300.0,
+  "f_media": 2046.0
+ }
+}

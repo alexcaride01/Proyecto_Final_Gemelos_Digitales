@@ -1,0 +1,18 @@
+{
+ "ensayo": "abA2, perfil de fábrica del 26/11 (sin actuar)",
+ "episodios_94": 8,
+ "regla_T30": {
+  "anticipados": 6,
+  "de": 8,
+  "antelacion_media_s": 23.2,
+  "falsas_alarmas": 0,
+  "s_disparada": 110
+ },
+ "regla_pico_30": {
+  "anticipados": 8,
+  "de": 8,
+  "antelacion_media_s": 24.5,
+  "falsas_alarmas": 0,
+  "s_disparada": 302
+ }
+}

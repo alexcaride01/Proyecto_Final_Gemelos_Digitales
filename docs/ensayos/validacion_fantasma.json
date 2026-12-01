@@ -1,0 +1,30 @@
+{
+ "modelo": "v1.1",
+ "abA_medida_sin_gemelo": {
+  "s_94": 79,
+  "s_90": 171,
+  "Tmax": 95.0,
+  "media": 71.26
+ },
+ "abA_fantasma": {
+  "s_94": 79,
+  "s_90": 171,
+  "Tmax": 95.0,
+  "media": 71.26
+ },
+ "abA_fantasma_frente_a_medida_mae": 0.0,
+ "abB_medida_con_gemelo": {
+  "s_94": 0,
+  "s_90": 0,
+  "Tmax": 82.0,
+  "media": 58.5
+ },
+ "abB_fantasma_sin_gemelo": {
+  "s_94": 65,
+  "s_90": 109,
+  "Tmax": 94.5,
+  "media": 67.46
+ },
+ "abB_s_con_limite": 903,
+ "nota": "El fantasma de abB se compara con la medida de abA (misma carga, sin gemelo). abA y abB no están alineados segundo a segundo, por eso se comparan los resúmenes y no las series."
+}

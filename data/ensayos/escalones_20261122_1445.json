@@ -1,0 +1,102 @@
+{
+ "reposo": {
+  "segundos": 4,
+  "carga_media": 12.9,
+  "P_media": 8.48,
+  "T_inicio": 45.0,
+  "T_ultimo_minuto": 44.5,
+  "T_max": 45.0,
+  "rpm_ultimo_minuto": 2100.0,
+  "f_media": 1262.0
+ },
+ "carga_25": {
+  "segundos": 12,
+  "carga_media": 28.2,
+  "P_media": 20.63,
+  "T_inicio": 54.0,
+  "T_ultimo_minuto": 56.7,
+  "T_max": 59.0,
+  "rpm_ultimo_minuto": 2183.0,
+  "f_media": 3143.0
+ },
+ "enfriamiento_25": {
+  "segundos": 4,
+  "carga_media": 7.8,
+  "P_media": 6.26,
+  "T_inicio": 49.0,
+  "T_ultimo_minuto": 48.5,
+  "T_max": 49.0,
+  "rpm_ultimo_minuto": 2300.0,
+  "f_media": 1388.0
+ },
+ "carga_50": {
+  "segundos": 12,
+  "carga_media": 52.5,
+  "P_media": 30.31,
+  "T_inicio": 63.0,
+  "T_ultimo_minuto": 67.3,
+  "T_max": 70.0,
+  "rpm_ultimo_minuto": 2258.0,
+  "f_media": 3220.0
+ },
+ "enfriamiento_50": {
+  "segundos": 4,
+  "carga_media": 10.5,
+  "P_media": 6.68,
+  "T_inicio": 56.0,
+  "T_ultimo_minuto": 55.2,
+  "T_max": 56.0,
+  "rpm_ultimo_minuto": 2375.0,
+  "f_media": 1241.0
+ },
+ "carga_75": {
+  "segundos": 12,
+  "carga_media": 76.1,
+  "P_media": 33.85,
+  "T_inicio": 75.0,
+  "T_ultimo_minuto": 76.5,
+  "T_max": 79.0,
+  "rpm_ultimo_minuto": 2950.0,
+  "f_media": 3191.0
+ },
+ "enfriamiento_75": {
+  "segundos": 4,
+  "carga_media": 15.1,
+  "P_media": 5.41,
+  "T_inicio": 60.0,
+  "T_ultimo_minuto": 58.2,
+  "T_max": 60.0,
+  "rpm_ultimo_minuto": 3475.0,
+  "f_media": 906.0
+ },
+ "carga_100": {
+  "segundos": 12,
+  "carga_media": 78.6,
+  "P_media": 30.41,
+  "T_inicio": 57.0,
+  "T_ultimo_minuto": 76.8,
+  "T_max": 84.0,
+  "rpm_ultimo_minuto": 3833.0,
+  "f_media": 2644.0
+ },
+ "enfriamiento_100": {
+  "segundos": 4,
+  "carga_media": 6.6,
+  "P_media": 6.03,
+  "T_inicio": 61.0,
+  "T_ultimo_minuto": 59.8,
+  "T_max": 61.0,
+  "rpm_ultimo_minuto": 4000.0,
+  "f_media": 1581.0
+ },
+ "fin": {
+  "segundos": 2,
+  "carga_media": 17.3,
+  "P_media": 10.28,
+  "T_inicio": 58.0,
+  "T_ultimo_minuto": 58.0,
+  "T_max": 58.0,
+  "rpm_ultimo_minuto": 4000.0,
+  "f_media": 956.0
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "nodos": 3,
+ "Cj": 1.7281047429111887,
+ "Cs": 17.614622117313175,
+ "Ch": 360.0227203034744,
+ "Rjs": 0.6849282229299603,
+ "Rsh": 0.6651627488423358,
+ "Rha": 0.34375419998667,
+ "Ta": 36.7717025128525,
+ "rpm_ref": 2600.0,
+ "exp_rpm": 0.7,
+ "PL1": 24.96226573590894,
+ "tau_pl": 79.0,
+ "T_lim": 94.5,
+ "suav_P": 2.0,
+ "lim_ley": "sin_turbo",
+ "lim_a": 0.26,
+ "lim_retardo": 1.0,
+ "fan_T": [
+  43.769468207176736,
+  70.01266319825628
+ ],
+ "fan_rpm": [
+  2324.7038171480744,
+  4000.0
+ ],
+ "fan_subida": 38.00938714543343,
+ "fan_bajada": 6.925595306846721,
+ "r_med": 0.640064071511548,
+ "q_j": 0.3,
+ "q_s": 0.05,
+ "q_h": 0.05,
+ "q_b": 0.002,
+ "version": "v1.2",
+ "calibrado_con": "data\\ensayos\\escalones_20261122_1447.csv Ley del límite de la caracterización del 24/11 (data/ensayos/caracterizacion_20261124_1124.csv y prueba de las dos clases de núcleo). Retardo del límite de 1 s medido en la prueba bc4. | v1.2, k_gpu de bc5 frente a bc6 (docs/ensayos/calibracion_gpu.json) y memoria del pico de potencia | memoria escalada con la carga de CPU y guarda frente a la realimentación caducada (docs/ensayos/validacion_memoria.json)",
+ "fecha": "2026-11-26",
+ "k_gpu": 0.1,
+ "memo_pico": true,
+ "memo_carga": true
+}

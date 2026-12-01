@@ -1,0 +1,92 @@
+{
+  "id": "MOD-001",
+  "nombre": "Modelo térmico del paquete del procesador",
+  "nivel": "3, modelo de equipo (PC1.CPU con su disipador)",
+  "clase": "Comportamiento",
+  "tipo": "Físico con parámetros calibrados (circuito RC de dos nodos) más un submodelo de la política de potencia de la plataforma",
+  "proposito": "Predecir la temperatura del paquete del procesador a 30 y 60 s y el tiempo hasta la temperatura objetivo, para que el servicio de control limite el procesador antes de que el firmware tenga que frenarlo",
+  "servicios": [
+    "OPE-01 predicción",
+    "OPE-02 tiempo hasta el objetivo",
+    "OPE-03 control (consume la predicción)",
+    "OPE-07 escenarios",
+    "ADI-01 y PLA-04 simulador"
+  ],
+  "entradas": [
+    {
+      "nombre": "Potencia del paquete",
+      "tag": "PC1.CPU.power",
+      "unidad": "W",
+      "tipo": "variable"
+    },
+    {
+      "nombre": "Temperatura del paquete medida",
+      "tag": "PC1.CPU.temperature",
+      "unidad": "°C",
+      "tipo": "variable (corrección del observador)"
+    },
+    {
+      "nombre": "Velocidad del ventilador",
+      "tag": "PC1.FAN1.rpm",
+      "unidad": "RPM",
+      "tipo": "variable"
+    },
+    {
+      "nombre": "Límite del procesador aplicado",
+      "tag": "PC1.CPU.powerlimit.command.feedback",
+      "unidad": "%",
+      "tipo": "variable (a partir de la Fase 3)"
+    },
+    {
+      "nombre": "Capacidades y resistencias térmicas",
+      "tag": "",
+      "unidad": "J/K y K/W",
+      "tipo": "parámetro calibrado"
+    },
+    {
+      "nombre": "Temperatura de referencia efectiva",
+      "tag": "",
+      "unidad": "°C",
+      "tipo": "parámetro calibrado (no se mide el ambiente)"
+    },
+    {
+      "nombre": "Límite sostenido de potencia y constante del turbo",
+      "tag": "",
+      "unidad": "W y s",
+      "tipo": "parámetro calibrado"
+    }
+  ],
+  "salidas": [
+    {
+      "nombre": "Temperatura prevista a 30 s",
+      "tag": "GD.PC1.temperature.forecast30",
+      "unidad": "°C"
+    },
+    {
+      "nombre": "Temperatura prevista a 60 s",
+      "tag": "GD.PC1.temperature.forecast60",
+      "unidad": "°C"
+    },
+    {
+      "nombre": "Tiempo hasta la temperatura objetivo",
+      "tag": "GD.PC1.temperature.timetotarget",
+      "unidad": "s"
+    }
+  ],
+  "logica": "En cada segundo el observador (filtro de Kalman) corrige el estado del chip y estima el del disipador, que no se mide. El submodelo de potencia lleva la media móvil exponencial de la potencia que usa la plataforma para su presupuesto de turbo. Para predecir, se proyecta la potencia (constante, o en turbo hasta que la media alcanza el límite sostenido y después en ese límite) y se integra el circuito RC durante 60 s.",
+  "estados": [
+    "Reposo (potencia por debajo del límite sostenido)",
+    "Turbo (potencia por encima del límite sostenido con presupuesto disponible)",
+    "Sostenido (potencia en el límite sostenido)"
+  ],
+  "rangos": {
+    "nominal": "Temperatura de 40 a 90 °C, potencia de 3 a 50 W, ventilador de 2000 a 4000 RPM, con cargador",
+    "validado": "Temperatura de 39 a 95 °C, potencia de 2 a 47 W, ventilador de 2000 a 4000 RPM, con cargador y la batería llena o cargando, modo de máxima eficiencia, uso real en reposo y con ráfagas",
+    "aviso": "Entrada fuera del rango nominal, o error de predicción a 30 s medio en los últimos 10 min mayor de 3 °C",
+    "alarma": "Entrada fuera del rango validado o error medio mayor de 5 °C, el control deja de actuar y avisa"
+  },
+  "calibracion": "Ensayo por escalones del 22/11/2026 (25, 50, 75 y 100 % con mesetas de 8 min y enfriamientos de 5 min), mínimos cuadrados sobre la simulación libre",
+  "validacion": "Datos no usados al calibrar, ensayo de carga larga del 18/11, prueba corta del caso C, ensayos V1 y V2 de carga variable y uso diario registrado. Métricas, error absoluto medio a 30 y 60 s, comparación con persistencia y extrapolación lineal en los transitorios y aciertos al anticipar una temperatura de 88 °C o más",
+  "ejecucion": "Tiempo casi real, cada segundo, como proceso de backend (UD-06). Menos de 20 ms por predicción",
+  "revalidacion": "Tras cada limpieza o cambio de pasta térmica, tras cambios de BIOS, firmware o modo de energía registrados en la maqueta, si el error medio supera el aviso y al menos una vez al mes"
+}

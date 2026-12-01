@@ -1,0 +1,18 @@
+{
+ "bc5_cuadro_de_mando_abierto": {
+  "segundos": 91,
+  "P_media": 27.55,
+  "gpu_media": 59.6,
+  "f_media": 2113,
+  "T_media": 70.0
+ },
+ "bc6_cerrado": {
+  "segundos": 230,
+  "P_media": 21.61,
+  "gpu_media": 0.2,
+  "f_media": 2113,
+  "T_media": 65.9
+ },
+ "k_gpu_W_por_punto": 0.1,
+ "nota": "Misma carga y misma frecuencia (límite al 90 %), la diferencia de potencia se atribuye a la gráfica integrada"
+}

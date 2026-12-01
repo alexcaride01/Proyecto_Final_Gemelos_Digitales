@@ -1,0 +1,619 @@
+{
+ "abB": {
+  "lectura caducada, sin guarda (como en vivo)": {
+   "vueltas_al_100": 11,
+   "con_freno_despues": 0,
+   "con_freno_y_permitidas": 0,
+   "sin_freno_y_permitidas": 11,
+   "detalle": [
+    {
+     "s": 307.0,
+     "fase": "v02_0",
+     "carga": 8.3,
+     "T30": 44.8,
+     "pico_100": 52.3,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 562.0,
+     "fase": "v13_0",
+     "carga": 1.9,
+     "T30": 47.8,
+     "pico_100": 53.1,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 679.0,
+     "fase": "v15_10",
+     "carga": 11.5,
+     "T30": 54.3,
+     "pico_100": 58.3,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 730.0,
+     "fase": "v16_100",
+     "carga": 100.0,
+     "T30": 66.3,
+     "pico_100": 69.4,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 755.0,
+     "fase": "v17_10",
+     "carga": 14.5,
+     "T30": 49.5,
+     "pico_100": 52.7,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 835.0,
+     "fase": "v19_10",
+     "carga": 13.2,
+     "T30": 50.5,
+     "pico_100": 56.2,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1112.0,
+     "fase": "v32_0",
+     "carga": 2.4,
+     "T30": 45.1,
+     "pico_100": 52.8,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1221.0,
+     "fase": "v33_100",
+     "carga": 100.0,
+     "T30": 66.1,
+     "pico_100": 69.1,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1264.0,
+     "fase": "v34_10",
+     "carga": 13.1,
+     "T30": 50.3,
+     "pico_100": 55.8,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1349.0,
+     "fase": "v36_10",
+     "carga": 12.5,
+     "T30": 50.4,
+     "pico_100": 55.8,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1415.0,
+     "fase": "v38_10",
+     "carga": 11.4,
+     "T30": 50.5,
+     "pico_100": 57.4,
+     "permitiria": true,
+     "freno_despues": false
+    }
+   ]
+  },
+  "lectura caducada, con guarda": {
+   "vueltas_al_100": 11,
+   "con_freno_despues": 0,
+   "con_freno_y_permitidas": 0,
+   "sin_freno_y_permitidas": 8,
+   "detalle": [
+    {
+     "s": 307.0,
+     "fase": "v02_0",
+     "carga": 8.3,
+     "T30": 44.8,
+     "pico_100": 52.3,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 562.0,
+     "fase": "v13_0",
+     "carga": 1.9,
+     "T30": 47.8,
+     "pico_100": 53.1,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 679.0,
+     "fase": "v15_10",
+     "carga": 11.5,
+     "T30": 65.7,
+     "pico_100": 91.9,
+     "permitiria": false,
+     "freno_despues": false
+    },
+    {
+     "s": 730.0,
+     "fase": "v16_100",
+     "carga": 100.0,
+     "T30": 67.4,
+     "pico_100": 94.6,
+     "permitiria": false,
+     "freno_despues": false
+    },
+    {
+     "s": 755.0,
+     "fase": "v17_10",
+     "carga": 14.5,
+     "T30": 49.5,
+     "pico_100": 52.7,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 835.0,
+     "fase": "v19_10",
+     "carga": 13.2,
+     "T30": 50.5,
+     "pico_100": 56.2,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1112.0,
+     "fase": "v32_0",
+     "carga": 2.4,
+     "T30": 45.1,
+     "pico_100": 52.8,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1221.0,
+     "fase": "v33_100",
+     "carga": 100.0,
+     "T30": 67.3,
+     "pico_100": 89.9,
+     "permitiria": false,
+     "freno_despues": false
+    },
+    {
+     "s": 1264.0,
+     "fase": "v34_10",
+     "carga": 13.1,
+     "T30": 50.3,
+     "pico_100": 55.8,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1349.0,
+     "fase": "v36_10",
+     "carga": 12.5,
+     "T30": 50.4,
+     "pico_100": 55.8,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1415.0,
+     "fase": "v38_10",
+     "carga": 11.4,
+     "T30": 50.5,
+     "pico_100": 57.4,
+     "permitiria": true,
+     "freno_despues": false
+    }
+   ]
+  },
+  "lectura caducada, con guarda y memo_carga": {
+   "vueltas_al_100": 11,
+   "con_freno_despues": 0,
+   "con_freno_y_permitidas": 0,
+   "sin_freno_y_permitidas": 9,
+   "detalle": [
+    {
+     "s": 307.0,
+     "fase": "v02_0",
+     "carga": 8.3,
+     "T30": 44.8,
+     "pico_100": 52.3,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 562.0,
+     "fase": "v13_0",
+     "carga": 1.9,
+     "T30": 50.3,
+     "pico_100": 54.1,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 679.0,
+     "fase": "v15_10",
+     "carga": 11.5,
+     "T30": 65.7,
+     "pico_100": 76.7,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 730.0,
+     "fase": "v16_100",
+     "carga": 100.0,
+     "T30": 67.4,
+     "pico_100": 104.6,
+     "permitiria": false,
+     "freno_despues": false
+    },
+    {
+     "s": 755.0,
+     "fase": "v17_10",
+     "carga": 14.5,
+     "T30": 49.5,
+     "pico_100": 52.7,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 835.0,
+     "fase": "v19_10",
+     "carga": 13.2,
+     "T30": 53.6,
+     "pico_100": 57.5,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1112.0,
+     "fase": "v32_0",
+     "carga": 2.4,
+     "T30": 52.2,
+     "pico_100": 55.2,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1221.0,
+     "fase": "v33_100",
+     "carga": 100.0,
+     "T30": 67.3,
+     "pico_100": 102.8,
+     "permitiria": false,
+     "freno_despues": false
+    },
+    {
+     "s": 1264.0,
+     "fase": "v34_10",
+     "carga": 13.1,
+     "T30": 50.3,
+     "pico_100": 55.8,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1349.0,
+     "fase": "v36_10",
+     "carga": 12.5,
+     "T30": 50.4,
+     "pico_100": 55.8,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 1415.0,
+     "fase": "v38_10",
+     "carga": 11.4,
+     "T30": 50.5,
+     "pico_100": 57.4,
+     "permitiria": true,
+     "freno_despues": false
+    }
+   ]
+  }
+ },
+ "abB2": {
+  "lectura caducada, sin guarda (como en vivo)": {
+   "vueltas_al_100": 6,
+   "con_freno_despues": 3,
+   "con_freno_y_permitidas": 3,
+   "sin_freno_y_permitidas": 3,
+   "detalle": [
+    {
+     "s": 308.0,
+     "fase": "v02_0",
+     "carga": 8.1,
+     "T30": 47.9,
+     "pico_100": 56.4,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 567.0,
+     "fase": "v13_0",
+     "carga": 4.8,
+     "T30": 46.0,
+     "pico_100": 53.8,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 685.0,
+     "fase": "v15_10",
+     "carga": 12.7,
+     "T30": 51.6,
+     "pico_100": 58.3,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 742.0,
+     "fase": "v17_10",
+     "carga": 21.1,
+     "T30": 51.6,
+     "pico_100": 59.0,
+     "permitiria": true,
+     "freno_despues": true
+    },
+    {
+     "s": 783.0,
+     "fase": "v18_100",
+     "carga": 100.0,
+     "T30": 71.2,
+     "pico_100": 71.5,
+     "permitiria": true,
+     "freno_despues": true
+    },
+    {
+     "s": 968.0,
+     "fase": "v23_60",
+     "carga": 64.8,
+     "T30": 66.3,
+     "pico_100": 67.6,
+     "permitiria": true,
+     "freno_despues": true
+    }
+   ]
+  },
+  "lectura caducada, con guarda": {
+   "vueltas_al_100": 6,
+   "con_freno_despues": 3,
+   "con_freno_y_permitidas": 1,
+   "sin_freno_y_permitidas": 3,
+   "detalle": [
+    {
+     "s": 308.0,
+     "fase": "v02_0",
+     "carga": 8.1,
+     "T30": 47.9,
+     "pico_100": 56.4,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 567.0,
+     "fase": "v13_0",
+     "carga": 4.8,
+     "T30": 46.0,
+     "pico_100": 53.8,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 685.0,
+     "fase": "v15_10",
+     "carga": 12.7,
+     "T30": 51.6,
+     "pico_100": 58.3,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 742.0,
+     "fase": "v17_10",
+     "carga": 21.1,
+     "T30": 51.6,
+     "pico_100": 59.0,
+     "permitiria": true,
+     "freno_despues": true
+    },
+    {
+     "s": 783.0,
+     "fase": "v18_100",
+     "carga": 100.0,
+     "T30": 72.2,
+     "pico_100": 92.8,
+     "permitiria": false,
+     "freno_despues": true
+    },
+    {
+     "s": 968.0,
+     "fase": "v23_60",
+     "carga": 64.8,
+     "T30": 71.9,
+     "pico_100": 92.6,
+     "permitiria": false,
+     "freno_despues": true
+    }
+   ]
+  },
+  "lectura caducada, con guarda y memo_carga": {
+   "vueltas_al_100": 6,
+   "con_freno_despues": 3,
+   "con_freno_y_permitidas": 1,
+   "sin_freno_y_permitidas": 3,
+   "detalle": [
+    {
+     "s": 308.0,
+     "fase": "v02_0",
+     "carga": 8.1,
+     "T30": 55.8,
+     "pico_100": 58.5,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 567.0,
+     "fase": "v13_0",
+     "carga": 4.8,
+     "T30": 46.0,
+     "pico_100": 53.8,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 685.0,
+     "fase": "v15_10",
+     "carga": 12.7,
+     "T30": 64.0,
+     "pico_100": 64.3,
+     "permitiria": true,
+     "freno_despues": false
+    },
+    {
+     "s": 742.0,
+     "fase": "v17_10",
+     "carga": 21.1,
+     "T30": 66.1,
+     "pico_100": 66.4,
+     "permitiria": true,
+     "freno_despues": true
+    },
+    {
+     "s": 783.0,
+     "fase": "v18_100",
+     "carga": 100.0,
+     "T30": 72.2,
+     "pico_100": 96.7,
+     "permitiria": false,
+     "freno_despues": true
+    },
+    {
+     "s": 968.0,
+     "fase": "v23_60",
+     "carga": 64.8,
+     "T30": 71.9,
+     "pico_100": 86.0,
+     "permitiria": false,
+     "freno_despues": true
+    }
+   ]
+  }
+ },
+ "bc4": {
+  "lectura caducada, sin guarda (como en vivo)": {
+   "vueltas_al_100": 1,
+   "con_freno_despues": 0,
+   "con_freno_y_permitidas": 0,
+   "sin_freno_y_permitidas": 1,
+   "detalle": [
+    {
+     "s": 308.0,
+     "fase": "enfriamiento_100",
+     "carga": 5.1,
+     "T30": 47.9,
+     "pico_100": 55.2,
+     "permitiria": true,
+     "freno_despues": false
+    }
+   ]
+  },
+  "lectura caducada, con guarda": {
+   "vueltas_al_100": 1,
+   "con_freno_despues": 0,
+   "con_freno_y_permitidas": 0,
+   "sin_freno_y_permitidas": 1,
+   "detalle": [
+    {
+     "s": 308.0,
+     "fase": "enfriamiento_100",
+     "carga": 5.1,
+     "T30": 47.9,
+     "pico_100": 55.2,
+     "permitiria": true,
+     "freno_despues": false
+    }
+   ]
+  },
+  "lectura caducada, con guarda y memo_carga": {
+   "vueltas_al_100": 1,
+   "con_freno_despues": 0,
+   "con_freno_y_permitidas": 0,
+   "sin_freno_y_permitidas": 1,
+   "detalle": [
+    {
+     "s": 308.0,
+     "fase": "enfriamiento_100",
+     "carga": 5.1,
+     "T30": 47.9,
+     "pico_100": 55.2,
+     "permitiria": true,
+     "freno_despues": false
+    }
+   ]
+  }
+ },
+ "bc6": {
+  "lectura caducada, sin guarda (como en vivo)": {
+   "vueltas_al_100": 1,
+   "con_freno_despues": 0,
+   "con_freno_y_permitidas": 0,
+   "sin_freno_y_permitidas": 1,
+   "detalle": [
+    {
+     "s": 307.0,
+     "fase": "enfriamiento_100",
+     "carga": 8.5,
+     "T30": 47.3,
+     "pico_100": 55.3,
+     "permitiria": true,
+     "freno_despues": false
+    }
+   ]
+  },
+  "lectura caducada, con guarda": {
+   "vueltas_al_100": 1,
+   "con_freno_despues": 0,
+   "con_freno_y_permitidas": 0,
+   "sin_freno_y_permitidas": 1,
+   "detalle": [
+    {
+     "s": 307.0,
+     "fase": "enfriamiento_100",
+     "carga": 8.5,
+     "T30": 47.3,
+     "pico_100": 55.3,
+     "permitiria": true,
+     "freno_despues": false
+    }
+   ]
+  },
+  "lectura caducada, con guarda y memo_carga": {
+   "vueltas_al_100": 1,
+   "con_freno_despues": 0,
+   "con_freno_y_permitidas": 0,
+   "sin_freno_y_permitidas": 1,
+   "detalle": [
+    {
+     "s": 307.0,
+     "fase": "enfriamiento_100",
+     "carga": 8.5,
+     "T30": 54.1,
+     "pico_100": 57.5,
+     "permitiria": true,
+     "freno_despues": false
+    }
+   ]
+  }
+ }
+}

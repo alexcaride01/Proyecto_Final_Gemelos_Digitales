@@ -1,0 +1,40 @@
+{
+ "fecha": "2026-11-24",
+ "datos": "data/ensayos/bucle_abA_20261124_1228.csv y bucle_abB_20261124_1301.csv (experimento A/B, no usados al calibrar)",
+ "metodo": "Predicción a 30 s con rc.predecir_serie sobre el registro de 1 s de la prueba. Transitorios con cambio de 3 °C o más en 30 s y sin cambios de carga de 15 puntos en el horizonte.",
+ "fabrica_abA": {
+  "v1.0": {
+   "n": 227,
+   "modelo": 3.85,
+   "persistencia": 8.54
+  },
+  "v1.1": {
+   "n": 227,
+   "modelo": 3.85,
+   "persistencia": 8.54
+  }
+ },
+ "gemelo_abB_sin_cambio_de_limite": {
+  "v1.0": {
+   "n": 105,
+   "modelo": 2.67,
+   "persistencia": 3.99
+  },
+  "v1.1": {
+   "n": 105,
+   "modelo": 1.75,
+   "persistencia": 3.99
+  }
+ },
+ "gemelo_abB_con_cambio_de_limite": {
+  "v1.0": {
+   "n": 42,
+   "modelo": 11.27
+  },
+  "v1.1": {
+   "n": 42,
+   "modelo": 11.75
+  }
+ },
+ "conclusion": "En bucle cerrado la predicción que motiva una orden no se cumple porque el control actúa, de modo que los instantes con un cambio de límite dentro del horizonte no miden el error del modelo. Sin ellos, MOD-001 v1.1 queda en 1,75 °C frente a 3,99 de la persistencia."
+}
