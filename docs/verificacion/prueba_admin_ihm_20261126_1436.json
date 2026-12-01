@@ -1,0 +1,22 @@
+{
+ "modo_inicial": "recomendacion",
+ "T_obj_inicial": 90.0,
+ "pausa_http": 200,
+ "s_hasta_modo_apagado": 0.2,
+ "limite_en_pausa": [
+  100,
+  100
+ ],
+ "reanudar_http": 200,
+ "s_hasta_modo_inicial": 0.91,
+ "pin_incorrecto_http": 403,
+ "ajuste_sin_ficha_http": 403,
+ "pin_correcto_http": 200,
+ "ajuste_http": 200,
+ "s_hasta_T_obj_89_en_el_control": 0.09,
+ "restituido_http": 200,
+ "s_hasta_T_obj_restituido": 0.11,
+ "veredicto": {
+  "REQ-0130": true
+ }
+}

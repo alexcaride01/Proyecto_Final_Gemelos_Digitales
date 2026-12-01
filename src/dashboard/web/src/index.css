@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; margin: 0; overflow: hidden; }
+body { background: #000000; color: #e2e8f0; -webkit-font-smoothing: antialiased; }
+
+@layer components {
+  /* Panel de cristal translúcido con borde fino, sin tapar la escena */
+  .vidrio {
+    @apply rounded-2xl border border-white/10 bg-black/50 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.45)];
+  }
+  .vidrio-activo { @apply border-cian/60 shadow-[0_0_24px_rgba(0,240,255,0.25)]; }
+  .etiqueta { @apply font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400; }
+  .cifra { @apply font-mono font-semibold tabular-nums; }
+  .boton {
+    @apply inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-slate-200
+           transition hover:border-cian/50 hover:bg-cian/10 hover:text-white disabled:opacity-40;
+  }
+  .boton-on { @apply border-cian/70 bg-cian/15 text-cian; }
+}
+
+/* Modo ligero (26/11). El desenfoque de fondo de los paneles y las animaciones CSS infinitas obligaban al navegador a
+   recomponer y desenfocar todos los paneles en cada fotograma aunque la escena 3D estuviera quieta. En modo ligero
+   los paneles usan un fondo negro algo más opaco en lugar del desenfoque y no hay latidos continuos. */
+.ligero .vidrio { backdrop-filter: none; -webkit-backdrop-filter: none; background-color: rgba(0, 0, 0, 0.72); }
+.ligero .animate-pulso { animation: none; }
+
+input[type='range'] { accent-color: #00f0ff; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 6px; }

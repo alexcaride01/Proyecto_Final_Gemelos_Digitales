@@ -1,0 +1,18 @@
+{
+ "limite_real_minimo": 100,
+ "muestras_no_simuladas": 0,
+ "eventos": [],
+ "B_caluroso_degradado": {
+  "T_max": 87.0,
+  "s_T94": 0,
+  "rpm_max": 4000.0,
+  "limite_sim_min": 100.0,
+  "ventilador_max": 0
+ },
+ "veredicto": {
+  "ninguna_orden_al_equipo_real": true,
+  "datos_marcados_sim": true,
+  "REQ-0070": true,
+  "REQ-0071": true
+ }
+}

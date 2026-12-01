@@ -1,0 +1,42 @@
+{
+ "limite_real_minimo": 100,
+ "muestras_no_simuladas": 0,
+ "eventos": [
+  {
+   "ts": "2026-11-24T12:32:33.847Z",
+   "actuador": "limite",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 88.4 °C supera 88 °C",
+   "src": "sim"
+  },
+  {
+   "ts": "2026-11-24T12:35:05.816Z",
+   "actuador": "limite",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 49.1 °C por debajo de 83 °C",
+   "src": "sim"
+  }
+ ],
+ "A_rafaga": {
+  "T_max": 73.0,
+  "s_T94": 0,
+  "rpm_max": 4000.0,
+  "limite_sim_min": 90.0,
+  "ventilador_max": 0
+ },
+ "B_caluroso_degradado": {
+  "T_max": 84.0,
+  "s_T94": 0,
+  "rpm_max": 4000.0,
+  "limite_sim_min": 100.0,
+  "ventilador_max": 0
+ },
+ "veredicto": {
+  "ninguna_orden_al_equipo_real": true,
+  "datos_marcados_sim": true,
+  "REQ-0070": true,
+  "REQ-0071": true
+ }
+}

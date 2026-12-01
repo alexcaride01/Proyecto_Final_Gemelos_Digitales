@@ -1,0 +1,11 @@
+{
+ "T_obj": 80.0,
+ "minimo": 90,
+ "s_hasta_alerta": null,
+ "texto": null,
+ "limite_real_minimo": 100,
+ "veredicto": {
+  "REQ-0034": false,
+  "equipo_real_intacto": true
+ }
+}

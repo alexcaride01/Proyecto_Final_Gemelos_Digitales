@@ -1,0 +1,55 @@
+{
+ "escenarios": {
+  "mantener": {
+   "ok": true,
+   "s_respuesta": 0.408,
+   "ms_calculo": 175.0,
+   "T_max": 48.65,
+   "s_sobre_objetivo": 0,
+   "freno": false,
+   "simulado": false,
+   "puntos": 121
+  },
+  "limite": {
+   "ok": true,
+   "s_respuesta": 0.554,
+   "ms_calculo": 501.1,
+   "T_max": 48.42,
+   "s_sobre_objetivo": 0,
+   "freno": false,
+   "simulado": false,
+   "puntos": 121
+  },
+  "rpm": {
+   "ok": true,
+   "s_respuesta": 0.605,
+   "ms_calculo": 405.1,
+   "T_max": 49.12,
+   "s_sobre_objetivo": 0,
+   "freno": false,
+   "simulado": true,
+   "puntos": 121
+  }
+ },
+ "diagnostico": {
+  "s_hasta_sin_latido": 6.29,
+  "s_hasta_alerta": 6.27
+ },
+ "alertas": {
+  "s_hasta_lista_activas": 6.35
+ },
+ "servicios_al_final": {
+  "conector": "activo",
+  "vigilante": "activo",
+  "registrador": "activo",
+  "modelo": "activo",
+  "control": "activo",
+  "alertas": "activo",
+  "escenarios": "activo",
+  "diagnostico": "activo"
+ },
+ "veredicto": {
+  "REQ-0040": true,
+  "REQ-0084": true
+ }
+}

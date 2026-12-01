@@ -1,0 +1,57 @@
+{
+ "escenarios": {
+  "mantener": {
+   "ok": true,
+   "s_respuesta": 0.551,
+   "ms_calculo": 453.8,
+   "T_max": 48.35,
+   "s_sobre_objetivo": 0,
+   "freno": false,
+   "simulado": false,
+   "puntos": 121
+  },
+  "limite": {
+   "ok": true,
+   "s_respuesta": 0.301,
+   "ms_calculo": 202.7,
+   "T_max": 47.51,
+   "s_sobre_objetivo": 0,
+   "freno": false,
+   "simulado": false,
+   "puntos": 121
+  },
+  "rpm": {
+   "ok": true,
+   "s_respuesta": 0.495,
+   "ms_calculo": 487.8,
+   "T_max": 47.51,
+   "s_sobre_objetivo": 0,
+   "freno": false,
+   "simulado": true,
+   "puntos": 121
+  }
+ },
+ "diagnostico": {
+  "s_hasta_sin_latido": 5.95,
+  "s_hasta_alerta": 5.94
+ },
+ "alertas": {
+  "s_hasta_lista_activas": 5.98
+ },
+ "servicios_al_final": {
+  "conector": "activo",
+  "vigilante": "activo",
+  "registrador": "activo",
+  "modelo": "activo",
+  "control": "activo",
+  "alertas": "activo",
+  "escenarios": "activo",
+  "diagnostico": "activo",
+  "simulador": "caido",
+  "ihm": "activo"
+ },
+ "veredicto": {
+  "REQ-0040": true,
+  "REQ-0084": true
+ }
+}

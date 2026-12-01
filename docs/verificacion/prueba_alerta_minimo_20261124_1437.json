@@ -1,0 +1,11 @@
+{
+ "T_obj": 75.0,
+ "minimo": 90,
+ "s_hasta_alerta": 0.0,
+ "texto": "El límite está en el mínimo (90 %) y la temperatura prevista es de 75.0 °C, el gemelo no puede evitar el freno térmico",
+ "limite_real_minimo": 100,
+ "veredicto": {
+  "REQ-0034": true,
+  "equipo_real_intacto": true
+ }
+}

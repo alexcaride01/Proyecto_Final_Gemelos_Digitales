@@ -1,0 +1,44 @@
+{
+ "prueba": "carga sostenida del 100 % durante 10 min en modo recomendación (docs/verificacion/bucle_cerrado_rc1_20261126_1438.json)",
+ "criterio": "carga del 80 % o más, potencia y temperatura estables durante 120 s (src/diagnostico/tendencia.py, estable)",
+ "medidas": [
+  {
+   "ts": "2026-11-26T13:43:04.473Z",
+   "tipo": "resistencia",
+   "R_medida": 1.587,
+   "R_modelo": 1.6044,
+   "desvio": -0.0108,
+   "T": 76.5,
+   "P": 25.0,
+   "rpm": 4000,
+   "src": "real"
+  },
+  {
+   "ts": "2026-11-26T13:45:04.590Z",
+   "tipo": "resistencia",
+   "R_medida": 1.5717,
+   "R_modelo": 1.6044,
+   "desvio": -0.0204,
+   "T": 76.3,
+   "P": 25.1,
+   "rpm": 4000,
+   "src": "real"
+  },
+  {
+   "ts": "2026-11-26T13:48:48.771Z",
+   "tipo": "resistencia",
+   "R_medida": 1.6174,
+   "R_modelo": 1.6044,
+   "desvio": 0.0081,
+   "T": 77.1,
+   "P": 24.9,
+   "rpm": 4000,
+   "src": "real"
+  }
+ ],
+ "desvio_maximo": 0.0204,
+ "umbral": 0.15,
+ "veredicto": {
+  "REQ-0060": true
+ }
+}

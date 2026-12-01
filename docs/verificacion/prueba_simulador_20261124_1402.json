@@ -1,0 +1,91 @@
+{
+ "limite_real_minimo": 100,
+ "muestras_no_simuladas": 0,
+ "eventos": [
+  {
+   "ts": "2026-11-24T12:57:15.880Z",
+   "actuador": "ventilador",
+   "anterior": null,
+   "nuevo": 8.1,
+   "motivo": "T30 88.0 °C supera 88 °C, ventilador a 2185 RPM",
+   "src": "sim"
+  },
+  {
+   "ts": "2026-11-24T12:57:58.876Z",
+   "actuador": "ventilador",
+   "anterior": 8.1,
+   "nuevo": 8.1,
+   "motivo": "T30 88.1 °C supera 88 °C, ventilador a 2185 RPM",
+   "src": "sim"
+  },
+  {
+   "ts": "2026-11-24T12:58:10.876Z",
+   "actuador": "ventilador",
+   "anterior": 8.1,
+   "nuevo": 8.1,
+   "motivo": "T30 88.2 °C supera 88 °C, ventilador a 2185 RPM",
+   "src": "sim"
+  },
+  {
+   "ts": "2026-11-24T12:58:21.871Z",
+   "actuador": "ventilador",
+   "anterior": 8.1,
+   "nuevo": 8.1,
+   "motivo": "T30 88.0 °C supera 88 °C, ventilador a 2185 RPM",
+   "src": "sim"
+  },
+  {
+   "ts": "2026-11-24T12:58:32.871Z",
+   "actuador": "ventilador",
+   "anterior": 8.1,
+   "nuevo": 8.1,
+   "motivo": "T30 88.1 °C supera 88 °C, ventilador a 2185 RPM",
+   "src": "sim"
+  },
+  {
+   "ts": "2026-11-24T12:58:44.868Z",
+   "actuador": "ventilador",
+   "anterior": 8.1,
+   "nuevo": 8.1,
+   "motivo": "T30 88.1 °C supera 88 °C, ventilador a 2185 RPM",
+   "src": "sim"
+  },
+  {
+   "ts": "2026-11-24T12:58:45.868Z",
+   "actuador": "limite",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 88.3 °C supera 88 °C",
+   "src": "sim"
+  },
+  {
+   "ts": "2026-11-24T13:01:49.846Z",
+   "actuador": "limite",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "modo apagado, vuelta a fábrica",
+   "src": "sim"
+  },
+  {
+   "ts": "2026-11-24T13:01:49.870Z",
+   "actuador": "ventilador",
+   "anterior": 8.1,
+   "nuevo": null,
+   "motivo": "modo apagado, ventilador a la curva de fábrica",
+   "src": "sim"
+  }
+ ],
+ "B_caluroso_degradado": {
+  "T_max": 90.0,
+  "s_T94": 0,
+  "rpm_max": 4000.0,
+  "limite_sim_min": 90.0,
+  "ventilador_max": 8.1
+ },
+ "veredicto": {
+  "ninguna_orden_al_equipo_real": true,
+  "datos_marcados_sim": true,
+  "REQ-0070": true,
+  "REQ-0071": true
+ }
+}

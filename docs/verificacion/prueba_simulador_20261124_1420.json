@@ -1,0 +1,35 @@
+{
+ "limite_real_minimo": 100,
+ "muestras_no_simuladas": 0,
+ "eventos": [
+  {
+   "ts": "2026-11-24T13:14:54.962Z",
+   "actuador": "ventilador",
+   "anterior": null,
+   "nuevo": 77.1,
+   "motivo": "T30 88.1 °C supera 88 °C, ventilador a 4600 RPM",
+   "src": "sim"
+  },
+  {
+   "ts": "2026-11-24T13:19:44.901Z",
+   "actuador": "ventilador",
+   "anterior": 77.1,
+   "nuevo": null,
+   "motivo": "modo apagado, ventilador a la curva de fábrica",
+   "src": "sim"
+  }
+ ],
+ "B_caluroso_degradado": {
+  "T_max": 89.0,
+  "s_T94": 0,
+  "rpm_max": 4600.0,
+  "limite_sim_min": 100.0,
+  "ventilador_max": 77.1
+ },
+ "veredicto": {
+  "ninguna_orden_al_equipo_real": true,
+  "datos_marcados_sim": true,
+  "REQ-0070": true,
+  "REQ-0071": true
+ }
+}

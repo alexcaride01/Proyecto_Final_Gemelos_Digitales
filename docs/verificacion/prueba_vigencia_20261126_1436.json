@@ -1,0 +1,20 @@
+{
+ "version": "v1.1",
+ "fecha_original": "2026-11-24",
+ "fecha_de_prueba": "2026-10-12",
+ "reinicio_1": 0,
+ "s_hasta_aviso": 17.3,
+ "aviso": {
+  "ts": "2026-11-26T13:36:51.423Z",
+  "origen": "diagnostico",
+  "nivel": "aviso",
+  "codigo": "DIA-MODELO",
+  "texto": "Hay que revalidar el modelo v1.1, la última calibración tiene 45 días",
+  "dias": 45
+ },
+ "fecha_restituida": "2026-11-24",
+ "reinicio_2": 0,
+ "veredicto": {
+  "REQ-0085": true
+ }
+}
