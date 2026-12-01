@@ -1,0 +1,18 @@
+{
+ "copia": "data\\copias\\20261124_1428",
+ "ficheros": 21,
+ "sumas_incorrectas": [],
+ "sqlite": {
+  "alertas.sqlite": {
+   "alertas": 47
+  },
+  "eventos.sqlite": {
+   "cambios": 39,
+   "ventilador": 9
+  }
+ },
+ "influx_restauracion_s": 0.7,
+ "puntos_restaurados": 1185588,
+ "puntos_en_produccion_ahora": 1185841,
+ "correcta": true
+}

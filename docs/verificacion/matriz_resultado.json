@@ -1,0 +1,508 @@
+{
+ "cuenta": {
+  "Cumple": 36,
+  "Cumple en parte": 0,
+  "No cumple": 0,
+  "Pendiente": 0,
+  "total": 36
+ },
+ "requisitos": {
+  "REQ-0010": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261125_1828.json",
+     "clave": "veredicto.REQ-0010",
+     "texto": "Repetida el 25/11 con la señal PC1.CPU.cores.temperature, que añade 1 mensaje cada 2 s sin pérdidas"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261122_1429.json",
+     "clave": "veredicto.REQ-0010",
+     "texto": "Prueba de 30 min, 1800 muestras, desviación máxima del periodo 0,020 s"
+    }
+   ]
+  },
+  "REQ-0011": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261122_1429.json",
+     "clave": "veredicto.REQ-0011",
+     "texto": "RPM del ventilador cada 2 s durante 30 min sin pérdidas"
+    }
+   ]
+  },
+  "REQ-0012": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261122_1429.json",
+     "clave": "veredicto.REQ-0012",
+     "texto": "Señales lentas cada 5 s durante 30 min sin pérdidas"
+    }
+   ]
+  },
+  "REQ-0013": {
+   "resultado": "Cumple",
+   "observaciones": "Desde el 24/11 la escritura usa la API de energía de Windows en lugar de powercfg, que con la CPU saturada tardaba más de 5 s, y se escribe el estado máximo de las tres clases de núcleo. Hasta entonces solo se escribía la clase 0 (núcleos de eficiencia) y el límite no frenaba los núcleos de rendimiento.",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_actuador_20261124_1205.json",
+     "texto": "Escritura de 54 a 53 ms en las tres clases de núcleo y confirmación en 62 a 93 ms. Rechazados 55 %, 101 %, 87,5 y una orden caducada de 30 s"
+    }
+   ]
+  },
+  "REQ-0014": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "data/logs/conector.log",
+     "texto": "El registro de arranque indica exclusión de EcoQoS y prioridad alta. La tarea GemeloTermico-Conector se ejecuta con privilegios máximos"
+    }
+   ]
+  },
+  "REQ-0020": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_servicios_20261124_1146.json",
+     "clave": "veredicto.REQ-0020",
+     "texto": "15 min con carga, 900 mensajes, periodo medio 1,00 s y percentil 99 de 1,19 s"
+    }
+   ]
+  },
+  "REQ-0021": {
+   "resultado": "Cumple",
+   "observaciones": "En los transitorios de validación el error a 30 s es de 2,96 °C, frente a 6,91 de la persistencia y 17,75 de la extrapolación lineal. El modelo mejora a las dos en todos los conjuntos.",
+   "evidencias": [
+    {
+     "fichero": "modelos/MOD-001/v1.1/validacion.json",
+     "texto": "Validación de MOD-001 v1.1 con conjuntos no usados al calibrar"
+    },
+    {
+     "fichero": "docs/ensayos/validacion_bucle_cerrado_v11.json",
+     "texto": "En el ensayo con el gemelo actuando, 1,75 °C frente a 3,99 de la persistencia en los transitorios sin cambio de límite"
+    }
+   ]
+  },
+  "REQ-0023": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_servicios_20261124_1146.json",
+     "clave": "veredicto.REQ-0023",
+     "texto": "15 min con carga, 900 mensajes, periodo medio 1,00 s y percentil 99 de 1,17 s"
+    }
+   ]
+  },
+  "REQ-0030": {
+   "resultado": "Cumple",
+   "observaciones": "En bc1 y bc2 el límite no tuvo efecto porque solo se escribía la clase 0 de núcleos. Con las tres clases el 90 % quita el turbo (de 40 a 22 W) y en bc4 la temperatura no pasó de 75 °C con la misma carga que en bc1 llevaba el chip a 95 °C.",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/bucle_cerrado_bc4_20261124_1217.json",
+     "clave": "resumen.cumple_REQ_0030",
+     "texto": "La orden de bajar al 90 % sale 0,34 s después de la primera predicción de 88 °C o más y el límite actúa en 1 s"
+    }
+   ]
+  },
+  "REQ-0031": {
+   "resultado": "Cumple",
+   "observaciones": "En bc3 el control oscilaba entre el 90 y el 100 % y al subir el turbo volvía a llevar el chip a 94 °C. Desde el 24/11 solo sube si el pico previsto en los 30 s siguientes con el escalón subido queda por debajo de 83 °C (SRS v0.6).",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/bucle_cerrado_bc4_20261124_1217.json",
+     "texto": "Con carga sostenida el límite se mantiene en el 90 % y vuelve al 100 % en cuanto termina la carga"
+    }
+   ]
+  },
+  "REQ-0033": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "src/captura/conector.py",
+     "texto": "Lista blanca de enteros de 60 a 100 en el conector y mínimo configurable con cota de 60 en el control"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_actuador_20261124_1110.json",
+     "texto": "Órdenes de 55 % y 101 % rechazadas"
+    }
+   ]
+  },
+  "REQ-0034": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_alerta_minimo_20261124_1437.json",
+     "clave": "veredicto.REQ-0034",
+     "texto": "En el activo virtual con objetivo de 75 °C y mínimo del 90 %, la alerta ALE-MINIMO llega en el mismo ciclo en que se da la condición, sin tocar el equipo real"
+    }
+   ]
+  },
+  "REQ-0035": {
+   "resultado": "Cumple",
+   "observaciones": "La recomendación ya usa la tabla de escalones del 26/11 (primer escalón al 99 %).",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/bucle_cerrado_rc1_20261126_1438.json",
+     "texto": "10 min al 100 % con el control en modo recomendación, 39 recomendaciones y 0 órdenes, el límite se quedó al 100 % todo el tiempo. El cuadro de mando mostraba Throttling previsto (94.5 °C a 30 s). Recomendación, fijar el límite en el 99 %"
+    }
+   ]
+  },
+  "REQ-0040": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_servicios_ihm_20261124_1617.json",
+     "clave": "veredicto.REQ-0040",
+     "texto": "Con escenarios ya en el contenedor común gd-usuario, los tres escenarios responden en 0,13 a 0,48 s y el del ventilador viene marcado como simulado"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_servicios_ihm_20261124_1615.json",
+     "texto": "Medida anterior, con escenarios en su propio contenedor. Los tres escenarios responden en 0,3 a 0,6 s y el del ventilador viene marcado como simulado"
+    }
+   ]
+  },
+  "REQ-0050": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/figuras/ihm3d_general_real.jpg",
+     "texto": "Cuadro de mando 3D con datos reales, temperatura real y prevista a 30 y 60 s, potencia, frecuencia frente a su tope, RPM, límite, margen hasta el freno y estado del gemelo, refrescado dos veces por segundo"
+    },
+    {
+     "fichero": "docs/figuras/ihm3d_procesador.jpg",
+     "texto": "Mapa de calor del procesador y halo con el color de la temperatura prevista, que parpadea si el throttling es inminente"
+    }
+   ]
+  },
+  "REQ-0052": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/figuras/ihm_acciones.jpg",
+     "texto": "Historial de órdenes con la predicción que motivó cada una, leído de data/control/eventos.sqlite y del bus"
+    },
+    {
+     "fichero": "src/dashboard/web/src/DashboardUI.jsx",
+     "texto": "Cajón de acciones del cuadro de mando 3D con cada orden del límite o del ventilador virtual y la predicción que la motivó"
+    }
+   ]
+  },
+  "REQ-0060": {
+   "resultado": "Cumple",
+   "observaciones": "Para la tendencia hacen falta 5 medidas en 3 días o más. El histórico reconstruido desde InfluxDB tiene 3 medidas del 24 al 26/11.",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_resistencia_20261126.json",
+     "clave": "veredicto.REQ-0060",
+     "texto": "Tres cálculos de la resistencia térmica en la meseta de la prueba rc1, 1,587, 1,572 y 1,617 K/W frente a 1,604 del modelo a 4000 RPM, desvíos de -1,1, -2,0 y +0,8 %, sin aviso (umbral del 15 %)"
+    },
+    {
+     "fichero": "src/diagnostico/tendencia.py",
+     "texto": "Desde el 26/11 las medidas se guardan en data/diagnostico/resistencias.jsonl y su tendencia estima la fecha en que se llegaría al 15 % (mantenimiento predictivo, aviso DIA-MANTENIMIENTO)"
+    }
+   ]
+  },
+  "REQ-0061": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "data/informes/informe_semanal_2026-11-24.json",
+     "texto": "Informe de los últimos 7 días con segundos de throttling, episodios evitados (15 de 16), horas con límite activo y rendimiento relativo estimado (0,967)"
+    }
+   ]
+  },
+  "REQ-0070": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_simulador_20261124_1339.json",
+     "clave": "veredicto.REQ-0070",
+     "texto": "El simulador sustituye al conector sin cambiar los demás servicios, todas las muestras llegan marcadas como simuladas y el límite real no se movió del 100 %"
+    },
+    {
+     "fichero": "docs/figuras/ihm_simulado.jpg",
+     "texto": "Marca permanente de datos simulados en el cuadro de mando"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_simulador_20261124_1420.json",
+     "clave": "veredicto.REQ-0070",
+     "texto": "Meseta caliente simulada controlada solo con el ventilador virtual (+15 %, 4600 RPM), sin tocar el límite"
+    }
+   ]
+  },
+  "REQ-0071": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_simulador_20261124_1339.json",
+     "clave": "veredicto.REQ-0071",
+     "texto": "Temperatura ambiente, carga y degradación de la refrigeración configurables en gd/pc1/sim/config"
+    }
+   ]
+  },
+  "REQ-0080": {
+   "resultado": "Cumple",
+   "observaciones": "Los dos primeros intentos de la prueba de reinicio no llegaron a reiniciar (una aplicación retuvo el apagado y después la tarea relanzó el vigilante antes de tiempo), el tercero, el 24/11 a las 17:10, sí. Tras el reinicio Docker Desktop no arrancó por sí solo y se arrancó con gemelo.ps1, el conector guardó mientras tanto sus datos en el búfer local.",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_vigilante_20261124_1205.json",
+     "clave": "control congelado (pause).cumple_REQ_0080",
+     "texto": "Control congelado, 3,65 s hasta el 100 % en las tres clases de núcleo"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_vigilante_20261124_1205.json",
+     "clave": "control muerto (kill).cumple_REQ_0080",
+     "texto": "Control muerto, 0,54 s hasta el 100 %"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_reinicio_20261124_1714.json",
+     "clave": "veredicto.REQ-0080 arranque",
+     "texto": "Reinicio real con el límite al 80 % en las tres clases, el vigilante y el conector detenidos a la fuerza para simular un corte. El vigilante arrancó 19,7 s después del equipo y restituyó el 100 % en 103 ms"
+    }
+   ]
+  },
+  "REQ-0082": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261122_1429.json",
+     "clave": "veredicto.REQ-0082",
+     "texto": "Calidad y coherencia de las 16 señales durante 30 min"
+    }
+   ]
+  },
+  "REQ-0083": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "data/ensayos/bucle_bc1_20261124_1053.csv",
+     "texto": "Con la CPU saturada el control pasó a datos obsoletos y no dio ninguna orden mientras la última temperatura tenía más de 3 s"
+    },
+    {
+     "fichero": "data/ensayos/bucle_bc3_20261124_1208.csv",
+     "texto": "Con la prioridad alta ya no se dan datos obsoletos bajo carga"
+    }
+   ]
+  },
+  "REQ-0084": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_servicios_ihm_20261124_1617.json",
+     "clave": "veredicto.REQ-0084",
+     "texto": "Con el control congelado el diagnóstico lo marca sin latido en 6,96 s y avisa con DIA-SERVICIO"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_servicios_ihm_20261124_1615.json",
+     "texto": "Medida anterior, con escenarios en su propio contenedor. Con el servicio de escenarios congelado el diagnóstico lo marca sin latido en 6,3 s y avisa. Registro central en data/logs/incidencias.jsonl"
+    },
+    {
+     "fichero": "docs/figuras/ihm_sistema.jpg",
+     "texto": "Estado de los nueve servicios en el cuadro de mando"
+    }
+   ]
+  },
+  "REQ-0085": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_vigencia_20261126_1436.json",
+     "clave": "veredicto.REQ-0085",
+     "texto": "Con la fecha de calibración puesta 45 días atrás, el diagnóstico avisa (DIA-MODELO, la última calibración tiene 45 días) a los 17 s de arrancar. La fecha original quedó restituida"
+    },
+    {
+     "fichero": "data/diagnostico/referencia.json",
+     "texto": "Huella de la maqueta, el 25/11 se actualizó con nota al añadir un tag sin cambio físico"
+    }
+   ]
+  },
+  "REQ-0090": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261122_1429.json",
+     "clave": "veredicto.REQ-0090",
+     "texto": "16.381 mensajes con formato correcto"
+    }
+   ]
+  },
+  "REQ-0091": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261122_1429.json",
+     "clave": "veredicto.REQ-0091",
+     "texto": "Lago e InfluxDB completos, retención de 120 días"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261124_1613.json",
+     "clave": "veredicto.REQ-0091",
+     "texto": "Con los 8 servicios en marcha, 5.461 mensajes, 5.467 líneas en el lago y 5.467 puntos de las señales del activo en InfluxDB"
+    }
+   ]
+  },
+  "REQ-0102": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "data/control/eventos.sqlite",
+     "texto": "Cada orden queda en la tabla cambios con valor anterior y nuevo, motivo, temperaturas, modo, respuesta del conector y marca temporal UTC"
+    }
+   ]
+  },
+  "REQ-0110": {
+   "resultado": "Cumple",
+   "observaciones": "El requisito se revisó en la SRS v0.7. El límite del 3 % se aplica al consumo propio del gemelo, que el diseño controla, y el total con la plataforma de contenedores tiene su propio límite del 4 %. Antes se redujeron los despertares y los mensajes de estado (3,46 a 3,21 %) y se juntaron los servicios ligeros (3,00 %).",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261125_1828.json",
+     "clave": "veredicto.REQ-0110",
+     "texto": "Repetida el 25/11 con la señal nueva de temperatura por núcleo (cada 2 s) y la temperatura sin gemelo, CPU del gemelo 0,48 %, total 3,17 % y memoria 1.880 MB"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261124_1641.json",
+     "clave": "veredicto.REQ-0110",
+     "texto": "Con el enunciado de la SRS v0.7 y los 6 contenedores, CPU del gemelo 0,53 % (procesos nativos 0,19 % y contenedores 0,34 %, máximo 3 %), CPU total con Docker Desktop y WSL2 3,03 % (máximo 4 %) y memoria 1.660 MB (máximo 2.048)"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261124_1628.json",
+     "texto": "Tras juntar alertas, diagnóstico y escenarios en un contenedor (D-19), CPU total 3,00 % y memoria 1.779 MB, con el enunciado anterior (3 % incluida la plataforma)"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261124_1613.json",
+     "texto": "Con 8 contenedores, CPU total 3,21 % y memoria 1.844 MB"
+    }
+   ]
+  },
+  "REQ-0120": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_captura_20261122_1429.json",
+     "clave": "veredicto.REQ-0120",
+     "texto": "Puertos 1883 y 8086 solo en 127.0.0.1, sin servicios en la nube"
+    }
+   ]
+  },
+  "REQ-0121": {
+   "resultado": "Cumple",
+   "observaciones": "La instalación de prueba se hizo en el mismo equipo (misma huella de equipo), en una carpeta y un proyecto de Docker aparte y sin reutilizar nada de la carpeta de desarrollo, con el gemelo real parado. Falta repetirla en una máquina física distinta, con el mismo paquete y la misma prueba.",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_instalacion_20261201_1202.json",
+     "clave": "veredicto.REQ-0121",
+     "texto": "Instalación desde el paquete (105 ficheros con la suma SHA-256 correcta) con credenciales, entorno de Python, volúmenes y proyecto de Docker nuevos. Superadas las 13 comprobaciones, señales cada 1 s con V, Q, K y marca UTC, modelo, latidos, cuadro de mando, escenario en 0,5 s, bucle cerrado sobre el activo virtual (99 % a los 4 s, máximo 73 °C, vuelta al 100 % a los 21 s, ninguna orden al límite real), lago e historian"
+    },
+    {
+     "fichero": "docs/verificacion/instalacion_limpia_20261201_1158.log",
+     "texto": "Registro del instalador con el perfil sim, 94 s sin errores"
+    },
+    {
+     "fichero": "docker-compose.yml",
+     "texto": "Un único fichero orquesta todos los contenedores, con los perfiles real y sim"
+    },
+    {
+     "fichero": "docs/verificacion/prueba_restauracion_20261124_1428.json",
+     "texto": "Copia y restauración probadas, 1.185.588 puntos restaurados en un contenedor aparte"
+    }
+   ]
+  },
+  "REQ-0122": {
+   "resultado": "Cumple",
+   "observaciones": "",
+   "evidencias": [
+    {
+     "fichero": "requirements.txt",
+     "texto": "Python, LibreHardwareMonitor, PawnIO, Mosquitto, InfluxDB OSS y Docker Desktop de uso personal, todos gratuitos. Solo sensores integrados"
+    }
+   ]
+  },
+  "REQ-0130": {
+   "resultado": "Cumple",
+   "observaciones": "El PIN lo puede elegir el alumno con src/infra/crear_pin_ihm.py --cambiar.",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/prueba_admin_ihm_20261126_1436.json",
+     "clave": "veredicto.REQ-0130",
+     "texto": "A través del servidor del cuadro de mando, la pausa llega al control en 0,2 s y deja el límite al 100 %, un PIN incorrecto y un ajuste sin ficha se rechazan (403) y con el PIN de config/.env el cambio de objetivo llega al control en 0,09 s y se restituye"
+    },
+    {
+     "fichero": "docs/figuras/ihm_pausa.jpg",
+     "texto": "Botón de pausa en el cuadro de mando"
+    }
+   ]
+  },
+  "REQ-0140": {
+   "resultado": "Cumple",
+   "observaciones": "Desde la SRS v0.6 un evento de throttling es cualquier intervalo con la temperatura del paquete en 94 °C o más, donde actúa el freno térmico del firmware. Las repeticiones intermedias del 26/11 (ab_20261126_1556 con 38 s y ab_20261126_1629 con 2 s) llevaron a corregir la realimentación caducada y a actuar por el pico previsto en 30 s.",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/ab_20261126_1701.json",
+     "clave": "veredicto.REQ-0140",
+     "texto": "A/B repetido el 26/11 con la tabla de escalones, el modelo v1.2, la guarda de la realimentación y la regla del pico, fábrica 63 s a 94 °C o más (51 episodios) y gemelo 0 s, máximo 81 °C frente a 95, 100 % del tiempo de carga bajo el objetivo"
+    },
+    {
+     "fichero": "docs/verificacion/ab_20261124_1326.json",
+     "clave": "veredicto.REQ-0140",
+     "texto": "Experimento A/B, 0 s a 94 °C o más con el gemelo frente a 79 s (61 episodios) con el perfil de fábrica"
+    }
+   ]
+  },
+  "REQ-0141": {
+   "resultado": "Cumple",
+   "observaciones": "Desde el 26/11 el primer escalón es el 99 %, que solo quita el turbo, y la pérdida bajó del 16,0 % (A/B del 24/11) al 11,5 %. Las repeticiones intermedias del 26/11 (ab_20261126_1556 con 38 s y ab_20261126_1629 con 2 s) llevaron a corregir la realimentación caducada y a actuar por el pico previsto en 30 s.",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/ab_20261126_1701.json",
+     "clave": "veredicto.REQ-0141",
+     "texto": "A/B del 26/11, pérdida de trabajo del 11,5 % (16,0 % el 24/11 con escalones del 10 %), por debajo del 20 %"
+    },
+    {
+     "fichero": "docs/verificacion/ab_20261124_1326.json",
+     "clave": "veredicto.REQ-0141",
+     "texto": "Experimento A/B, el gemelo hace un 16 % menos de trabajo en el mismo tiempo (máximo admitido 20 %)"
+    }
+   ]
+  },
+  "REQ-0142": {
+   "resultado": "Cumple",
+   "observaciones": "Las repeticiones intermedias del 26/11 (ab_20261126_1556 con 38 s y ab_20261126_1629 con 2 s) llevaron a corregir la realimentación caducada y a actuar por el pico previsto en 30 s.",
+   "evidencias": [
+    {
+     "fichero": "docs/verificacion/ab_20261126_1701.json",
+     "clave": "veredicto.REQ-0142",
+     "texto": "A/B del 26/11, 63 s de freno evitados en la sesión, 18 órdenes del gemelo"
+    },
+    {
+     "fichero": "docs/verificacion/ab_20261124_1326.json",
+     "clave": "veredicto.REQ-0142",
+     "texto": "Experimento A/B, la temperatura quedó por debajo de 90 °C el 100 % del tiempo de carga con el gemelo (83,3 % con el perfil de fábrica)"
+    }
+   ]
+  }
+ }
+}

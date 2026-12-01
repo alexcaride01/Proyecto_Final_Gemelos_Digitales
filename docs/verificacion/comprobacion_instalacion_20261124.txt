@@ -1,0 +1,15 @@
+﻿Comprobación de requisitos en PCALEXX
+  OK     Windows 10 u 11 de 64 bits (Microsoft Windows 11 Home)
+  OK     Permisos de administrador
+  OK     Python 3.12 (Python 3.12.10)
+  OK     Docker Desktop en marcha
+  OK     WSL2
+  OK     LibreHardwareMonitor 0.9.6 en tools
+  OK     Controlador PawnIO
+  OK     Interfaz compilada (src\dashboard\web\dist)
+  OK     Cargador conectado (recomendado para los ensayos)
+Configuración actual
+  config\.env existe, se conserva
+  entorno virtual existe
+Todos los requisitos están, se puede instalar
+
