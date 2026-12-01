@@ -55,7 +55,7 @@
    "resultado": "Cumple",
    "evidencias": [
     {
-     "fichero": "data/logs/conector.log",
+     "fichero": "docs/verificacion/evidencia_conector_arranques_20261201.txt",
      "texto": "El registro de arranque indica exclusión de EcoQoS y prioridad alta. La tarea GemeloTermico-Conector se ejecuta con privilegios máximos"
     }
    ]
@@ -301,8 +301,8 @@
      "texto": "Con la fecha de calibración puesta 45 días atrás, el diagnóstico avisa (DIA-MODELO, la última calibración tiene 45 días) a los 17 s de arrancar. La fecha original quedó restituida"
     },
     {
-     "fichero": "data/diagnostico/referencia.json",
-     "texto": "Huella de la maqueta, el 25/11 se actualizó con nota al añadir un tag sin cambio físico"
+     "fichero": "docs/verificacion/evidencia_referencia_diagnostico_20261201.json",
+     "texto": "Huella de la maqueta y versión del modelo de referencia (v1.2, 26/11), copia fija de data/diagnostico/referencia.json"
     }
    ]
   },
@@ -335,8 +335,8 @@
    "resultado": "Cumple",
    "evidencias": [
     {
-     "fichero": "data/control/eventos.sqlite",
-     "texto": "Cada orden queda en la tabla cambios con valor anterior y nuevo, motivo, temperaturas, modo, respuesta del conector y marca temporal UTC"
+     "fichero": "docs/verificacion/evidencia_ordenes_control_20261201.json",
+     "texto": "Cada orden queda en la tabla cambios con valor anterior y nuevo, motivo, temperaturas, modo, respuesta del conector, contexto y marca temporal UTC. Copia fija de las 99 órdenes del 24/11 al 30/11"
     }
    ]
   },
