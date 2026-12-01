@@ -1,0 +1,205 @@
+{
+ "inicio_utc": "2026-11-24T15:17:52.013231+00:00",
+ "duracion_min": 10.0,
+ "tags": {
+  "PC1.BAT.current": {
+   "n": 120,
+   "periodo_medio": 5.000058823272962,
+   "periodo_max": 5.018999814987183,
+   "desv_max": null,
+   "pct_fuera_02": null,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.BAT.power": {
+   "n": 120,
+   "periodo_medio": 5.000058823272962,
+   "periodo_max": 5.018999814987183,
+   "desv_max": null,
+   "pct_fuera_02": null,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.BAT.voltage": {
+   "n": 120,
+   "periodo_medio": 5.000058823272962,
+   "periodo_max": 5.018999814987183,
+   "desv_max": null,
+   "pct_fuera_02": null,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.CPU.clock.pcore": {
+   "n": 600,
+   "periodo_medio": 1.0000016693280813,
+   "periodo_max": 1.0169999599456787,
+   "desv_max": 0.01699995994567871,
+   "pct_fuera_02": 0.0,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.CPU.load": {
+   "n": 600,
+   "periodo_medio": 1.0000016693280813,
+   "periodo_max": 1.0169999599456787,
+   "desv_max": 0.01699995994567871,
+   "pct_fuera_02": 0.0,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.CPU.power": {
+   "n": 600,
+   "periodo_medio": 1.0000016693280813,
+   "periodo_max": 1.0169999599456787,
+   "desv_max": 0.01699995994567871,
+   "pct_fuera_02": 0.0,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.CPU.powerlimit.command.feedback": {
+   "n": 120,
+   "periodo_medio": 5.000058823272962,
+   "periodo_max": 5.018999814987183,
+   "desv_max": null,
+   "pct_fuera_02": null,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.CPU.temperature": {
+   "n": 601,
+   "periodo_medio": 0.999988333384196,
+   "periodo_max": 1.0169999599456787,
+   "desv_max": 0.01699995994567871,
+   "pct_fuera_02": 0.0,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.CPU.temperature.max": {
+   "n": 600,
+   "periodo_medio": 1.0000016693280813,
+   "periodo_max": 1.0169999599456787,
+   "desv_max": 0.01699995994567871,
+   "pct_fuera_02": 0.0,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.CPU.tjmax.distance": {
+   "n": 600,
+   "periodo_medio": 1.0000016693280813,
+   "periodo_max": 1.0169999599456787,
+   "desv_max": 0.01699995994567871,
+   "pct_fuera_02": 0.0,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.FAN1.rpm": {
+   "n": 300,
+   "periodo_medio": 2.0000267563057585,
+   "periodo_max": 2.0180001258850098,
+   "desv_max": null,
+   "pct_fuera_02": null,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.GPU.load": {
+   "n": 600,
+   "periodo_medio": 1.0000016693280813,
+   "periodo_max": 1.0169999599456787,
+   "desv_max": 0.01699995994567871,
+   "pct_fuera_02": 0.0,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.POWER.mode": {
+   "n": 120,
+   "periodo_medio": 5.000058823272962,
+   "periodo_max": 5.018999814987183,
+   "desv_max": null,
+   "pct_fuera_02": null,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.POWER.source": {
+   "n": 120,
+   "periodo_medio": 5.000058823272962,
+   "periodo_max": 5.018999814987183,
+   "desv_max": null,
+   "pct_fuera_02": null,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.RAM2.temperature": {
+   "n": 120,
+   "periodo_medio": 5.000058823272962,
+   "periodo_max": 5.018999814987183,
+   "desv_max": null,
+   "pct_fuera_02": null,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  },
+  "PC1.SSD1.temperature": {
+   "n": 120,
+   "periodo_medio": 5.000058823272962,
+   "periodo_max": 5.018999814987183,
+   "desv_max": null,
+   "pct_fuera_02": null,
+   "q1": 0,
+   "k_no_cero": 0,
+   "perdidas_seq": 0
+  }
+ },
+ "recursos": {
+  "muestras": 50,
+  "cpu_conector_pct": 0.191375,
+  "cpu_contenedores_pct": 0.356175,
+  "cpu_infra_docker_wsl_pct": 2.809875,
+  "cpu_total_pct": 3.0012499999999998,
+  "mem_conector_mb": 116.69140625,
+  "mem_contenedores_mb": 232.879,
+  "mem_total_con_wsl_mb": 1778.87109375,
+  "wsl2_max_mb": 975.984375,
+  "docker_desktop_max_mb": 646.3203125,
+  "utilidades_wsl_max_mb": 42.62109375
+ },
+ "puertos": {
+  "1883": [
+   "127.0.0.1"
+  ],
+  "8086": [
+   "127.0.0.1"
+  ]
+ },
+ "almacenamiento": {
+  "mensajes_bus": 5461,
+  "lineas_lago": 5467,
+  "puntos_influx": 5467,
+  "bytes_bus": 633401,
+  "gb_lago_120_dias_sin_comprimir": 10.94516928
+ },
+ "formato_incorrecto": 0,
+ "veredicto": {
+  "REQ-0010": true,
+  "REQ-0011": true,
+  "REQ-0012": true,
+  "REQ-0082": true,
+  "REQ-0090": true,
+  "REQ-0091": true,
+  "REQ-0110": false,
+  "REQ-0120": true
+ }
+}

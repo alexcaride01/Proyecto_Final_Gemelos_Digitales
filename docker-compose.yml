@@ -1,0 +1,122 @@
+# Gemelo digital de la gestión térmica de la CPU (PC1). Plataforma de datos (Fase 1) y servicios del bucle (Fase 3).
+# Arranque. docker compose --env-file config/.env up -d
+# Todos los puertos se publican solo en la interfaz local (REQ-0120). Ver docs/Diseno_Gemelo_Termico_Caride_Alex.docx
+name: gemelo-termico
+
+services:
+  mosquitto:                      # UD-03, bus MQTT
+    image: eclipse-mosquitto:2.0.20
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MQTT_PORT:-1883}:1883"
+    volumes:
+      - ./config/mosquitto:/mosquitto/config    # la imagen ajusta propietario y permisos al arrancar
+      - mosquitto-data:/mosquitto/data
+    cpus: 0.1
+    mem_limit: 64m
+
+  influxdb:                       # UD-04, historian de series temporales
+    image: influxdb:2.7.11
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_ADMIN_USER}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_ADMIN_PASSWORD}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET}
+      DOCKER_INFLUXDB_INIT_RETENTION: ${INFLUX_RETENTION}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN}
+    volumes:
+      - influx-data:/var/lib/influxdb2
+    cpus: 0.3
+    mem_limit: 400m
+
+  registrador:                    # UD-05, lago de datos e historian
+    build: ./src/registrador
+    restart: unless-stopped
+    depends_on: [mosquitto, influxdb]
+    env_file: config/.env
+    environment:
+      MQTT_HOST_INTERNO: mosquitto
+      INFLUX_URL_INTERNA: http://influxdb:8086
+      LAGO_DIR: /lago
+    volumes:
+      - ./data/lago:/lago
+    cpus: 0.1
+    mem_limit: 96m
+
+  modelo:                         # UD-06, modelo térmico MOD-001 (predicción a 30 y 60 s)
+    build: ./docker/servicios
+    image: ${IMAGEN_SERVICIOS:-gemelo-termico-servicios}
+    command: ["python", "-u", "src/modelo/servicio.py"]
+    restart: unless-stopped
+    depends_on: [mosquitto]
+    env_file: config/.env
+    environment:
+      MQTT_HOST_INTERNO: mosquitto
+    volumes:
+      - ./src:/app/src:ro
+      - ./modelos:/app/modelos:ro
+    cpus: 0.2
+    mem_limit: 160m
+
+  control:                        # UD-08, regla de control sobre el límite del procesador
+    image: ${IMAGEN_SERVICIOS:-gemelo-termico-servicios}
+    command: ["python", "-u", "src/control/servicio.py"]
+    restart: unless-stopped
+    depends_on: [mosquitto, modelo]
+    env_file: config/.env
+    environment:
+      MQTT_HOST_INTERNO: mosquitto
+    volumes:
+      - ./src:/app/src:ro
+      - ./data/control:/app/data/control
+    stop_grace_period: 10s
+    cpus: 0.1
+    mem_limit: 64m
+
+  usuario:                        # UD-07 diagnóstico, UD-09 alertas y UD-10 escenarios en un solo proceso (D-19, REQ-0110)
+    image: ${IMAGEN_SERVICIOS:-gemelo-termico-servicios}
+    command: ["python", "-u", "src/usuario/servicio.py"]
+    restart: unless-stopped
+    depends_on: [mosquitto, influxdb]
+    env_file: config/.env
+    environment:
+      MQTT_HOST_INTERNO: mosquitto
+      INFLUX_URL_INTERNA: http://influxdb:8086
+    volumes:
+      - ./src:/app/src:ro
+      - ./modelos:/app/modelos:ro
+      - ./docs/maqueta:/app/docs/maqueta:ro
+      - ./data/control:/app/data/control:ro
+      - ./data/alertas:/app/data/alertas
+      - ./data/informes:/app/data/informes
+      - ./data/diagnostico:/app/data/diagnostico
+      - ./data/logs:/app/data/logs
+    cpus: 0.3
+    mem_limit: 224m
+
+  simulador:                      # UD-11, activo virtual con ventilador virtual (solo con --profile sim)
+    image: ${IMAGEN_SERVICIOS:-gemelo-termico-servicios}
+    command: ["python", "-u", "src/simulador/servicio.py"]
+    profiles: ["sim"]
+    restart: "no"
+    depends_on: [mosquitto]
+    env_file: config/.env
+    environment:
+      MQTT_HOST_INTERNO: mosquitto
+    volumes:
+      - ./src:/app/src:ro
+      - ./modelos:/app/modelos:ro
+    cpus: 0.2
+    mem_limit: 128m
+
+volumes:
+  mosquitto-data:
+  influx-data:
+
+networks:
+  default:
+    name: ${RED_DOCKER:-gd-net}     # configurable para una segunda instalación limpia en el mismo equipo
