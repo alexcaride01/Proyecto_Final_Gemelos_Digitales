@@ -1,0 +1,37 @@
+# Entorno y cachés
+.venv/
+__pycache__/
+*.pyc
+
+# Datos de operación (lago, historian, búfer, logs). Los ensayos se versionan aparte si hace falta.
+data/lago/
+data/influx/
+data/mosquitto/
+data/buffer/
+data/logs/
+data/sqlite/
+data/copias/
+data/control/
+data/alertas/
+data/diagnostico/
+data/verificacion/
+
+# Credenciales (nunca en git)
+config/.env
+config/mosquitto/passwd
+config/mosquitto/acl
+
+# Notas de trabajo locales
+CLAUDE.md
+
+# Binarios de terceros, se descargan según docs (LibreHardwareMonitor 0.9.6 y PawnIO 2.2.0)
+tools/
+
+# Ficheros temporales de Office y LibreOffice
+~$*
+.~lock*
+
+node_modules/
+
+# Paquetes de instalación generados con src/infra/empaquetar.py
+data/paquetes/
