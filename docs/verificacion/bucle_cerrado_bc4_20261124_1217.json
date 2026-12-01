@@ -1,0 +1,49 @@
+{
+ "modo": "automatico",
+ "etiqueta": "bc4",
+ "ensayo": "--perfil escalones --niveles 100 --reposo 60 --meseta 240 --enfriamiento 120 --corte-sostenido 10",
+ "csv": "data\\ensayos\\bucle_bc4_20261124_1217.csv",
+ "fases": "data\\ensayos\\escalones_bc4_20261124_1217_fases.csv",
+ "limite_final": 100.0,
+ "resumen": {
+  "segundos_carga": 241,
+  "T_max": 75.0,
+  "segundos_T94": 0,
+  "segundos_T90": 0,
+  "episodios_90": 0,
+  "P_media": 22.15,
+  "f_media": 2129.12,
+  "rpm_media": 3933.2,
+  "limite_min": 90.0,
+  "limite_medio": 90.21,
+  "ordenes": 2,
+  "bajadas": 1,
+  "s_hasta_orden_desde_T30_88": 0.34,
+  "cumple_REQ_0030": true,
+  "trabajo_millones_it": 18619.841,
+  "recomendaciones": 0
+ },
+ "eventos": [
+  {
+   "ts": "2026-11-24T11:18:28.683Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 90.9 °C supera 88 °C",
+   "T": 75.0,
+   "T30": 90.94,
+   "modo": "automatico",
+   "id": "7e33b23f8cb4"
+  },
+  {
+   "ts": "2026-11-24T11:22:31.654Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 47.9 °C por debajo de 83 °C",
+   "T": 56.0,
+   "T30": 47.9,
+   "modo": "automatico",
+   "id": "e7c6f723ee43"
+  }
+ ],
+ "alertas": []
+}

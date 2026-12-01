@@ -1,0 +1,47 @@
+{
+ "modo": "automatico",
+ "etiqueta": "bc1",
+ "ensayo": "--perfil escalones --niveles 100 --reposo 60 --meseta 240 --enfriamiento 120 --corte-sostenido 10",
+ "csv": "data\\ensayos\\bucle_bc1_20261124_1053.csv",
+ "fases": "data\\ensayos\\escalones_bc1_20261124_1053_fases.csv",
+ "limite_final": 100.0,
+ "resumen": {
+  "segundos_carga": 241,
+  "T_max": 95.0,
+  "segundos_T94": 33,
+  "segundos_T90": 37,
+  "episodios_90": 9,
+  "P_media": 27.5,
+  "f_media": 2495.75,
+  "rpm_media": 3802.9,
+  "limite_min": 100.0,
+  "limite_medio": 100.0,
+  "ordenes": 1,
+  "bajadas": 1,
+  "s_hasta_orden_desde_T30_88": 9.91,
+  "cumple_REQ_0030": false,
+  "trabajo_millones_it": 22260.917,
+  "recomendaciones": 0
+ },
+ "eventos": [
+  {
+   "ts": "2026-11-24T09:54:56.272Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 88.8 °C supera 88 °C",
+   "T": 78.0,
+   "T30": 88.77,
+   "modo": "automatico",
+   "id": "c6b7f07d8421"
+  }
+ ],
+ "alertas": [
+  {
+   "ts": "2026-11-24T09:55:10.568Z",
+   "origen": "control",
+   "nivel": "aviso",
+   "codigo": "CTL-ORDEN",
+   "texto": "El conector no aplicó el límite pedido, error al escribir (Command '['powercfg', '/setacvalueindex', 'SCHEME_CURRENT', 'SUB_PROCESSOR', 'PROCTHROTTLEMAX', '90']' timed out after 5 seconds)"
+  }
+ ]
+}

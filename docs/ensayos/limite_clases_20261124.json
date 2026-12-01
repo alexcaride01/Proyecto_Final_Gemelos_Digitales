@@ -1,0 +1,39 @@
+{
+ "fecha": "2026-11-24",
+ "metodo": "30 s de carga del 100 % desde reposo (unos 45 °C) para cada caso, con el límite fijado antes de la carga. Script en el directorio temporal de la sesión, resultados copiados aquí.",
+ "solo_clase_0": {
+  "api_60": {
+   "f_media": 3220,
+   "P_media": 38.2,
+   "T_max": 90.0
+  },
+  "powercfg_60": {
+   "f_media": 3220,
+   "P_media": 38.7,
+   "T_max": 93.0
+  },
+  "powercfg_100": {
+   "f_media": 3186,
+   "P_media": 40.9,
+   "T_max": 94.0
+  }
+ },
+ "tres_clases": {
+  "60": {
+   "f_media": 1409,
+   "P_media": 14.6,
+   "T_max": 55.0
+  },
+  "75": {
+   "f_media": 1811,
+   "P_media": 18.5,
+   "T_max": 59.0
+  },
+  "90": {
+   "f_media": 2113,
+   "P_media": 22.2,
+   "T_max": 63.0
+  }
+ },
+ "conclusion": "PROCTHROTTLEMAX solo limita la clase 0 (núcleos de eficiencia). Con PROCTHROTTLEMAX1 (clase 1, núcleos de rendimiento) al mismo valor, cualquier límite inferior al 100 % quita el turbo y fija la frecuencia en el L % de la base de 2400 MHz."
+}

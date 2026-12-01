@@ -23,6 +23,8 @@ config/mosquitto/acl
 
 # Notas de trabajo locales
 CLAUDE.md
+Comando dashboard.txt
+Contexto y presentación.txt
 
 # Binarios de terceros, se descargan según docs (LibreHardwareMonitor 0.9.6 y PawnIO 2.2.0)
 tools/

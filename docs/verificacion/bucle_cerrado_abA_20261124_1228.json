@@ -1,0 +1,30 @@
+{
+ "modo": "apagado",
+ "etiqueta": "abA",
+ "ensayo": "--perfil variable --semilla 1 --corte-sostenido 10",
+ "csv": "data\\ensayos\\bucle_abA_20261124_1228.csv",
+ "fases": "data\\ensayos\\variable_abA_20261124_1228_fases.csv",
+ "limite_final": 100.0,
+ "resumen": {
+  "segundos_carga": 1024,
+  "T_max": 95.0,
+  "segundos_T94": 79,
+  "segundos_T90": 171,
+  "episodios_90": 97,
+  "P_media": 27.76,
+  "pct_bajo_objetivo": 83.3,
+  "episodios_94": 61,
+  "f_media": 2710.23,
+  "rpm_media": 3961.82,
+  "limite_min": 100.0,
+  "limite_medio": 100.0,
+  "ordenes": 0,
+  "bajadas": 0,
+  "s_hasta_orden_desde_T30_88": null,
+  "cumple_REQ_0030": null,
+  "trabajo_millones_it": 84035.232,
+  "recomendaciones": 0
+ },
+ "eventos": [],
+ "alertas": []
+}

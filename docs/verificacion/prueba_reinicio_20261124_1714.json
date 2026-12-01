@@ -1,0 +1,52 @@
+{
+ "preparada": "2026-11-24T17:09:54.997780+01:00",
+ "arranque_equipo": "2026-11-24T17:10:20.741689+01:00",
+ "reiniciado_despues_de_preparar": true,
+ "limite_antes_de_reiniciar": [
+  [
+   80,
+   80
+  ],
+  [
+   80,
+   80
+  ],
+  [
+   80,
+   80
+  ]
+ ],
+ "limite_ahora_por_clase": [
+  [
+   100,
+   100
+  ],
+  [
+   100,
+   100
+  ],
+  [
+   100,
+   100
+  ]
+ ],
+ "vigilante_inicio_s_desde_arranque": 19.7,
+ "restitucion": {
+  "s_desde_arranque": 19.8,
+  "ts": "2026-11-24T16:10:40.520Z",
+  "antes": [
+   80,
+   80
+  ],
+  "despues": [
+   100,
+   100
+  ],
+  "motivo": "arranque del vigilante (REQ-0081)",
+  "ms": 103
+ },
+ "restituciones_tras_arranque": 1,
+ "veredicto": {
+  "REQ-0080 arranque": true
+ }
+}

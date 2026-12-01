@@ -1,0 +1,103 @@
+{
+ "inicio_utc": "2026-11-24T10:31:01.639126+00:00",
+ "duracion_min": 15.0,
+ "senales": {
+  "GD.PC1.temperature.forecast30": {
+   "n": 900,
+   "periodo_medio": 1.0,
+   "periodo_p99": 1.185,
+   "periodo_max": 1.358,
+   "latencia_media": 0.205,
+   "latencia_max": 0.567,
+   "nulos": 0
+  },
+  "GD.PC1.temperature.forecast60": {
+   "n": 900,
+   "periodo_medio": 1.0,
+   "periodo_p99": 1.199,
+   "periodo_max": 1.36,
+   "latencia_media": 0.208,
+   "latencia_max": 0.569,
+   "nulos": 0
+  },
+  "GD.PC1.temperature.timetotarget": {
+   "n": 900,
+   "periodo_medio": 1.0,
+   "periodo_p99": 1.171,
+   "periodo_max": 1.358,
+   "latencia_media": 0.216,
+   "latencia_max": 0.569,
+   "nulos": 694
+  },
+  "GD.PC1.temperature.throttling": {
+   "n": 900,
+   "periodo_medio": 1.0,
+   "periodo_p99": 1.171,
+   "periodo_max": 1.358,
+   "latencia_media": 0.217,
+   "latencia_max": 0.569,
+   "nulos": 0
+  },
+  "GD.PC1.model.estado": {
+   "n": 900,
+   "periodo_medio": 1.0,
+   "periodo_p99": 1.171,
+   "periodo_max": 1.358,
+   "latencia_media": 0.217,
+   "latencia_max": 0.569,
+   "nulos": 0
+  },
+  "GD.PC1.control.estado": {
+   "n": 900,
+   "periodo_medio": 1.0,
+   "periodo_p99": 1.024,
+   "periodo_max": 1.05,
+   "latencia_media": 0.01,
+   "latencia_max": 0.069,
+   "nulos": 0
+  },
+  "latido/conector": {
+   "n": 900,
+   "periodo_medio": 1.0,
+   "periodo_p99": 1.047,
+   "periodo_max": 1.096,
+   "latencia_media": 0.013,
+   "latencia_max": 0.095,
+   "nulos": 0
+  },
+  "latido/modelo": {
+   "n": 900,
+   "periodo_medio": 1.0,
+   "periodo_p99": 1.171,
+   "periodo_max": 1.358,
+   "latencia_media": 0.024,
+   "latencia_max": 0.304,
+   "nulos": 0
+  },
+  "latido/control": {
+   "n": 900,
+   "periodo_medio": 1.0,
+   "periodo_p99": 1.03,
+   "periodo_max": 1.06,
+   "latencia_media": 0.009,
+   "latencia_max": 0.068,
+   "nulos": 0
+  },
+  "latido/vigilante": {
+   "n": 889,
+   "periodo_medio": 1.013,
+   "periodo_p99": 1.046,
+   "periodo_max": 1.219,
+   "latencia_media": 0.012,
+   "latencia_max": 0.209,
+   "nulos": 0
+  },
+  "latido/registrador": {
+   "n": 0
+  }
+ },
+ "veredicto": {
+  "REQ-0020": true,
+  "REQ-0023": true
+ }
+}

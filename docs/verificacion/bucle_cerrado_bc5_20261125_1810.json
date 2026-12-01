@@ -1,0 +1,94 @@
+{
+ "modo": "automatico",
+ "etiqueta": "bc5",
+ "ensayo": "--perfil escalones --niveles 100 --reposo 60 --meseta 240 --enfriamiento 120 --corte-sostenido 10",
+ "csv": "data\\ensayos\\bucle_bc5_20261125_1810.csv",
+ "fases": "data\\ensayos\\escalones_bc5_20261125_1810_fases.csv",
+ "limite_final": 100.0,
+ "resumen": {
+  "segundos_carga": 240,
+  "T_max": 94.0,
+  "segundos_T94": 4,
+  "segundos_T90": 8,
+  "episodios_90": 1,
+  "P_media": 27.05,
+  "pct_bajo_objetivo": 96.67,
+  "episodios_94": 2,
+  "f_media": 2078.38,
+  "rpm_media": 3971.67,
+  "limite_min": 90.0,
+  "limite_medio": 96.0,
+  "ordenes": 2,
+  "bajadas": 1,
+  "s_hasta_orden_desde_T30_88": 0.81,
+  "cumple_REQ_0030": true,
+  "trabajo_millones_it": 15683.85,
+  "recomendaciones": 0
+ },
+ "eventos": [
+  {
+   "ts": "2026-11-25T17:11:53.311Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 91.3 °C supera 88 °C",
+   "T": 78.0,
+   "T30": 91.31,
+   "modo": "automatico",
+   "id": "f1646bba9d66",
+   "actuador": "limite",
+   "src": "real",
+   "contexto": {
+    "regla": "bajar",
+    "T_obj": 90.0,
+    "umbral_bajar": 88.0,
+    "umbral_subir": 83.0,
+    "escalon": 10,
+    "intervalo": 20.0,
+    "minimo": 60,
+    "T60": 78.28,
+    "T30_subir": 91.31,
+    "s_desde_anterior": null,
+    "T": 78.0,
+    "T30": 91.31,
+    "L": 100.0,
+    "primera": 1.0
+   }
+  },
+  {
+   "ts": "2026-11-25T17:13:29.289Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 66.3 °C por debajo de 83 °C",
+   "T": 71.0,
+   "T30": 66.31,
+   "modo": "automatico",
+   "id": "c2bba3f356f1",
+   "actuador": "limite",
+   "src": "real",
+   "contexto": {
+    "regla": "subir",
+    "T_obj": 90.0,
+    "umbral_bajar": 88.0,
+    "umbral_subir": 83.0,
+    "escalon": 10,
+    "intervalo": 20.0,
+    "minimo": 60,
+    "T60": 66.51,
+    "T30_subir": 82.8,
+    "s_desde_anterior": 95.4,
+    "T": 71.0,
+    "T30": 66.31,
+    "L": 90.0
+   }
+  }
+ ],
+ "alertas": [
+  {
+   "ts": "2026-11-25T17:13:35.082Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  }
+ ]
+}

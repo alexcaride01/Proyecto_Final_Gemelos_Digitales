@@ -1,0 +1,17 @@
+{
+ "control congelado (pause)": {
+  "segundos_hasta_100": 0.34,
+  "orden_docker_s": 0.28,
+  "cumple_REQ_0080": true,
+  "motivo_vigilante": null,
+  "ms_escritura": null
+ },
+ "control muerto (kill)": {
+  "segundos_hasta_100": 0.6,
+  "orden_docker_s": 0.52,
+  "cumple_REQ_0080": true,
+  "motivo_vigilante": null,
+  "ms_escritura": null
+ },
+ "limite_final": 100
+}

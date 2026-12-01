@@ -1,0 +1,69 @@
+{
+ "fecha": "2026-11-26T15:56:53",
+ "perfil": "--perfil variable --semilla 1 --corte-sostenido 10",
+ "fabrica": "docs/verificacion/bucle_cerrado_abA2_20261126_1458.json",
+ "gemelo": "docs/verificacion/bucle_cerrado_abB2_20261126_1531.json",
+ "indicadores": {
+  "T_max": {
+   "fabrica": 95.0,
+   "gemelo": 95.0
+  },
+  "segundos_T94": {
+   "fabrica": 63,
+   "gemelo": 38
+  },
+  "episodios_94": {
+   "fabrica": 51,
+   "gemelo": 32
+  },
+  "segundos_T90": {
+   "fabrica": 152,
+   "gemelo": 74
+  },
+  "episodios_90": {
+   "fabrica": 96,
+   "gemelo": 52
+  },
+  "pct_bajo_objetivo": {
+   "fabrica": 85.16,
+   "gemelo": 92.78
+  },
+  "P_media": {
+   "fabrica": 27.74,
+   "gemelo": 25.0
+  },
+  "f_media": {
+   "fabrica": 2690.25,
+   "gemelo": 2522.59
+  },
+  "rpm_media": {
+   "fabrica": 3970.41,
+   "gemelo": 3935.32
+  },
+  "limite_medio": {
+   "fabrica": 100.0,
+   "gemelo": 99.5
+  },
+  "limite_min": {
+   "fabrica": 100.0,
+   "gemelo": 99.0
+  },
+  "ordenes": {
+   "fabrica": 0,
+   "gemelo": 12
+  },
+  "trabajo_millones_it": {
+   "fabrica": 83936.712,
+   "gemelo": 79235.096
+  }
+ },
+ "perdida_rendimiento_pct": 5.6,
+ "aumento_rpm_pct": -0.88,
+ "throttling_evitado_s": 25,
+ "veredicto": {
+  "REQ-0140": false,
+  "REQ-0141": true,
+  "REQ-0142": false,
+  "criterio_rpm_15": true
+ }
+}

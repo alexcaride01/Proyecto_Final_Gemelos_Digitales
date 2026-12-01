@@ -1,0 +1,251 @@
+{
+ "modo": "automatico",
+ "etiqueta": "abB",
+ "ensayo": "--perfil variable --semilla 1 --corte-sostenido 10",
+ "csv": "data\\ensayos\\bucle_abB_20261124_1301.csv",
+ "fases": "data\\ensayos\\variable_abB_20261124_1301_fases.csv",
+ "limite_final": 100.0,
+ "resumen": {
+  "segundos_carga": 1023,
+  "T_max": 82.0,
+  "segundos_T94": 0,
+  "segundos_T90": 0,
+  "episodios_90": 0,
+  "P_media": 20.39,
+  "pct_bajo_objetivo": 100.0,
+  "episodios_94": 0,
+  "f_media": 2230.96,
+  "rpm_media": 3891.79,
+  "limite_min": 90.0,
+  "limite_medio": 91.34,
+  "ordenes": 22,
+  "bajadas": 11,
+  "s_hasta_orden_desde_T30_88": 2.0,
+  "cumple_REQ_0030": false,
+  "trabajo_millones_it": 70592.932,
+  "recomendaciones": 0
+ },
+ "eventos": [
+  {
+   "ts": "2026-11-24T12:03:28.297Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 91.1 °C supera 88 °C",
+   "T": 70.0,
+   "T30": 91.11,
+   "modo": "automatico",
+   "id": "c2b358fa4012"
+  },
+  {
+   "ts": "2026-11-24T12:06:30.262Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 45.4 °C por debajo de 83 °C",
+   "T": 54.0,
+   "T30": 45.39,
+   "modo": "automatico",
+   "id": "cf4098a180df"
+  },
+  {
+   "ts": "2026-11-24T12:07:52.245Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 88.2 °C supera 88 °C",
+   "T": 77.0,
+   "T30": 88.25,
+   "modo": "automatico",
+   "id": "0207e8aa5d14"
+  },
+  {
+   "ts": "2026-11-24T12:10:45.216Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 48.1 °C por debajo de 83 °C",
+   "T": 53.0,
+   "T30": 48.07,
+   "modo": "automatico",
+   "id": "9599c3bad127"
+  },
+  {
+   "ts": "2026-11-24T12:11:33.211Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 89.1 °C supera 88 °C",
+   "T": 73.0,
+   "T30": 89.06,
+   "modo": "automatico",
+   "id": "449e4ffa2240"
+  },
+  {
+   "ts": "2026-11-24T12:12:42.197Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 65.9 °C por debajo de 83 °C",
+   "T": 57.0,
+   "T30": 65.88,
+   "modo": "automatico",
+   "id": "e50cbcc12a01"
+  },
+  {
+   "ts": "2026-11-24T12:13:10.197Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 88.7 °C supera 88 °C",
+   "T": 77.0,
+   "T30": 88.68,
+   "modo": "automatico",
+   "id": "25e346a95e57"
+  },
+  {
+   "ts": "2026-11-24T12:13:33.192Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 67.6 °C por debajo de 83 °C",
+   "T": 65.0,
+   "T30": 67.62,
+   "modo": "automatico",
+   "id": "7456fb97cf01"
+  },
+  {
+   "ts": "2026-11-24T12:13:37.192Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 88.9 °C supera 88 °C",
+   "T": 82.0,
+   "T30": 88.9,
+   "modo": "automatico",
+   "id": "a4d9d5d85b6a"
+  },
+  {
+   "ts": "2026-11-24T12:13:58.187Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 49.7 °C por debajo de 83 °C",
+   "T": 53.0,
+   "T30": 49.68,
+   "modo": "automatico",
+   "id": "b72280574d27"
+  },
+  {
+   "ts": "2026-11-24T12:14:03.187Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 90.6 °C supera 88 °C",
+   "T": 78.0,
+   "T30": 90.61,
+   "modo": "automatico",
+   "id": "b928940d6087"
+  },
+  {
+   "ts": "2026-11-24T12:15:18.173Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 50.6 °C por debajo de 83 °C",
+   "T": 57.0,
+   "T30": 50.61,
+   "modo": "automatico",
+   "id": "eb841585c18d"
+  },
+  {
+   "ts": "2026-11-24T12:16:50.160Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 88.8 °C supera 88 °C",
+   "T": 76.0,
+   "T30": 88.76,
+   "modo": "automatico",
+   "id": "3bc052f11465"
+  },
+  {
+   "ts": "2026-11-24T12:19:55.133Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 45.2 °C por debajo de 83 °C",
+   "T": 54.0,
+   "T30": 45.21,
+   "modo": "automatico",
+   "id": "e291ec8365e7"
+  },
+  {
+   "ts": "2026-11-24T12:21:23.118Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 88.0 °C supera 88 °C",
+   "T": 72.0,
+   "T30": 88.02,
+   "modo": "automatico",
+   "id": "1ad3554565fa"
+  },
+  {
+   "ts": "2026-11-24T12:21:44.108Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 67.4 °C por debajo de 83 °C",
+   "T": 63.0,
+   "T30": 67.36,
+   "modo": "automatico",
+   "id": "6b82157cce9a"
+  },
+  {
+   "ts": "2026-11-24T12:21:48.108Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 90.3 °C supera 88 °C",
+   "T": 81.0,
+   "T30": 90.35,
+   "modo": "automatico",
+   "id": "17504152ea60"
+  },
+  {
+   "ts": "2026-11-24T12:22:27.110Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 50.4 °C por debajo de 83 °C",
+   "T": 56.0,
+   "T30": 50.38,
+   "modo": "automatico",
+   "id": "55e1b8935f76"
+  },
+  {
+   "ts": "2026-11-24T12:22:49.105Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 91.0 °C supera 88 °C",
+   "T": 79.0,
+   "T30": 91.02,
+   "modo": "automatico",
+   "id": "2328851b104e"
+  },
+  {
+   "ts": "2026-11-24T12:23:52.089Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 50.4 °C por debajo de 83 °C",
+   "T": 56.0,
+   "T30": 50.42,
+   "modo": "automatico",
+   "id": "42f22ff15db7"
+  },
+  {
+   "ts": "2026-11-24T12:24:06.088Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 89.7 °C supera 88 °C",
+   "T": 79.0,
+   "T30": 89.72,
+   "modo": "automatico",
+   "id": "34a7f428ae3e"
+  },
+  {
+   "ts": "2026-11-24T12:24:58.088Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 50.5 °C por debajo de 83 °C",
+   "T": 59.0,
+   "T30": 50.49,
+   "modo": "automatico",
+   "id": "b5f5dd637dcf"
+  }
+ ],
+ "alertas": []
+}

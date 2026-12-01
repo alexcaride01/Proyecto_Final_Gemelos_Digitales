@@ -1,0 +1,38 @@
+{
+ "modo": "recomendacion",
+ "etiqueta": "rc1",
+ "ensayo": "--perfil escalones --niveles 100 --reposo 60 --meseta 600 --enfriamiento 60 --corte-sostenido 10",
+ "csv": "data\\ensayos\\bucle_rc1_20261126_1438.csv",
+ "fases": "data\\ensayos\\escalones_rc1_20261126_1438_fases.csv",
+ "limite_final": 100.0,
+ "resumen": {
+  "segundos_carga": 601,
+  "T_max": 95.0,
+  "segundos_T94": 32,
+  "segundos_T90": 39,
+  "episodios_90": 16,
+  "P_media": 26.56,
+  "pct_bajo_objetivo": 93.51,
+  "episodios_94": 17,
+  "f_media": 2388.19,
+  "rpm_media": 3933.11,
+  "limite_min": 100.0,
+  "limite_medio": 100.0,
+  "ordenes": 0,
+  "bajadas": 0,
+  "s_hasta_orden_desde_T30_88": null,
+  "cumple_REQ_0030": null,
+  "trabajo_millones_it": 50105.564,
+  "recomendaciones": 39
+ },
+ "eventos": [],
+ "alertas": [
+  {
+   "ts": "2026-11-26T13:39:56.097Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  }
+ ]
+}

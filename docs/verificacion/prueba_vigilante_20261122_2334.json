@@ -1,0 +1,18 @@
+﻿{
+    "control congelado (pause)":  {
+                                      "segundos_hasta_100":  2.95,
+                                      "orden_docker_s":  0.28,
+                                      "cumple_REQ_0080":  true,
+                                      "motivo_vigilante":  "control sin latido durante 3.6 s",
+                                      "ms_escritura":  219
+                                  },
+    "control muerto (kill)":  {
+                                  "segundos_hasta_100":  0.78,
+                                  "orden_docker_s":  0.41,
+                                  "cumple_REQ_0080":  true,
+                                  "motivo_vigilante":  "control caido",
+                                  "ms_escritura":  187
+                              },
+    "limite_final":  100,
+    "nota":  "Motivos y tiempos de escritura tomados de data/logs/vigilante.log, el usuario de la prueba no puede leer gd/pc1/evento/vigilante por la ACL"
+}

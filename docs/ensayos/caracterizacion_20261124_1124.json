@@ -1,0 +1,102 @@
+{
+ "csv": "data\\ensayos\\caracterizacion_20261124_1124.csv",
+ "corte": false,
+ "turbo": {
+  "100": {
+   "limite_aplicado": 100.0,
+   "f_media": 3080,
+   "f_max": 3220,
+   "P_media": 38.5,
+   "P_max": 43.9,
+   "T_inicio": 43.0,
+   "T_max": 94.0,
+   "s_T94": 21,
+   "trabajo_por_s": 109.93
+  },
+  "70": {
+   "limite_aplicado": 70.0,
+   "f_media": 3153,
+   "f_max": 3220,
+   "P_media": 38.1,
+   "P_max": 45.0,
+   "T_inicio": 43.0,
+   "T_max": 94.0,
+   "s_T94": 22,
+   "trabajo_por_s": 100.59
+  },
+  "85": {
+   "limite_aplicado": 85.0,
+   "f_media": 3116,
+   "f_max": 3220,
+   "P_media": 37.9,
+   "P_max": 42.8,
+   "T_inicio": 44.0,
+   "T_max": 95.0,
+   "s_T94": 21,
+   "trabajo_por_s": 103.1
+  },
+  "60": {
+   "limite_aplicado": 60.0,
+   "f_media": 3152,
+   "f_max": 3220,
+   "P_media": 37.2,
+   "P_max": 41.3,
+   "T_inicio": 44.0,
+   "T_max": 95.0,
+   "s_T94": 17,
+   "trabajo_por_s": 101.78
+  },
+  "75": {
+   "limite_aplicado": 75.0,
+   "f_media": 3124,
+   "f_max": 3220,
+   "P_media": 37.6,
+   "P_max": 43.2,
+   "T_inicio": 43.0,
+   "T_max": 95.0,
+   "s_T94": 19,
+   "trabajo_por_s": 103.96
+  },
+  "65": {
+   "limite_aplicado": 65.0,
+   "f_media": 3153,
+   "f_max": 3220,
+   "P_media": 37.1,
+   "P_max": 43.2,
+   "T_inicio": 43.0,
+   "T_max": 95.0,
+   "s_T94": 11,
+   "trabajo_por_s": 102.93
+  }
+ },
+ "meseta": {
+  "100_150": {
+   "f_media": 2330,
+   "P_media": 24.9,
+   "T_media": 75.2,
+   "trabajo_por_s": 85.14,
+   "s_hasta_cambio_frecuencia": null
+  },
+  "70_60": {
+   "f_media": 2431,
+   "P_media": 25.3,
+   "T_media": 75.8,
+   "trabajo_por_s": 83.88,
+   "s_hasta_cambio_frecuencia": null
+  },
+  "60_60": {
+   "f_media": 2442,
+   "P_media": 24.7,
+   "T_media": 75.5,
+   "trabajo_por_s": 80.88,
+   "s_hasta_cambio_frecuencia": null
+  },
+  "100_30": {
+   "f_media": 2348,
+   "P_media": 24.9,
+   "T_media": 75.5,
+   "trabajo_por_s": 86.36,
+   "s_hasta_cambio_frecuencia": null
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "modo": "automatico",
+ "etiqueta": "bc3",
+ "ensayo": "--perfil escalones --niveles 100 --reposo 60 --meseta 240 --enfriamiento 120 --corte-sostenido 10",
+ "csv": "data\\ensayos\\bucle_bc3_20261124_1208.csv",
+ "fases": "data\\ensayos\\escalones_bc3_20261124_1208_fases.csv",
+ "limite_final": 100.0,
+ "resumen": {
+  "segundos_carga": 241,
+  "T_max": 95.0,
+  "segundos_T94": 21,
+  "segundos_T90": 27,
+  "episodios_90": 17,
+  "P_media": 26.83,
+  "f_media": 2399.01,
+  "rpm_media": 3943.98,
+  "limite_min": 90.0,
+  "limite_medio": 95.98,
+  "ordenes": 6,
+  "bajadas": 3,
+  "s_hasta_orden_desde_T30_88": 0.57,
+  "cumple_REQ_0030": true,
+  "trabajo_millones_it": 20715.793,
+  "recomendaciones": 0
+ },
+ "eventos": [
+  {
+   "ts": "2026-11-24T11:09:22.539Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 89.8 °C supera 88 °C",
+   "T": 75.0,
+   "T30": 89.75,
+   "modo": "automatico",
+   "id": "d92491301463"
+  },
+  {
+   "ts": "2026-11-24T11:09:43.533Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 66.8 °C por debajo de 83 °C",
+   "T": 64.0,
+   "T30": 66.76,
+   "modo": "automatico",
+   "id": "f7330d54d23d"
+  },
+  {
+   "ts": "2026-11-24T11:09:47.533Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 92.2 °C supera 88 °C",
+   "T": 81.0,
+   "T30": 92.15,
+   "modo": "automatico",
+   "id": "e633d0377d8d"
+  },
+  {
+   "ts": "2026-11-24T11:10:08.533Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 66.7 °C por debajo de 83 °C",
+   "T": 67.0,
+   "T30": 66.72,
+   "modo": "automatico",
+   "id": "b4bd34e2b76a"
+  },
+  {
+   "ts": "2026-11-24T11:10:12.525Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 92.0 °C supera 88 °C",
+   "T": 84.0,
+   "T30": 92.05,
+   "modo": "automatico",
+   "id": "61884553f51c"
+  },
+  {
+   "ts": "2026-11-24T11:11:07.519Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 68.3 °C por debajo de 83 °C",
+   "T": 66.0,
+   "T30": 68.26,
+   "modo": "automatico",
+   "id": "9f48a8d4d1d1"
+  }
+ ],
+ "alertas": []
+}

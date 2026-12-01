@@ -1,0 +1,101 @@
+{
+ "modo": "automatico",
+ "etiqueta": "bc6",
+ "ensayo": "--perfil escalones --niveles 100 --reposo 60 --meseta 240 --enfriamiento 120 --corte-sostenido 10",
+ "csv": "data\\ensayos\\bucle_bc6_20261125_1831.csv",
+ "fases": "data\\ensayos\\escalones_bc6_20261125_1831_fases.csv",
+ "limite_final": 100.0,
+ "resumen": {
+  "segundos_carga": 241,
+  "T_max": 75.0,
+  "segundos_T94": 0,
+  "segundos_T90": 0,
+  "episodios_90": 0,
+  "P_media": 21.98,
+  "pct_bajo_objetivo": 100.0,
+  "episodios_94": 0,
+  "f_media": 2140.88,
+  "rpm_media": 3904.56,
+  "limite_min": 90.0,
+  "limite_medio": 90.25,
+  "ordenes": 2,
+  "bajadas": 1,
+  "s_hasta_orden_desde_T30_88": 2.32,
+  "cumple_REQ_0030": false,
+  "trabajo_millones_it": 18444.124,
+  "recomendaciones": 0
+ },
+ "eventos": [
+  {
+   "ts": "2026-11-25T17:32:43.067Z",
+   "anterior": 100,
+   "nuevo": 90,
+   "motivo": "T30 90.2 °C supera 88 °C",
+   "T": 73.0,
+   "T30": 90.24,
+   "modo": "automatico",
+   "id": "de985cc8d3b6",
+   "actuador": "limite",
+   "src": "real",
+   "contexto": {
+    "regla": "bajar",
+    "T_obj": 90.0,
+    "umbral_bajar": 88.0,
+    "umbral_subir": 83.0,
+    "escalon": 10,
+    "intervalo": 20.0,
+    "minimo": 60,
+    "T60": 92.49,
+    "T30_subir": 90.24,
+    "s_desde_anterior": 1153.5,
+    "T": 73.0,
+    "T30": 90.24,
+    "L": 100.0,
+    "primera": 1.0
+   }
+  },
+  {
+   "ts": "2026-11-25T17:36:45.016Z",
+   "anterior": 90,
+   "nuevo": 100,
+   "motivo": "T30 47.4 °C por debajo de 83 °C",
+   "T": 56.0,
+   "T30": 47.36,
+   "modo": "automatico",
+   "id": "c08bb0b7a682",
+   "actuador": "limite",
+   "src": "real",
+   "contexto": {
+    "regla": "subir",
+    "T_obj": 90.0,
+    "umbral_bajar": 88.0,
+    "umbral_subir": 83.0,
+    "escalon": 10,
+    "intervalo": 20.0,
+    "minimo": 60,
+    "T60": 46.2,
+    "T30_subir": 55.3,
+    "s_desde_anterior": 241.4,
+    "T": 56.0,
+    "T30": 47.36,
+    "L": 90.0
+   }
+  }
+ ],
+ "alertas": [
+  {
+   "ts": "2026-11-25T17:35:05.894Z",
+   "origen": "diagnostico",
+   "nivel": "aviso",
+   "codigo": "DIA-RESISTENCIA",
+   "texto": "La resistencia térmica medida se aleja un -17 % de la del modelo, revisar la refrigeración y recalibrar",
+   "R_medida": 1.3336,
+   "R_modelo": 1.6044,
+   "desvio": -0.1688,
+   "T": 65.4,
+   "P": 21.5,
+   "rpm": 3999,
+   "src": "real"
+  }
+ ]
+}

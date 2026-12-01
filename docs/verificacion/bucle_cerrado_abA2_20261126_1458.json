@@ -1,0 +1,87 @@
+{
+ "modo": "apagado",
+ "etiqueta": "abA2",
+ "ensayo": "--perfil variable --semilla 1 --corte-sostenido 10",
+ "csv": "data\\ensayos\\bucle_abA2_20261126_1458.csv",
+ "fases": "data\\ensayos\\variable_abA2_20261126_1458_fases.csv",
+ "limite_final": 100.0,
+ "resumen": {
+  "segundos_carga": 1024,
+  "T_max": 95.0,
+  "segundos_T94": 63,
+  "segundos_T90": 152,
+  "episodios_90": 96,
+  "P_media": 27.74,
+  "pct_bajo_objetivo": 85.16,
+  "episodios_94": 51,
+  "f_media": 2690.25,
+  "rpm_media": 3970.41,
+  "limite_min": 100.0,
+  "limite_medio": 100.0,
+  "ordenes": 0,
+  "bajadas": 0,
+  "s_hasta_orden_desde_T30_88": null,
+  "cumple_REQ_0030": null,
+  "trabajo_millones_it": 83936.712,
+  "recomendaciones": 0
+ },
+ "eventos": [],
+ "alertas": [
+  {
+   "ts": "2026-11-26T14:00:35.116Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  },
+  {
+   "ts": "2026-11-26T14:05:06.151Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  },
+  {
+   "ts": "2026-11-26T14:08:46.158Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  },
+  {
+   "ts": "2026-11-26T14:10:15.155Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  },
+  {
+   "ts": "2026-11-26T14:14:01.161Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  },
+  {
+   "ts": "2026-11-26T14:14:40.150Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  },
+  {
+   "ts": "2026-11-26T14:18:26.176Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  },
+  {
+   "ts": "2026-11-26T14:19:58.167Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  }
+ ]
+}

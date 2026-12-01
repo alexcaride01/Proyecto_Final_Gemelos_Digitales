@@ -1,0 +1,56 @@
+{
+ "90 %": {
+  "pedido": 90,
+  "ok": true,
+  "aplicado": 90.0,
+  "motivo": "",
+  "ms_escritura": 49,
+  "ms_hasta_resultado": 56,
+  "ms_hasta_realimentacion": 113
+ },
+ "55 %, fuera de lista": {
+  "pedido": 55,
+  "ok": false,
+  "aplicado": null,
+  "motivo": "fuera de la lista blanca 60 a 100",
+  "ms_escritura": 0,
+  "ms_hasta_resultado": 4,
+  "ms_hasta_realimentacion": null
+ },
+ "101 %, fuera de lista": {
+  "pedido": 101,
+  "ok": false,
+  "aplicado": null,
+  "motivo": "fuera de la lista blanca 60 a 100",
+  "ms_escritura": 0,
+  "ms_hasta_resultado": 45,
+  "ms_hasta_realimentacion": null
+ },
+ "87,5, no entero": {
+  "pedido": 87.5,
+  "ok": false,
+  "aplicado": null,
+  "motivo": "valor no entero",
+  "ms_escritura": 0,
+  "ms_hasta_resultado": 47,
+  "ms_hasta_realimentacion": null
+ },
+ "80 % caducada (30 s)": {
+  "pedido": 80,
+  "ok": false,
+  "aplicado": null,
+  "motivo": "orden caducada (30.0 s)",
+  "ms_escritura": 0,
+  "ms_hasta_resultado": 45,
+  "ms_hasta_realimentacion": null
+ },
+ "vuelta al 100 %": {
+  "pedido": 100,
+  "ok": true,
+  "aplicado": 100.0,
+  "motivo": "",
+  "ms_escritura": 55,
+  "ms_hasta_resultado": 97,
+  "ms_hasta_realimentacion": 832
+ }
+}
