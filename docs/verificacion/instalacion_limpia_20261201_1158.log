@@ -1,0 +1,155 @@
+﻿Comprobación de requisitos, perfil sim
+  OK     Windows 10 u 11 de 64 bits (Microsoft Windows 11 Home)
+  --     Permisos de administrador, no hace falta con el perfil sim
+  OK     Python 3.12 (Python 3.12.10)
+  OK     Docker Desktop en marcha
+  OK     WSL2
+  --     LibreHardwareMonitor 0.9.6 en tools, no hace falta con el perfil sim
+  --     Controlador PawnIO, no hace falta con el perfil sim
+  OK     Interfaz compilada (src\dashboard\web\dist)
+  --     Cargador conectado (recomendado para los ensayos), no hace falta con el perfil sim
+Configuración actual
+  config\.env no existe, se generará
+  entorno virtual se creará
+1. Entorno virtual y dependencias
+powershell : 
+En línea: 11 Carácter: 1
++ powershell -ExecutionPolicy Bypass -File "$dest\src\infra\instalar.ps ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: C:\Users\carid\AppData\Local\Temp\claude\3c6151fb16587de9\b18c9aa1-dfe7-4639-88b4-8026169b905c
+\scratchpad\maquina_limpia\.venv\Scripts\python.exe -m pip install --upgrade pip
+2. Credenciales, usuarios y ACL del bus, PIN del administrador (no se imprimen)
+Credenciales generadas en C:\Users\carid\AppData\Local\Temp\claude\3c6151fb16587de9\b18c9aa1-dfe7-4639-88b4-8026169b905c\scratchpad\maquina_limpia\config\.env (10 usuarios MQTT)
+passwd creado con 10 usuarios
+acl creada para 10 servicios
+PIN de administrador creado en config/.env (variable IHM_PIN_ADMIN)
+3. Imágenes y contenedores
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.46kB 0.1s done
+#1 DONE 0.1s
+
+#2 [registrador internal] load build definition from Dockerfile
+#2 transferring dockerfile: 224B 0.0s done
+#2 DONE 0.0s
+
+#3 [modelo internal] load build definition from Dockerfile
+#3 transferring dockerfile: 460B done
+#3 DONE 0.0s
+
+#4 [modelo internal] load metadata for docker.io/library/python:3.12.7-slim
+#4 DONE 0.7s
+
+#5 [modelo internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [registrador internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [registrador internal] load build context
+#7 transferring context: 71B done
+#7 DONE 0.0s
+
+#8 [modelo 1/4] FROM docker.io/library/python:3.12.7-slim@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d
+#8 resolve docker.io/library/python:3.12.7-slim@sha256:60d9996b6a8a3689d36db740b49f4327be3be09a21122bd02fb8895abb38b50d 0.0s done
+#8 DONE 0.0s
+
+#9 [registrador 3/5] COPY requirements.txt .
+#9 CACHED
+
+#10 [registrador 4/5] RUN pip install --no-cache-dir -r requirements.txt
+#10 CACHED
+
+#11 [registrador 5/5] COPY registrador.py .
+#11 CACHED
+
+#12 [modelo internal] load build context
+#12 transferring context: 37B done
+#12 DONE 0.0s
+
+#13 [modelo 3/4] COPY requirements.txt .
+#13 CACHED
+
+#14 [modelo 2/4] WORKDIR /app
+#14 CACHED
+
+#15 [modelo 4/4] RUN pip install --no-cache-dir -r requirements.txt
+#15 CACHED
+
+#16 [modelo] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:94e43f26d49f136291ce2d5a3c53265d2de5acda5037f32bf63e843ec8ff87e1 0.0s done
+#16 exporting config sha256:95e0504528672c339ed7d6fb9eb3356b9fc80145fe3e79d77a02b16c983f11b4 0.0s done
+#16 exporting attestation manifest sha256:91992e0c1f5623be011296c873bff33937427ee274640a310f84cc57b871f436
+#16 exporting attestation manifest sha256:91992e0c1f5623be011296c873bff33937427ee274640a310f84cc57b871f436 0.0s done
+#16 exporting manifest list sha256:2d91eb9e0c62be08c636405a51795d063326c9318495c28947569523449d4ea4 0.0s done
+#16 naming to docker.io/library/gemelo-limpio-servicios:latest done
+#16 unpacking to docker.io/library/gemelo-limpio-servicios:latest done
+#16 DONE 0.2s
+
+#17 [registrador] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:496c621212ff6ea439626d01d708fffd1c4101512cd39a548ea291d3441cc84f done
+#17 exporting config sha256:88196df2627355c343ae11f666e71381b4e88bc44023e935a1a0eaf41da0de11 done
+#17 exporting attestation manifest sha256:2ac25a316ae6dcf1a62c95995212d0dbdf3e29cfe69a35b51e420f7689610ee6 0.0s done
+#17 exporting manifest list sha256:69d7a9a31c2c42379e4af6e8d0d276fce6114ed93274429be66cbe8ff01005f5 0.0s done
+#17 naming to docker.io/library/gemelo-limpio-registrador:latest done
+#17 unpacking to docker.io/library/gemelo-limpio-registrador:latest 0.0s done
+#17 DONE 0.1s
+
+#18 [registrador] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#19 [modelo] resolving provenance for metadata file
+#19 DONE 0.0s
+ gemelo-limpio-servicios  Built
+ gemelo-limpio-registrador  Built
+ Network gemelo-limpio-red  Creating
+ Network gemelo-limpio-red  Created
+ Volume gemelo-limpio_mosquitto-data  Creating
+ Volume gemelo-limpio_mosquitto-data  Created
+ Volume gemelo-limpio_influx-data  Creating
+ Volume gemelo-limpio_influx-data  Created
+ Container gemelo-limpio-influxdb-1  Creating
+ Container gemelo-limpio-mosquitto-1  Creating
+ Container gemelo-limpio-influxdb-1  Created
+ Container gemelo-limpio-mosquitto-1  Created
+ Container gemelo-limpio-registrador-1  Creating
+ Container gemelo-limpio-modelo-1  Creating
+ Container gemelo-limpio-usuario-1  Creating
+ Container gemelo-limpio-registrador-1  Created
+ Container gemelo-limpio-modelo-1  Created
+ Container gemelo-limpio-control-1  Creating
+ Container gemelo-limpio-usuario-1  Created
+ Container gemelo-limpio-control-1  Created
+ Container gemelo-limpio-influxdb-1  Starting
+ Container gemelo-limpio-mosquitto-1  Starting
+ Container gemelo-limpio-influxdb-1  Started
+ Container gemelo-limpio-mosquitto-1  Started
+ Container gemelo-limpio-modelo-1  Starting
+ Container gemelo-limpio-registrador-1  Starting
+ Container gemelo-limpio-usuario-1  Starting
+ Container gemelo-limpio-modelo-1  Started
+ Container gemelo-limpio-control-1  Starting
+ Container gemelo-limpio-usuario-1  Started
+ Container gemelo-limpio-registrador-1  Started
+ Container gemelo-limpio-control-1  Started
+4. Activo virtual y cuadro de mando (perfil sim, sin tareas programadas)
+ Container gemelo-limpio-mosquitto-1  Running
+ Container gemelo-limpio-simulador-1  Creating
+ Container gemelo-limpio-simulador-1  Created
+ Container gemelo-limpio-simulador-1  Starting
+ Container gemelo-limpio-simulador-1  Started
+control running
+influxdb running
+modelo running
+mosquitto running
+registrador running
+simulador running
+usuario running
+Instalación terminada. Cuadro de mando en http://127.0.0.1:8550. Comprobación con .venv\Scripts\python.exe src\verificacion\prueba_instalacion.py

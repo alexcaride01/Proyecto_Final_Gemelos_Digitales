@@ -1,0 +1,78 @@
+"""Coherencia de la documentación (pasos 2 y 9 de la guía y normas de redacción del proyecto).
+
+Trazabilidad capacidad, requisito y prueba, matriz de verificación sin avisos, estado de cada requisito según la matriz y
+normas de los documentos generados (sin dos puntos ni flechas, cada figura y tabla con su fuente). Se salta en una
+instalación hecha desde el paquete, que no lleva docs/fuentes ni los documentos.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+RAIZ = Path(__file__).resolve().parents[1]
+FUENTES = RAIZ / "docs" / "fuentes"
+if not FUENTES.exists():
+    pytest.skip("sin docs/fuentes (instalación desde el paquete)", allow_module_level=True)
+sys.path.insert(0, str(FUENTES))
+
+import generar_requisitos as GR  # noqa: E402
+import generar_verificacion as GV  # noqa: E402
+
+DOCS = sorted((RAIZ / "docs").glob("*_Caride_Alex.docx"))
+DOS_PUNTOS = re.compile(r"(?<![0-9]):(?![0-9/\\])")
+
+
+def test_cada_capacidad_del_conops_tiene_requisito():
+    activos = [r for r in GR.REQS]
+    sin = [c for c, _, _ in GR.CAPACIDADES if not any(c in r["origen"] for r in activos)]
+    assert sin == []
+
+
+def test_cada_requisito_tiene_componente_metodo_y_lugar():
+    for r in GR.REQS:
+        assert r["componente"] and r["verificacion"] in "DTAI" and r["lugar"] in ("Des", "Lab", "Ope"), r["id"]
+        assert r["prioridad"] in ("Imprescindible", "Deseable"), r["id"]
+
+
+def test_numero_de_requisitos_en_el_rango_de_la_guia():
+    assert 20 <= len(GR.REQS) <= 40
+
+
+def test_matriz_sin_avisos_y_todos_verificados():
+    res, avisos = GV.resolver()
+    assert avisos == []
+    assert {r["id"] for r in GR.REQS} == set(res)
+    no = {k: v["resultado"] for k, v in res.items() if v["resultado"] != "Cumple"}
+    assert no == {}
+
+
+def test_estado_del_requisito_coincide_con_la_matriz():
+    res, _ = GV.resolver()
+    for r in GR.REQS:
+        esperado = "Verificado" if res[r["id"]]["resultado"] == "Cumple" else r["estado"]
+        assert r["estado"] == esperado, r["id"]
+
+
+def test_cada_evidencia_existe():
+    m = json.loads((RAIZ / "docs" / "verificacion" / "matriz.json").read_text(encoding="utf-8"))["requisitos"]
+    faltan = [(k, e["fichero"]) for k, v in m.items() for e in v.get("evidencias", []) if not (RAIZ / e["fichero"]).exists()]
+    assert faltan == []
+
+
+@pytest.mark.parametrize("ruta", DOCS, ids=[d.stem for d in DOCS])
+def test_documento_sin_dos_puntos_ni_flechas(ruta):
+    import docx
+    d = docx.Document(ruta)
+    textos = [p.text for p in d.paragraphs] + [c.text for t in d.tables for f in t.rows for c in f.cells]
+    malos = [t[:80] for t in textos if DOS_PUNTOS.search(t) or "->" in t or "→" in t]
+    assert malos == []
+
+
+@pytest.mark.parametrize("ruta", DOCS, ids=[d.stem for d in DOCS])
+def test_cada_figura_y_tabla_lleva_fuente(ruta):
+    import docx
+    leyendas = [p.text for p in docx.Document(ruta).paragraphs if re.match(r"^(Figura|Tabla) [A-Z]?\.?\d", p.text.strip())]
+    assert leyendas, "el documento no tiene leyendas"
+    assert [x[:60] for x in leyendas if "Fuente" not in x] == []

@@ -1,0 +1,69 @@
+{
+ "fecha_utc": "2026-12-01T11:00:40+00:00",
+ "proyecto": "gemelo-limpio",
+ "equipo": {
+  "huella_equipo": "360f99042b98",
+  "windows": "10.0.26300",
+  "procesador": "13th Gen Intel(R) Core(TM) i7-13620H",
+  "python": "3.12.10",
+  "docker": "29.0.1",
+  "carpeta": "maquina_limpia"
+ },
+ "pruebas": {
+  "paquete": {
+   "ok": true,
+   "detalle": "105 de 105 ficheros con la suma correcta"
+  },
+  "contenedores": {
+   "ok": true,
+   "detalle": "en marcha ['control', 'influxdb', 'modelo', 'mosquitto', 'registrador', 'simulador', 'usuario']"
+  },
+  "bus": {
+   "ok": true,
+   "detalle": "conectado con el usuario IHM, credenciales generadas en esta instalación"
+  },
+  "senales": {
+   "ok": true,
+   "detalle": "60 muestras de PC1.CPU.temperature en 60 s, periodo medio 1.0 s, hueco máximo 1.03 s, campos V Q K y marca completos, src sim, desfase de la marca UTC 0.02 s"
+  },
+  "modelo": {
+   "ok": true,
+   "detalle": "60 predicciones a 30 s, última 45.03 °C"
+  },
+  "latidos": {
+   "ok": true,
+   "detalle": "modelo 60, control 60, registrador 60, simulador 60, diagnostico 30, alertas 60, escenarios 60"
+  },
+  "cuadro_de_mando": {
+   "ok": true,
+   "detalle": "página 200, API 200, modelo v1.2"
+  },
+  "escenario": {
+   "ok": true,
+   "detalle": "mantener la carga 10 min, respuesta en 0.5 s"
+  },
+  "bucle_baja": {
+   "ok": true,
+   "detalle": "orden al 99 % a los 4.0 s de subir la carga, máximo 73.0 °C"
+  },
+  "bucle_restituye": {
+   "ok": true,
+   "detalle": "vuelta al 100 % a los 21.1 s de quitar la carga"
+  },
+  "sin_ordenes_reales": {
+   "ok": true,
+   "detalle": "0 órdenes al límite real durante la prueba"
+  },
+  "lago": {
+   "ok": true,
+   "detalle": "1743 mensajes del activo virtual en data/lago/2026-12-01.jsonl"
+  },
+  "historian": {
+   "ok": true,
+   "detalle": "98 puntos de PC1.CPU.temperature del activo virtual en InfluxDB"
+  }
+ },
+ "veredicto": {
+  "REQ-0121": true
+ }
+}
