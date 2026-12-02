@@ -285,7 +285,8 @@ def construir(paginas=None):
          ["0.6", "24/11/2026", "REQ-0140 y TBD-04 definen el evento de throttling como una temperatura del paquete de 94 °C o más, donde actúa el freno térmico del firmware. La definición anterior, 2 °C de TjMax o menos (98 °C), no se alcanzaba nunca porque el firmware frena antes. REQ-0031 exige además que el pico previsto con el límite subido quede por debajo del umbral de restitución, para que el turbo no vuelva a calentar el chip. Referencias al CONOPS v0.6."],
          ["0.7", "24/11/2026", "REQ-0110 separa el consumo de CPU propio del gemelo (procesos nativos y contenedores de sus servicios, menos del 3 %) del total con la plataforma de contenedores (menos del 4 %). La medida con todos los servicios dio un 0,55 % para el gemelo y un 2,81 % para Docker Desktop y WSL2, un consumo fijo de la plataforma que el diseño del gemelo no puede reducir. El límite de memoria de 2 GB no cambia. REQ-0121 pasa a verificarse por inspección, porque la instalación en una segunda máquina queda fuera del alcance."],
          ["0.8", "26/11/2026", "REQ-0030 y REQ-0031 bajan y suben el límite por la tabla de escalones 100, 99, 90, 80, 70 y 60 % en lugar de escalones del 10 %. El primer escalón al 99 % ya quita el turbo, que es lo que lleva el chip al freno, con mucha menos pérdida de rendimiento. REQ-0030 actúa por la temperatura máxima prevista en los próximos 30 s y no solo por la de los 30 s. TBD-06 queda decidido."],
-         ["0.9", "01/12/2026", "Revisión con la rúbrica de la asignatura. Los 36 requisitos activos pasan al estado verificado según la matriz de verificación v0.3 y las tablas muestran el estado de cada uno, como pide la plantilla 10.1. TBD-09 queda decidido con el experimento A/B (pérdida del 11,5 %). REQ-0121 vuelve a verificarse por prueba, con una instalación limpia desde el paquete. Se añaden la fuente de cada figura y tabla y la bibliografía, y la tabla de versiones vuelve a mostrar de la 0.5 en adelante, que se perdían por un error del generador. Referencias al CONOPS v0.8."]],
+         ["0.9", "01/12/2026", "Revisión con la rúbrica de la asignatura. Los 36 requisitos activos pasan al estado verificado según la matriz de verificación v0.3 y las tablas muestran el estado de cada uno, como pide la plantilla 10.1. TBD-09 queda decidido con el experimento A/B (pérdida del 11,5 %). REQ-0121 vuelve a verificarse por prueba, con una instalación limpia desde el paquete. Se añaden la fuente de cada figura y tabla y la bibliografía, y la tabla de versiones vuelve a mostrar de la 0.5 en adelante, que se perdían por un error del generador. Referencias al CONOPS v0.8."],
+         ["0.10", "02/12/2026", "REQ-0030 y REQ-0031 admiten la estrategia predictiva del control como alternativa a la tabla de escalones."]],
         [1.6, 2.2, 12.6], tam=8)
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(8)
@@ -323,8 +324,8 @@ def construir(paginas=None):
          ["DOC-04", "Lenovo PSREF, IdeaPad Slim 3 15IRH10"],
          ["DOC-05", "Evidencias de la Fase 0 de viabilidad (docs/fase0_*.txt)"],
          ["DOC-06", "Borrador del gemelo digital de la Sesión 01"],
-         ["DOC-07", "Documento de diseño del sistema (SDD), versión 0.5"],
-         ["DOC-08", "Matriz de verificación e informe de pruebas, versión 0.3"]],
+         ["DOC-07", "Documento de diseño del sistema (SDD), versión 0.6"],
+         ["DOC-08", "Matriz de verificación e informe de pruebas, versión 0.4"]],
         [2.0, 14.4], pie=pie("Documentos de referencia"), tam=9)
 
     # 3 Requisitos

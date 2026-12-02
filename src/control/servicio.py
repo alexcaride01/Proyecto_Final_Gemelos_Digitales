@@ -34,11 +34,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "comun"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "modelo"))
 import gdbus  # noqa: E402
-from rc import escalon_abajo, escalon_arriba  # noqa: E402   tabla de escalones 100, 99, 90, 80, 70, 60 (26/11)
+from rc import ESCALONES_LIMITE, escalon_abajo, escalon_arriba  # noqa: E402   tabla de escalones 100, 99, 90, 80, 70, 60 (26/11)
 
 RAIZ = gdbus.RAIZ
 DB = RAIZ / "data" / "control" / "eventos.sqlite"
-DEFECTO = dict(modo="automatico", T_obj=90.0, margen=2.0, histeresis=5.0, escalon=10, minimo=60, intervalo=20.0)
+DEFECTO = dict(modo="automatico", estrategia="reglas", T_obj=90.0, margen=2.0, histeresis=5.0, escalon=10, minimo=60, intervalo=20.0)
+ESTRATEGIAS = ("reglas", "predictivo")
 RPM_MIN, RPM_MAX, PASO_FAN, INTERVALO_FAN = 1900.0, 5400.0, 0.15, 10.0
 LIMITES_CONFIG = dict(T_obj=(70, 95), margen=(0, 10), histeresis=(1, 15), escalon=(5, 20), minimo=(60, 100), intervalo=(5, 120))
 
@@ -105,6 +106,8 @@ class Control:
         nuevo = dict(self.cfg)
         for k, val in (d.get("control") or {}).items():
             if k == "modo" and val in ("automatico", "recomendacion", "apagado"):
+                nuevo[k] = val
+            elif k == "estrategia" and val in ESTRATEGIAS:
                 nuevo[k] = val
             elif k in LIMITES_CONFIG and isinstance(val, (int, float)) and LIMITES_CONFIG[k][0] <= val <= LIMITES_CONFIG[k][1]:
                 nuevo[k] = val
@@ -183,6 +186,34 @@ class Control:
             self.ordenar_ventilador(None if cmd <= 0 else cmd, f"T30 {T30:.1f} °C por debajo de {umbral_subir:.0f} °C, ventilador hacia la curva de fábrica", T, T30)
         return False
 
+    def propuesta_predictiva(self, picos, L, T, T30, pico, puede_bajar, desde, umbral_bajar, umbral_subir):
+        """Elige con el modelo. Baja (aunque sea varios escalones) al límite más alto cuyo pico previsto a 30 s queda por
+        debajo del umbral de actuación, y sube solo cuando ha pasado el intervalo y el pico con el límite nuevo queda por
+        debajo del umbral de vuelta (la misma histéresis que las reglas, REQ-0031). Nunca baja del mínimo."""
+        c = self.cfg
+
+        def p(e):
+            v = picos.get(str(int(e)))
+            return float(v) if isinstance(v, (int, float)) else None
+        tabla = [e for e in ESCALONES_LIMITE if e >= c["minimo"]]
+        seguros = [e for e in tabla if p(e) is not None and p(e) < umbral_bajar]
+        objetivo = max(seguros) if seguros else float(c["minimo"])
+        resumen = {str(int(e)): p(e) for e in ESCALONES_LIMITE if p(e) is not None}
+        if objetivo < L and puede_bajar:
+            nuevo = int(objetivo)
+            motivo = (f"pico previsto {p(L):.1f} °C con el {L} %, el {nuevo} % es el límite más alto que lo deja bajo {umbral_bajar:.0f} °C"
+                      if p(L) is not None else f"el {nuevo} % es el límite más alto con el pico previsto bajo {umbral_bajar:.0f} °C")
+            return (nuevo, motivo, self.contexto("predictivo", T=T, T30=T30, pico30=pico, L=L, picos=resumen, objetivo=nuevo,
+                                                 primera=L == 100, escalon=L - nuevo, sentido="bajar"))
+        if objetivo > L and desde >= c["intervalo"]:
+            subibles = [e for e in tabla if e > L and p(e) is not None and p(e) <= umbral_subir]
+            if subibles:
+                nuevo = int(max(subibles))
+                return (nuevo, f"con el {nuevo} % el pico previsto es de {p(nuevo):.1f} °C, por debajo de {umbral_subir:.0f} °C",
+                        self.contexto("predictivo", T=T, T30=T30, pico30=pico, L=L, picos=resumen, objetivo=nuevo,
+                                      escalon=nuevo - L, sentido="subir"))
+        return None
+
     def decidir(self):
         c = self.cfg
         T = self.valor("PC1.CPU.temperature", 3.0)
@@ -222,7 +253,12 @@ class Control:
         # la primera bajada de un episodio (desde el 100 %) no espera el intervalo, solo la confirmación de la anterior
         puede_bajar = desde >= c["intervalo"] or (L == 100 and desde >= 3)
         # escalones de la tabla rc.ESCALONES_LIMITE (100, 99, 90, 80, 70, 60), la primera bajada al 99 % ya quita el turbo
-        if riesgo >= umbral_bajar and L > c["minimo"] and puede_bajar:
+        picos = self.valor("GD.PC1.temperature.max30.limites", 3.0) if c["estrategia"] == "predictivo" else None
+        if isinstance(picos, dict) and picos:
+            # estrategia predictiva (02/12), el límite más alto cuyo pico previsto queda bajo el umbral. Sin las
+            # predicciones de cada límite (modelo caído o versión antigua) se sigue con las reglas de siempre
+            propuesta = self.propuesta_predictiva(picos, L, T, T30, pico, puede_bajar, desde, umbral_bajar, umbral_subir)
+        elif riesgo >= umbral_bajar and L > c["minimo"] and puede_bajar:
             nuevo = int(escalon_abajo(L, c["minimo"]))
             motivo = f"T30 {T30:.1f} °C supera {umbral_bajar:.0f} °C" if T30 >= umbral_bajar else f"pico a 30 s {riesgo:.1f} °C supera {umbral_bajar:.0f} °C"
             propuesta = (nuevo, motivo, self.contexto("bajar", T=T, T30=T30, pico30=pico, L=L, primera=L == 100, escalon=L - nuevo))

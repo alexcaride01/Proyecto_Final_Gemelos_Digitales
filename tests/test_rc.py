@@ -140,3 +140,13 @@ def test_fantasma_igual_a_la_medida_sin_limitar(p):
         T = round(float(x[0]))
         pr.actualizar(T, 30.0, 2600.0)
         assert f.actualizar(pr, T, 30.0) == T
+
+
+def test_un_limite_mas_bajo_nunca_prevé_un_pico_mayor(p):
+    """La estrategia predictiva del control supone que el pico previsto crece con el límite."""
+    pr = rc.Predictor(p, ventilador=False)
+    c = rc.Circuito(p)
+    x = alimentar(pr, c, c.equilibrio_desde_chip(50.0, 8.0), 8.0, 100)
+    alimentar(pr, c, x, 40.0, 10)
+    picos = [max(pr.prever(limite_hipotetico=L).T30, pr.prever(limite_hipotetico=L).Tmax30) for L in rc.ESCALONES_LIMITE]
+    assert all(a >= b - 1e-6 for a, b in zip(picos, picos[1:]))

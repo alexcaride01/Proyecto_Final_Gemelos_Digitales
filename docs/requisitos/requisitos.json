@@ -1,8 +1,8 @@
 {
  "documento": {
   "id": "SRS-GD-PC1",
-  "version": "0.9",
-  "fecha": "2026-12-01"
+  "version": "0.10",
+  "fecha": "2026-12-02"
  },
  "componentes": [
   {
@@ -245,7 +245,7 @@
   {
    "id": "REQ-0030",
    "seccion": "CTR",
-   "enunciado": "El servicio de control reducirá el límite del procesador al siguiente escalón de la tabla 100, 99, 90, 80, 70 y 60 % en menos de 2 s desde que la temperatura máxima prevista en los próximos 30 s supere la temperatura objetivo configurada, de 90 °C por defecto, menos un margen de actuación de 2 °C.",
+   "enunciado": "El servicio de control reducirá el límite del procesador al siguiente escalón de la tabla 100, 99, 90, 80, 70 y 60 % en menos de 2 s desde que la temperatura máxima prevista en los próximos 30 s supere la temperatura objetivo configurada, de 90 °C por defecto, menos un margen de actuación de 2 °C. Con la estrategia predictiva, que el administrador puede elegir, en lugar del siguiente escalón bajará al límite más alto de la tabla cuyo pico previsto en los próximos 30 s quede por debajo de ese umbral, con el mismo plazo.",
    "prioridad": "Imprescindible",
    "origen": [
     "OPE-03"
@@ -263,7 +263,7 @@
   {
    "id": "REQ-0031",
    "seccion": "CTR",
-   "enunciado": "El servicio de control restituirá el límite al escalón superior de la misma tabla cuando la temperatura prevista a 30 s quede al menos 7 °C por debajo de la temperatura objetivo (el margen de 2 °C más una histéresis de 5 °C) y el modelo prevea que con el escalón subido la temperatura de los 30 s siguientes también quedaría por debajo de ese umbral, y no modificará el límite más de una vez cada 20 s.",
+   "enunciado": "El servicio de control restituirá el límite al escalón superior de la misma tabla cuando la temperatura prevista a 30 s quede al menos 7 °C por debajo de la temperatura objetivo (el margen de 2 °C más una histéresis de 5 °C) y el modelo prevea que con el escalón subido la temperatura de los 30 s siguientes también quedaría por debajo de ese umbral, y no modificará el límite más de una vez cada 20 s. Con la estrategia predictiva subirá al límite más alto de la tabla cuyo pico previsto quede por debajo del umbral de restitución, con el mismo intervalo mínimo.",
    "prioridad": "Imprescindible",
    "origen": [
     "OPE-03"

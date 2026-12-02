@@ -215,7 +215,7 @@ T(s, 'CON EL GEMELO', { x: 7.1, y: 3.27, w: 2.4, h: 0.2, fontFace: MONO, fontSiz
 visor(s, 6.95, 1.25, 2.6, 2.35, K.cian, 0.22, 'Visor del resultado')
 cifra(s, 7.1, 3.85, 2.4, `${n(-AB.perdida_rendimiento_pct, 0)} %`, 'trabajo, máx. 20 %', K.naranja, 22, 'Rendimiento')
 cifra(s, 7.1, 4.55, 2.4, `${n(AB.aumento_rpm_pct, 1)} %`, 'rpm medias del ventilador', K.verde, 22, 'Ruido')
-s.addNotes(`Es el resultado central. El mismo perfil de carga variable de 25 min se ejecutó dos veces seguidas, primero con el perfil de fábrica y después con el gemelo. De fábrica hubo ${ind.segundos_T94.fabrica} s de freno térmico en ${ind.episodios_94.fabrica} episodios. Con el gemelo ninguno, la temperatura no pasó de ${n(ind.T_max.gemelo, 0)} °C y estuvo por debajo de 90 °C el ${n(ind.pct_bajo_objetivo.gemelo, 0)} % del tiempo de carga. A cambio se hizo un ${n(AB.perdida_rendimiento_pct, 0)} % menos de trabajo y el ventilador giró igual. Se cumplen REQ-0140, REQ-0141, REQ-0142 y el criterio de éxito del borrador.`)
+s.addNotes(`Es el resultado central. El mismo perfil de carga variable de 25 min se ejecutó dos veces seguidas, primero con el perfil de fábrica y después con el gemelo. De fábrica hubo ${ind.segundos_T94.fabrica} s de freno térmico en ${ind.episodios_94.fabrica} episodios. Con el gemelo ninguno, la temperatura no pasó de ${n(ind.T_max.gemelo, 0)} °C y estuvo por debajo de 90 °C el ${n(ind.pct_bajo_objetivo.gemelo, 0)} % del tiempo de carga. A cambio se hizo un ${n(AB.perdida_rendimiento_pct, 0)} % menos de trabajo y el ventilador giró igual. Se cumplen REQ-0140, REQ-0141, REQ-0142 y el criterio de éxito del borrador. El 02/12 se repitió con una aplicación real, una codificación de vídeo con ffmpeg, con 39 s de freno de fábrica frente a 0 s con el gemelo y un 11,7 % más de tiempo. También se probó una estrategia predictiva que elige el límite con el modelo, y no mejoró a la regla simple, porque en este portátil lo único que cuenta es quitar el turbo.`)
 
 // ---------------------------------------------------------------- 9 ventilador virtual
 s = nueva('Resultados', '08  ·  EL VENTILADOR VIRTUAL', 'Subir las RPM no frena el turbo, el límite sí')
@@ -292,7 +292,7 @@ const columna = (x, titulo, color, filas, nombre) => {
   })
 }
 columna(0.55, 'LÍMITES', K.naranja, ['Instalación limpia desde el paquete probada en el mismo equipo, falta otra máquina física',
-  `La pérdida del ${n(AB.perdida_rendimiento_pct, 0)} % se midió con una carga sintética, no con un juego o una compilación`,
+  'Con vídeo real la pérdida es del 12 %, pero del 27 % en las ráfagas cortas',
   'Solo se ha calibrado en el modo de máxima eficiencia de Lenovo',
   'La tendencia de la refrigeración necesita semanas de uso para dar una fecha',
   'La gráfica integrada comparte chip, el cuadro de mando debe ir en modo ligero'], 'Límite')
@@ -301,7 +301,7 @@ columna(5.3, 'ERRORES QUE ENSEÑARON', K.cian, ['Se atribuyó el turbo a la bate
   'powercfg se colgaba con la CPU saturada, se pasó a la API de energía',
   'Una lectura caducada del límite borraba la memoria del modelo',
   'Cada error salió de una prueba en el equipo real, nunca de la simulación'], 'Lección')
-s.addNotes('Antes de cerrar, lo que no está resuelto y lo que costó aprender. La guía pide un despliegue reproducible en otra máquina. El gemelo se empaqueta en un zip de menos de 1 MB y se instala desde cero con el activo virtual, y la prueba automática pasó sus 13 comprobaciones en una instalación limpia, pero en el mismo equipo, porque no hay otro disponible. La pérdida de rendimiento se midió con una carga sintética y un único perfil, falta medirla con aplicaciones reales. El modelo solo está calibrado en el modo de máxima eficiencia. El mantenimiento predictivo funciona, pero con tres medidas todavía no da tendencia. Y la gráfica integrada comparte encapsulado con la CPU, por eso la demo usa el modo ligero. En la columna derecha, cuatro errores que solo se descubrieron al medir sobre el equipo real y que cambiaron el diseño.')
+s.addNotes('Antes de cerrar, lo que no está resuelto y lo que costó aprender. La guía pide un despliegue reproducible en otra máquina. El gemelo se empaqueta en un zip de menos de 1 MB y se instala desde cero con el activo virtual, y la prueba automática pasó sus 13 comprobaciones en una instalación limpia, pero en el mismo equipo, porque no hay otro disponible. Con una codificación de vídeo real la misma tarea tardó un 11,7 % más, pero en las ráfagas cortas un 27 %, porque ahí el turbo es más útil y el gemelo lo quita para no llegar al freno. El modelo solo está calibrado en el modo de máxima eficiencia. El mantenimiento predictivo funciona, pero con tres medidas todavía no da tendencia. Y la gráfica integrada comparte encapsulado con la CPU, por eso la demo usa el modo ligero. En la columna derecha, cuatro errores que solo se descubrieron al medir sobre el equipo real y que cambiaron el diseño.')
 
 // ---------------------------------------------------------------- 14 conclusiones
 s = nueva('Cierre', '13  ·  CONCLUSIONES', 'Predecir, actuar y medir antes de creer')

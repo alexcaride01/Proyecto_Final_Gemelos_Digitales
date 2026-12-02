@@ -1,0 +1,47 @@
+{
+ "tarea": "codificación x264 de 7200 fotogramas 1080p, una larga de 4500 y seis ráfagas de 450 con 20 s de descanso",
+ "fabrica": {
+  "etiqueta": "realA",
+  "tiempo_tarea_s": 317.58,
+  "render_s": 213.95,
+  "rafagas_s": 103.63,
+  "segundos_T94": 39,
+  "episodios_94": 12,
+  "segundos_T90": 64,
+  "T_max": 95.0,
+  "pct_bajo_objetivo": 79.87,
+  "rpm_media": 3847.8,
+  "P_media": 32.44
+ },
+ "gemelo": {
+  "etiqueta": "realB",
+  "estrategia": "reglas",
+  "tiempo_tarea_s": 354.88,
+  "render_s": 222.8,
+  "rafagas_s": 132.08,
+  "ordenes": 14,
+  "limite_medio": 99.12,
+  "ms_modelo": {
+   "medio": 56.9,
+   "p95": 204.6,
+   "max": 358.0
+  },
+  "segundos_T94": 0,
+  "episodios_94": 0,
+  "segundos_T90": 0,
+  "T_max": 77.0,
+  "pct_bajo_objetivo": 100.0,
+  "rpm_media": 3803.1,
+  "P_media": 26.32
+ },
+ "perdida_tiempo_pct": 11.75,
+ "perdida_render_pct": 4.14,
+ "perdida_rafagas_pct": 27.45,
+ "aumento_rpm_pct": -1.16,
+ "veredicto": {
+  "REQ-0140": true,
+  "REQ-0141": true,
+  "REQ-0142": true,
+  "criterio_rpm_15": true
+ }
+}

@@ -8,6 +8,8 @@ predictor de MOD-001 y publica en gd/pc1/gd/ las cantidades de interés.
   GD.PC1.temperature.forecast30.subir          máximo previsto en los 30 s siguientes si ahora se subiera el límite un
                                                escalón, sin el freno del firmware (lo usa el control para no subir si el
                                                turbo volvería a calentar el chip, prueba bc3)
+  GD.PC1.temperature.max30.limites             pico previsto en los 30 s siguientes con cada límite de la tabla
+                                               (100, 99, 90, 80, 70 y 60), para la estrategia predictiva del control
   GD.PC1.temperature.forecast30.ventilador     temperatura prevista a 30 s si el ventilador fuera ya a 5400 RPM (resultado
                                                simulado, el control lo usa con el simulador para elegir actuador)
   GD.PC1.temperature.throttling                1 si la trayectoria sin freno llegaría al freno del firmware
@@ -105,6 +107,18 @@ class ServicioModelo:
         L_actual = self.pr.L_pend if self.pr.L_pend is not None else self.pr.L_ef
         # pico si el control subiera al siguiente escalón de la tabla común (rc.ESCALONES_LIMITE, 26/11)
         r_sub = self.pr.prever(limite_hipotetico=rc.escalon_arriba(L_actual)) if L_actual < 100 else r
+        # pico previsto a 30 s con cada límite de la tabla, para la estrategia predictiva del control (02/12). Solo
+        # cuando sirve (límite puesto o pico cerca del umbral) y con un horizonte de 30 s, para no cargar el contenedor
+        picos = None
+        if L_actual < 100 or max(r.T30, r.Tmax30) >= T_OBJ - 12:
+            picos, h = {}, self.pr.horizonte
+            self.pr.horizonte = 30
+            try:
+                for Lc in rc.ESCALONES_LIMITE:
+                    rr = self.pr.prever(limite_hipotetico=None if Lc == L_actual else Lc)
+                    picos[str(int(Lc))] = round(max(rr.T30, rr.Tmax30), 2)
+            finally:
+                self.pr.horizonte = h
         fan_ant, self.pr.fan_minimo = self.pr.fan_minimo, 5400.0
         r_fan = self.pr.prever()                       # con el ventilador al máximo, para elegir actuador
         self.pr.fan_minimo = fan_ant
@@ -127,6 +141,8 @@ class ServicioModelo:
         # pico sin freno dentro de los 30 s con el límite actual, el control actúa también por él (26/11, abB3)
         b.tag("GD.PC1.temperature.max30", round(max(r.T30, r.Tmax30), 2), ts, src, k=k)
         b.tag("GD.PC1.temperature.forecast30.subir", round(max(r_sub.T30, r_sub.Tmax30), 2), ts, src, k=k)
+        if picos is not None:
+            b.tag("GD.PC1.temperature.max30.limites", picos, ts, src, k=k)
         b.tag("GD.PC1.temperature.forecast30.ventilador", round(r_fan.T30, 2), ts, "sim", k=k)
         b.tag("GD.PC1.temperature.timetotarget", None if math.isinf(r.t_objetivo) else r.t_objetivo, ts, src, k=k)
         b.tag("GD.PC1.temperature.throttling", int(r.throttling_previsto), ts, src, k=k)

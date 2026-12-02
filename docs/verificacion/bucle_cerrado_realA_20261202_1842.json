@@ -1,0 +1,74 @@
+{
+ "modo": "apagado",
+ "estrategia": null,
+ "carga": "real",
+ "etiqueta": "realA",
+ "ensayo": "",
+ "ms_modelo": {
+  "medio": 27.7,
+  "p95": 164.1,
+  "max": 266.6
+ },
+ "csv": "data\\ensayos\\bucle_realA_20261202_1842.csv",
+ "fases": "data\\ensayos\\real_realA_20261202_1842_fases.csv",
+ "limite_final": 100.0,
+ "resumen": {
+  "segundos_carga": 318,
+  "T_max": 95.0,
+  "segundos_T94": 39,
+  "segundos_T90": 64,
+  "episodios_90": 18,
+  "P_media": 32.44,
+  "pct_bajo_objetivo": 79.87,
+  "episodios_94": 12,
+  "f_media": 2699.67,
+  "rpm_media": 3847.8,
+  "limite_min": 100.0,
+  "limite_medio": 100.0,
+  "ordenes": 0,
+  "bajadas": 0,
+  "s_hasta_orden_desde_T30_88": null,
+  "cumple_REQ_0030": null,
+  "trabajo_millones_it": 7200.0,
+  "tiempo_tarea_s": 317.58,
+  "recomendaciones": 0
+ },
+ "eventos": [],
+ "alertas": [
+  {
+   "ts": "2026-12-02T17:43:56.969Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  },
+  {
+   "ts": "2026-12-02T17:47:35.964Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  },
+  {
+   "ts": "2026-12-02T17:48:54.981Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  },
+  {
+   "ts": "2026-12-02T17:49:31.963Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  },
+  {
+   "ts": "2026-12-02T17:50:08.975Z",
+   "origen": "alertas",
+   "nivel": "aviso",
+   "codigo": "ALE-FRENO",
+   "texto": "El procesador ha llegado a 94 °C y el firmware lo está frenando"
+  }
+ ]
+}

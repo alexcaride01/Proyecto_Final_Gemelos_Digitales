@@ -93,3 +93,10 @@ def test_activar_y_desactivar_los_avisos(cli, srv, tmp_path, monkeypatch):
     assert cli.post("/api/avisos", json={"activos": False}).json()["activos"] is False
     assert srv.est.instantanea()["avisos"] is False
     assert cli.post("/api/avisos", json={"activos": True}).json()["activos"] is True
+
+
+def test_elegir_la_estrategia_con_rol(cli, srv):
+    ficha = cli.post("/api/admin/entrar", json={"pin": PIN_PRUEBA}).json()["ficha"]
+    assert cli.post("/api/admin/ajustes", json={"ficha": ficha, "T_obj": 90, "minimo": 60, "estrategia": "magia"}).status_code == 400
+    assert cli.post("/api/admin/ajustes", json={"ficha": ficha, "T_obj": 90, "minimo": 60, "estrategia": "predictivo"}).status_code == 200
+    assert srv.bus.publicados[-1][1]["control"]["estrategia"] == "predictivo"

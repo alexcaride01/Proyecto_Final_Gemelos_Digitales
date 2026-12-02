@@ -132,7 +132,7 @@ def construir(paginas=None):
     E.cabecera_y_pie(sec, f"ICD  ·  Gemelo digital térmico  ·  v{VERSION}")
     E.portada(doc, DOCS / "figuras" / "barra_termica.png", titulo="Especificación de interfaces", sigla="ICD",
               lema=f"{len(I['interfaces'])} interfaces, {len(I['flujos'])} tipos de mensaje y {len(I['tags'])} fichas de tag",
-              version=f"{VERSION}, 1 de diciembre de 2026", paso="4 de 9, conexión con el activo")
+              version=f"{VERSION}, 2 de diciembre de 2026", paso="4 de 9, conexión con el activo")
     p = doc.add_paragraph()
     r = p.add_run("Control de versiones")
     r.bold, r.font.size, r.font.color.rgb = True, Pt(13), E.rgb(E.NAVY)
@@ -140,7 +140,8 @@ def construir(paginas=None):
                                            ["0.2", "24/11/2026", "Todas las interfaces implementadas. IF-01 escribe el límite con la API de energía en las tres clases de núcleo, IF-06 pasa a un cuadro de mando 3D con WebSocket y se añade IF-07 para el simulador. Nuevos flujos MSG-08 a MSG-11 y cuatro tags de salida del gemelo."],
                                            ["0.3", "25/11/2026", "Mejoras del cuadro de mando. Tag PC1.CPU.cores.temperature (temperatura de cada núcleo cada 2 s), tag GD.PC1.temperature.sin_gemelo (lo que habría sin el gemelo), MSG-12 con el contexto de cada orden del control e IF-06 con la repetición de episodios del historian."],
                                            ["0.4", "26/11/2026", "Tags GD.PC1.diag.mantenimiento (mantenimiento predictivo de la refrigeración) y GD.PC1.temperature.max30 (pico previsto en 30 s, usado por el control), y PC1.GPU.load y PC1.CPU.load como entradas del modelo v1.2."],
-                                           ["0.5", "01/12/2026", "Revisión con la rúbrica de la asignatura. Nuevos apartados 3.4, comportamiento ante la desconexión del activo y de cada enlace, y 3.5, suscripción y acceso a los históricos. Fuente de cada figura y tabla y bibliografía. Referencias a la SRS v0.9 y al SDD v0.5."]], [2.0, 2.6, 11.8])
+                                           ["0.5", "01/12/2026", "Revisión con la rúbrica de la asignatura. Nuevos apartados 3.4, comportamiento ante la desconexión del activo y de cada enlace, y 3.5, suscripción y acceso a los históricos. Fuente de cada figura y tabla y bibliografía. Referencias a la SRS v0.9 y al SDD v0.5.",
+                                           ["0.6", "02/12/2026", "Tag GD.PC1.temperature.max30.limites para la estrategia predictiva del control y estrategia en MSG-07."]]], [2.0, 2.6, 11.8])
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(8)
     r = p.add_run("Índice")
@@ -160,7 +161,7 @@ def construir(paginas=None):
     E.H(doc, "1.1 Documentos de referencia", 2)
     E.T(doc, ["Código", "Documento"],
         [["DOC-01", "Guía para la construcción de un gemelo digital, apartado 4.5 y anexo 10.2"],
-         ["DOC-02", "Especificación de requisitos (SRS) v0.9"], ["DOC-03", "Documento de diseño (SDD) v0.5"],
+         ["DOC-02", "Especificación de requisitos (SRS) v0.10"], ["DOC-03", "Documento de diseño (SDD) v0.6"],
          ["DOC-04", "Maqueta digital del activo PC1 v0.1"], ["DOC-05", f"Prueba de verificación de la captura ({VER.name})"]],
         [2.0, 14.4], pie=pie("Documentos de referencia"), tam=9)
 

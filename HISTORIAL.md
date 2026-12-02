@@ -61,6 +61,8 @@ El desarrollo se fue apuntando a lo largo del proyecto, día a día. Este reposi
 ### 02/12/2026, Mejoras finales
 
 - Avisos de Windows cuando el gemelo limita o suelta el procesador y con las alertas importantes, desde el servidor del cuadro de mando.
+- Estrategia predictiva del control, que elige con el modelo el límite más alto seguro. Comparada con las reglas en el perfil del A/B, no mejora, porque en este equipo lo único que cuenta es quitar el turbo. Se conserva como opción y el control sigue por reglas.
+- A/B con carga real, una codificación de vídeo con ffmpeg. 39 s de freno de fábrica frente a 0 s con el gemelo y un 11,7 % más de tiempo, un 4 % en la codificación larga y un 27 % en las ráfagas cortas.
 
 ## Versiones de los documentos
 
@@ -92,6 +94,7 @@ Cada documento se genera con su script de docs/fuentes y lleva su propia tabla d
 | 0.7 | 24/11/2026 | REQ-0110 separa el consumo de CPU propio del gemelo (procesos nativos y contenedores de sus servicios, menos del 3 %) del total con la plataforma de contenedores (menos del 4 %). La medida con todos los servicios dio un 0,55 % para el gemelo y un 2,81 % para Docker Desktop y WSL2, un consumo fijo de la plataforma que el diseño del gemelo no puede reducir. El límite de memoria de 2 GB no cambia. REQ-0121 pasa a verificarse por inspección, porque la instalación en una segunda máquina queda fuera del alcance. |
 | 0.8 | 26/11/2026 | REQ-0030 y REQ-0031 bajan y suben el límite por la tabla de escalones 100, 99, 90, 80, 70 y 60 % en lugar de escalones del 10 %. El primer escalón al 99 % ya quita el turbo, que es lo que lleva el chip al freno, con mucha menos pérdida de rendimiento. REQ-0030 actúa por la temperatura máxima prevista en los próximos 30 s y no solo por la de los 30 s. TBD-06 queda decidido. |
 | 0.9 | 01/12/2026 | Revisión con la rúbrica de la asignatura. Los 36 requisitos activos pasan al estado verificado según la matriz de verificación v0.3 y las tablas muestran el estado de cada uno, como pide la plantilla 10.1. TBD-09 queda decidido con el experimento A/B (pérdida del 11,5 %). REQ-0121 vuelve a verificarse por prueba, con una instalación limpia desde el paquete. Se añaden la fuente de cada figura y tabla y la bibliografía, y la tabla de versiones vuelve a mostrar de la 0.5 en adelante, que se perdían por un error del generador. Referencias al CONOPS v0.8. |
+| 0.10 | 02/12/2026 | REQ-0030 y REQ-0031 admiten la estrategia predictiva del control como alternativa a la tabla de escalones. |
 
 ### Documento de diseño (SDD)
 
@@ -137,6 +140,7 @@ Cada documento se genera con su script de docs/fuentes y lleva su propia tabla d
 | 0.1 | 24/11/2026 | Primera versión, con la verificación de la captura, el actuador, el vigilante y las primeras pruebas de bucle cerrado. |
 | 0.2 | 24/11/2026 | Incorpora el experimento A/B, los servicios de alertas, diagnóstico y escenarios, el simulador con ventilador virtual y el cuadro de mando. Quedan 7 requisitos en parte y 1 pendiente, que se cierran el 24 y el 26/11 hasta los 36 cumplidos. |
 | 0.3 | 01/12/2026 | Revisión con la rúbrica de la asignatura. El cuerpo se reduce a 6 páginas como orienta la guía, con la matriz compacta y un resumen de las pruebas, y el detalle pasa a los anexos A (evidencias) y B (pruebas, con la instalación desde el paquete y las pruebas automáticas). REQ-0121 pasa a verificarse por prueba. El apartado 6 pasa a analizar las limitaciones que siguen abiertas aunque todos los requisitos se cumplan, con una acción, un responsable y un plazo para cada una. Se añaden la fuente de cada figura y tabla y la bibliografía. Referencias a la SRS v0.9, al SDD v0.5, a la ICD v0.5 y al documento del modelo v0.5. |
+| 0.4 | 02/12/2026 | A/B con carga real (codificación de vídeo con ffmpeg) y comparación de la estrategia predictiva del control con las reglas. La limitación de la carga sintética pasa a la de las ráfagas cortas. Referencias a la SRS v0.10, al SDD v0.6, a la ICD v0.6, al documento del modelo v0.6 y al de operación v0.3. |
 
 ### Maqueta digital
 

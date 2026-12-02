@@ -28,7 +28,7 @@ DIR_V = rc.DIR_MODELO / PAR.version
 CAL = json.loads((DIR_V / "calibracion.json").read_text(encoding="utf-8"))
 VAL = json.loads((DIR_V / "validacion.json").read_text(encoding="utf-8"))
 OUT = DOCS / "Modelo_MOD-001_Gemelo_Termico_Caride_Alex.docx"
-VERSION = "0.5"
+VERSION = "0.6"
 CLASES = json.loads((DOCS / "ensayos" / "limite_clases_20261124.json").read_text(encoding="utf-8"))
 BUCLE = json.loads((DOCS / "ensayos" / "validacion_bucle_cerrado_v11.json").read_text(encoding="utf-8"))
 FANT = json.loads((DOCS / "ensayos" / "validacion_fantasma.json").read_text(encoding="utf-8"))
@@ -231,7 +231,7 @@ def construir(paginas=None):
     E.cabecera_y_pie(sec, f"MOD-001  ·  Gemelo digital térmico  ·  v{VERSION}")
     E.portada(doc, DOCS / "figuras" / "barra_termica.png", titulo="Modelo térmico del procesador", sigla="MOD-001",
               lema="Circuito RC de tres nodos, presupuesto de turbo de la plataforma y observador de Kalman",
-              version=f"{VERSION}, 1 de diciembre de 2026", paso="6 de 9, modelos")
+              version=f"{VERSION}, 2 de diciembre de 2026", paso="6 de 9, modelos")
     p = doc.add_paragraph()
     r = p.add_run("Control de versiones")
     r.bold, r.font.size, r.font.color.rgb = True, Pt(13), E.rgb(E.NAVY)
@@ -239,7 +239,8 @@ def construir(paginas=None):
                                                        ["0.2", "24/11/2026", "Versión v1.1 del modelo con la ley del límite medida al cerrar el bucle (apartado 3.5), la memoria de la demanda, el pico previsto al subir el límite y la previsión con el ventilador virtual al máximo. Validación en bucle cerrado con el experimento A/B (apartado 6.4)."],
                                                        ["0.3", "25/11/2026", "Estimación de la temperatura sin el gemelo (fantasma, apartado 6.5), que el servicio del modelo publica para el cuadro de mando, validada con el experimento A/B."],
                                                        ["0.4", "26/11/2026", "Versión v1.2 del modelo con la potencia de la gráfica integrada y la memoria del pico de potencia al limitar (apartado 6.6), validada con las pruebas de bucle cerrado bc4, bc5 y bc6."],
-                                                       ["0.5", "01/12/2026", "Revisión con la rúbrica de la asignatura. Nuevo apartado 8 con la jerarquía de modelos, la ficha del modelo de diagnóstico de la refrigeración (MOD-002) ligado a sus modos de fallo y el encapsulado para su reutilización. Fuente de cada figura y tabla y bibliografía. Referencias a la SRS v0.9, al SDD v0.5 y a la ICD v0.5."]], [2.0, 2.6, 11.8])
+                                                       ["0.5", "01/12/2026", "Revisión con la rúbrica de la asignatura. Nuevo apartado 8 con la jerarquía de modelos, la ficha del modelo de diagnóstico de la refrigeración (MOD-002) ligado a sus modos de fallo y el encapsulado para su reutilización. Fuente de cada figura y tabla y bibliografía. Referencias a la SRS v0.9, al SDD v0.5 y a la ICD v0.5.",
+                                                       ["0.6", "02/12/2026", "El servicio publica también el pico previsto con cada límite de la tabla, para la estrategia predictiva del control (apartado 8)."]]], [2.0, 2.6, 11.8])
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(8)
     r = p.add_run("Índice")
@@ -257,8 +258,8 @@ def construir(paginas=None):
     E.H(doc, "1.1 Documentos de referencia", 2)
     E.T(doc, ["Código", "Documento"],
         [["DOC-01", "Guía para la construcción de un gemelo digital, apartado 4.6 y anexo 10.3"],
-         ["DOC-02", "Especificación de requisitos (SRS) v0.9, REQ-0020 a REQ-0024 y REQ-0060"], ["DOC-03", "Documento de diseño (SDD) v0.5, UD-06 y UD-07"],
-         ["DOC-04", "Especificación de interfaces (ICD) v0.5"], ["DOC-05", "Ensayos de carga larga (18/11/2026) y por escalones (22/11/2026)"]],
+         ["DOC-02", "Especificación de requisitos (SRS) v0.10, REQ-0020 a REQ-0024 y REQ-0060"], ["DOC-03", "Documento de diseño (SDD) v0.6, UD-06 y UD-07"],
+         ["DOC-04", "Especificación de interfaces (ICD) v0.6"], ["DOC-05", "Ensayos de carga larga (18/11/2026) y por escalones (22/11/2026)"]],
         [2.0, 14.4], pie=pie("Documentos de referencia"), tam=9)
 
     # 2 ficha
@@ -477,7 +478,7 @@ def construir(paginas=None):
          ["Ejecución", "Casi real, una medida cada 120 s de carga sostenida, tendencia al arrancar, cada hora y con cada medida"],
          ["Revalidación", "Tras cada limpieza o cambio de pasta, que fija una nueva referencia, y siempre que se recalibre MOD-001"]],
         [3.6, 12.8], pie=pie("Ficha del modelo de diagnóstico MOD-002 (plantilla 10.3 de la guía)"), tam=8.2)
-    E.P(doc, "**Encapsulado para su reutilización.** El modelo está encapsulado en la librería src/modelo/rc.py, sin dependencias del bus, con las clases Parametros, Circuito, PoliticaPotencia, Observador, Predictor y Fantasma y los parámetros de cada versión en modelos/MOD-001/vX.Y/params.json. La misma librería la usan el servicio del modelo, el de escenarios, el simulador, el diagnóstico y todos los scripts de calibración y validación, de modo que lo que se valida es exactamente lo que se ejecuta. Hacia fuera se ofrece como servicio con API, los tags GD.PC1.temperature.* en el bus y las peticiones de escenario por gd/pc1/escenario/peticion. Se valoró exportarlo como FMU según el estándar FMI 3.0, pero ninguna herramienta del proyecto la consumiría y el observador y la política de turbo con memoria no encajan en un intercambio de modelos sin estado.")
+    E.P(doc, "**Encapsulado para su reutilización.** El modelo está encapsulado en la librería src/modelo/rc.py, sin dependencias del bus, con las clases Parametros, Circuito, PoliticaPotencia, Observador, Predictor y Fantasma y los parámetros de cada versión en modelos/MOD-001/vX.Y/params.json. La misma librería la usan el servicio del modelo, el de escenarios, el simulador, el diagnóstico y todos los scripts de calibración y validación, de modo que lo que se valida es exactamente lo que se ejecuta. Hacia fuera se ofrece como servicio con API, los tags GD.PC1.temperature.* en el bus (entre ellos el pico previsto con cada límite de la tabla, que usa la estrategia predictiva del control) y las peticiones de escenario por gd/pc1/escenario/peticion. Se valoró exportarlo como FMU según el estándar FMI 3.0, pero ninguna herramienta del proyecto la consumiría y el observador y la política de turbo con memoria no encajan en un intercambio de modelos sin estado.")
     E.H(doc, "9. Conclusiones")
     E.P(doc, f"MOD-001 predice la temperatura del paquete a 30 s con un error medio de {f(mae_v, 2)} °C en datos no usados al calibrar y de {f(tr_m, 2)} °C en los transitorios, donde mejora a la persistencia en un {(1 - tr_m / tr_p) * 100:.0f} %. Aporta valor frente a las predicciones ingenuas justo donde el gemelo lo necesita, al empezar una carga alta y al acabar el turbo, y aprende de los datos una regla de la plataforma, el presupuesto de turbo con PL1 de {f(PAR.PL1, 0)} W y tau de {f(PAR.tau_pl, 0)} s, que no aparece en ninguna especificación del fabricante.")
     E.bibliografia(doc, ["guia", "incropera", "kalman", "scipy", "hyndman", "intel", "rasheed", "fmi"], "10. Bibliografía")

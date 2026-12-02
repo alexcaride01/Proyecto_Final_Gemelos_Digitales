@@ -109,6 +109,10 @@
      "fichero": "docs/verificacion/bucle_cerrado_bc4_20261124_1217.json",
      "clave": "resumen.cumple_REQ_0030",
      "texto": "La orden de bajar al 90 % sale 0,34 s después de la primera predicción de 88 °C o más y el límite actúa en 1 s"
+    },
+    {
+     "fichero": "docs/verificacion/comparacion_predictivo_20261202_1840.json",
+     "texto": "Estrategia predictiva en el mismo perfil hasta la fase 37 de 40, 0 s a 94 °C, pérdida del 13,2 % frente al 12,0 % de las reglas, las dos solo con el 100 y el 99 %"
     }
    ]
   },
@@ -469,6 +473,11 @@
      "fichero": "docs/verificacion/ab_20261124_1326.json",
      "clave": "veredicto.REQ-0140",
      "texto": "Experimento A/B, 0 s a 94 °C o más con el gemelo frente a 79 s (61 episodios) con el perfil de fábrica"
+    },
+    {
+     "fichero": "docs/verificacion/comparacion_carga_real_20261202_1912.json",
+     "clave": "veredicto.REQ-0140",
+     "texto": "Con carga real (codificación de vídeo de tamaño fijo), 39 s a 94 °C de fábrica frente a 0 s con el gemelo"
     }
    ]
   },
@@ -485,6 +494,11 @@
      "fichero": "docs/verificacion/ab_20261124_1326.json",
      "clave": "veredicto.REQ-0141",
      "texto": "Experimento A/B, el gemelo hace un 16 % menos de trabajo en el mismo tiempo (máximo admitido 20 %)"
+    },
+    {
+     "fichero": "docs/verificacion/comparacion_carga_real_20261202_1912.json",
+     "clave": "veredicto.REQ-0141",
+     "texto": "Con carga real la misma tarea tarda un 11,8 % más (4,1 % en la codificación larga y 27,4 % en las ráfagas cortas)"
     }
    ]
   },
@@ -501,6 +515,11 @@
      "fichero": "docs/verificacion/ab_20261124_1326.json",
      "clave": "veredicto.REQ-0142",
      "texto": "Experimento A/B, la temperatura quedó por debajo de 90 °C el 100 % del tiempo de carga con el gemelo (83,3 % con el perfil de fábrica)"
+    },
+    {
+     "fichero": "docs/verificacion/comparacion_carga_real_20261202_1912.json",
+     "clave": "veredicto.REQ-0142",
+     "texto": "Con carga real el 100 % del tiempo de carga bajo 90 °C, T máx. de 77 °C"
     }
    ]
   }

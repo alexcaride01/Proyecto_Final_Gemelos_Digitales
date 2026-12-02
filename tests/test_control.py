@@ -147,3 +147,73 @@ def test_cada_orden_queda_registrada_con_su_contexto(control):
     fila = sqlite3.connect(ctl_mod.DB).execute("select anterior, nuevo, contexto from cambios").fetchone()
     ctx = json.loads(fila[2])
     assert fila[:2] == (100, 99) and ctx["regla"] == "bajar" and ctx["umbral_bajar"] == 88 and ctx["primera"] is True
+
+
+# ---------------------------------------------------------------- estrategia predictiva (02/12)
+def picos(control, **por_limite):
+    control.v["GD.PC1.temperature.max30.limites"] = ({str(k): v for k, v in por_limite.items()}, time.monotonic(), 0)
+
+
+def predictivo(control):
+    control.cfg["estrategia"] = "predictivo"
+    return control
+
+
+def test_predictivo_elige_el_limite_mas_alto_seguro(control):
+    predictivo(control)
+    datos(control, T=80, T30=86, pico=90)
+    picos(control, **{"100": 90.0, "99": 87.5, "90": 84.0, "80": 80.0, "70": 76.0, "60": 72.0})
+    assert control.decidir() == ("actuando", 99)
+    ctx = control.bus.temas("gd/pc1/evento/control")[-1]["contexto"]
+    assert ctx["regla"] == "predictivo" and ctx["objetivo"] == 99 and ctx["sentido"] == "bajar"
+
+
+def test_predictivo_salta_varios_escalones_si_hace_falta(control):
+    predictivo(control)
+    datos(control, T=85, T30=90, pico=93)
+    picos(control, **{"100": 93.0, "99": 89.0, "90": 88.5, "80": 86.0, "70": 82.0, "60": 78.0})
+    assert control.decidir() == ("actuando", 80)            # con reglas iría al 99 y esperaría 20 s
+
+
+def test_predictivo_sube_directo_al_100_cuando_es_seguro(control):
+    predictivo(control)
+    control.limite = 80
+    control.t_cambio = time.monotonic() - 30
+    datos(control, T=65, T30=66, pico=67)
+    picos(control, **{"100": 82.0, "99": 75.0, "90": 72.0, "80": 68.0, "70": 66.0, "60": 64.0})
+    assert control.decidir() == ("actuando", 100)            # con reglas subiría al 90
+
+
+def test_predictivo_respeta_la_histeresis_al_subir(control):
+    predictivo(control)
+    control.limite = 99
+    control.t_cambio = time.monotonic() - 30
+    datos(control, T=75, T30=78, pico=80)
+    picos(control, **{"100": 85.0, "99": 80.0, "90": 77.0, "80": 74.0, "70": 71.0, "60": 68.0})
+    assert control.decidir()[1] is None                      # 85 está bajo 88 pero no bajo 83, se queda
+
+
+def test_predictivo_respeta_el_intervalo_y_el_minimo(control):
+    predictivo(control)
+    control.cfg["minimo"] = 80
+    control.limite = 99
+    control.t_cambio = time.monotonic() - 5
+    datos(control, T=88, T30=92, pico=95)
+    picos(control, **{"100": 96.0, "99": 94.0, "90": 92.0, "80": 90.0, "70": 86.0, "60": 82.0})
+    assert control.decidir()[1] is None                      # menos de 20 s desde la orden anterior
+    control.t_cambio = time.monotonic() - 25
+    assert control.decidir() == ("actuando", 80)             # ningún límite es seguro, se queda en el mínimo
+
+
+def test_predictivo_sin_predicciones_vuelve_a_las_reglas(control):
+    predictivo(control)
+    datos(control, T=80, T30=90)                             # el modelo no publica los picos por límite
+    assert control.decidir() == ("actuando", 99)
+    assert control.bus.temas("gd/pc1/evento/control")[-1]["contexto"]["regla"] == "bajar"
+
+
+def test_la_estrategia_se_cambia_por_configuracion(control):
+    control.al_config("gd/pc1/config", {"control": {"estrategia": "predictivo"}})
+    assert control.cfg["estrategia"] == "predictivo"
+    control.al_config("gd/pc1/config", {"control": {"estrategia": "magia"}})
+    assert control.cfg["estrategia"] == "predictivo"

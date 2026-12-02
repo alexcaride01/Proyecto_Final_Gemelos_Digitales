@@ -24,6 +24,8 @@ DESCRIPCION = {
     "test_paquete": "Paquete de instalación sin secretos y con manifiesto correcto",
     "test_documentos": "Trazabilidad, matriz de verificación y normas de redacción",
     "test_seguridad": "Bloqueo de la escritura del límite real durante las pruebas",
+    "test_avisos": "Avisos de Windows, qué avisa, una vez por episodio y sin saturar",
+    "test_comparaciones": "Tiempo de cada tarea en el A/B con carga real",
 }
 
 

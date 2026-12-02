@@ -41,6 +41,7 @@ class Registro:
     def __init__(self):
         self.ult, self.eventos, self.alertas = {}, [], []
         self.t_primera_T30 = None
+        self.ms_modelo = []           # milisegundos por ciclo del servicio del modelo (latido), para vigilar su carga
         self.lock = threading.Lock()
 
     def al_tag(self, tema, d):
@@ -49,6 +50,11 @@ class Registro:
             if (d.get("t") == CAMPOS["T30"] and d.get("v") is not None and d["v"] >= UMBRAL_BAJAR
                     and self.t_primera_T30 is None):
                 self.t_primera_T30 = time.perf_counter()
+
+    def al_latido_modelo(self, tema, d):
+        if isinstance(d.get("ms"), (int, float)):
+            with self.lock:
+                self.ms_modelo.append(d["ms"])
 
     def al_evento(self, tema, d):
         with self.lock:
@@ -63,8 +69,8 @@ class Registro:
             return {k: self.ult.get(t) for k, t in CAMPOS.items()}
 
 
-def fijar_modo(bus, reg, modo, espera=8):
-    bus.publicar("gd/pc1/config", {"control": {"modo": modo}}, retenido=True)
+def fijar_modo(bus, reg, modo, espera=8, estrategia=None):
+    bus.publicar("gd/pc1/config", {"control": {"modo": modo, **({"estrategia": estrategia} if estrategia else {})}}, retenido=True)
     fin = time.time() + espera
     while time.time() < fin:
         if reg.fila()["modo"] == modo:
@@ -90,12 +96,14 @@ def resumir(filas, fases_f, reg, t0_perf):
     lat = None
     if reg.t_primera_T30 is not None and bajadas:
         lat = round(bajadas[0]["recibido"] - reg.t_primera_T30, 2)
-    trabajo = None
+    trabajo = tiempo_tarea = None
     if fases_f and fases_f.exists():
         with open(fases_f, encoding="utf-8") as fh:
             ult = list(csv.DictReader(fh))
         if ult and "trabajo" in ult[-1]:
             trabajo = float(ult[-1]["trabajo"])
+        if ult and ult[-1].get("segundos_tarea"):          # carga real, tiempo de la tarea fija (02/12)
+            tiempo_tarea = float(ult[-1]["segundos_tarea"])
     lim = num("limite")
     return dict(segundos_carga=len(carga), T_max=max(T) if T else None, segundos_T94=sum(x >= T_FRENO for x in T),
                 segundos_T90=sum(x >= T_EPISODIO for x in T), episodios_90=episodios, P_media=media(num("P")),
@@ -104,7 +112,7 @@ def resumir(filas, fases_f, reg, t0_perf):
                 f_media=media(num("f")), rpm_media=media(num("rpm")), limite_min=min(lim) if lim else None,
                 limite_medio=media(lim), ordenes=len(ordenes), bajadas=len(bajadas),
                 s_hasta_orden_desde_T30_88=lat, cumple_REQ_0030=None if lat is None else lat < 2.0,
-                trabajo_millones_it=trabajo,
+                trabajo_millones_it=trabajo, tiempo_tarea_s=tiempo_tarea,
                 recomendaciones=sum(1 for f in filas if f["control"] == "recomendando"))
 
 
@@ -117,22 +125,27 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--modo", choices=["automatico", "recomendacion", "apagado"], default="automatico")
     ap.add_argument("--etiqueta", default="bc")
+    ap.add_argument("--estrategia", choices=["reglas", "predictivo"], default=None, help="estrategia del control (02/12)")
+    ap.add_argument("--carga", choices=["sintetica", "real"], default="sintetica",
+                    help="sintetica, ensayo_escalones.py, o real, codificación con ffmpeg (carga_real.py)")
     a = ap.parse_args(propios)
     reg = Registro()
     bus = gdbus.Servicio(f"prueba-bucle-{a.etiqueta}", "IHM", {"gd/pc1/tag/#": reg.al_tag, "gd/pc1/gd/#": reg.al_tag,
                                                                "gd/pc1/evento/control": reg.al_evento,
-                                                               "gd/pc1/alerta": reg.al_alerta})
+                                                               "gd/pc1/alerta": reg.al_alerta,
+                                                               "gd/pc1/latido/modelo": reg.al_latido_modelo})
     bus.arrancar()
     time.sleep(3)
     f0 = reg.fila()
     assert f0["limite"] == 100, f"el límite no está al 100 % antes de empezar ({f0['limite']})"
-    assert fijar_modo(bus, reg, a.modo), "el control no confirmó el modo"
+    assert fijar_modo(bus, reg, a.modo, estrategia=a.estrategia), "el control no confirmó el modo"
     print(f"control en modo {a.modo}, ensayo {' '.join(ensayo)}", flush=True)
     sello = datetime.now().strftime("%Y%m%d_%H%M")
     out_csv = RAIZ / "data" / "ensayos" / f"bucle_{a.etiqueta}_{sello}.csv"
     filas, fases_f = [], None
     t0 = time.perf_counter()
-    proc = subprocess.Popen([sys.executable, str(RAIZ / "src" / "ensayos" / "ensayo_escalones.py"), "--etiqueta", a.etiqueta]
+    script = "carga_real.py" if a.carga == "real" else "ensayo_escalones.py"
+    proc = subprocess.Popen([sys.executable, str(RAIZ / "src" / "ensayos" / script), "--etiqueta", a.etiqueta]
                             + ensayo, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                             errors="replace", env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
 
@@ -168,14 +181,16 @@ def main():
         if proc.poll() is None:
             proc.terminate()
         hilo.join(timeout=5)
-        fijar_modo(bus, reg, "apagado")
+        fijar_modo(bus, reg, "apagado", estrategia=a.estrategia)
         fin = time.time() + 15
         while time.time() < fin and reg.fila()["limite"] != 100:
             time.sleep(0.5)
         limite_final = reg.fila()["limite"]
-        fijar_modo(bus, reg, "recomendacion")
+        fijar_modo(bus, reg, "recomendacion", estrategia=a.estrategia)
         print(f"control en recomendación, límite final {limite_final}", flush=True)
-    res = dict(modo=a.modo, etiqueta=a.etiqueta, ensayo=" ".join(ensayo), csv=str(out_csv.relative_to(RAIZ)),
+    ms = sorted(reg.ms_modelo)
+    res = dict(modo=a.modo, estrategia=a.estrategia, carga=a.carga, etiqueta=a.etiqueta, ensayo=" ".join(ensayo),
+               ms_modelo=dict(medio=round(sum(ms) / len(ms), 1), p95=ms[int(0.95 * (len(ms) - 1))], max=ms[-1]) if ms else None, csv=str(out_csv.relative_to(RAIZ)),
                fases=str(fases_f.relative_to(RAIZ)) if fases_f else None, limite_final=limite_final,
                resumen=resumir(filas, fases_f, reg, t0),
                eventos=[{k: v for k, v in e.items() if k != "recibido"} for e in reg.eventos], alertas=reg.alertas)

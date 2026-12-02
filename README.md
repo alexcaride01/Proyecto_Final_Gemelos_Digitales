@@ -5,13 +5,13 @@ Proyecto final de la asignatura Empresa Inteligente y Gemelos Digitales (UIE, 4�
 El gemelo lee en tiempo real la telemetría del portátil (temperatura, potencia, carga, frecuencia y RPM del ventilador), predice con un modelo físico la temperatura del procesador 30 y 60 s por delante y, si va a llegar al freno térmico del firmware, limita el estado máximo del procesador antes de que ocurra. Si algo falla, un vigilante independiente devuelve el equipo a la configuración de fábrica.
 
 - **Activo.** Lenovo IdeaPad Slim 3 15IRH10 con un Intel Core i7-13620H, sin gráfica dedicada.
-- **Resultado central.** Con el mismo perfil de carga de 25 min, 63 s de freno térmico con el perfil de fábrica frente a 0 s con el gemelo, con un 11,5 % menos de trabajo y sin subir las RPM del ventilador.
+- **Resultado central.** Con el mismo perfil de carga de 25 min, 63 s de freno térmico con el perfil de fábrica frente a 0 s con el gemelo, con un 11,5 % menos de trabajo y sin subir las RPM del ventilador. Con una aplicación real (codificación de vídeo con ffmpeg), 39 s de freno frente a 0 s y la misma tarea un 11,7 % más lenta.
 - **Modelo.** MOD-001, circuito RC de tres nodos con presupuesto de turbo y observador de Kalman. Error a 30 s de 2,96 °C en los transitorios, un 57 % menos que la persistencia.
 - **Verificación.** Los 36 requisitos de la especificación se cumplen, con su evidencia en docs/verificacion.
 
 ## Historial
 
-El desarrollo se fue apuntando a lo largo del proyecto, desde la Fase 0 del 11/11/2026 hasta la revisión final del 01/12/2026. Este repositorio se creó al terminarlo, así que los commits agrupan el trabajo por fases con la fecha real de subida. La cronología y todas las versiones de cada documento y del modelo están en [HISTORIAL.md](HISTORIAL.md).
+El desarrollo se fue apuntando a lo largo del proyecto, desde la Fase 0 del 11/11/2026 hasta la revisión final del 01/12/2026 y las mejoras del 02/12/2026. Este repositorio se creó al terminarlo, así que los commits agrupan el trabajo por fases con la fecha real de subida. La cronología y todas las versiones de cada documento y del modelo están en [HISTORIAL.md](HISTORIAL.md).
 
 ## Estructura
 
@@ -60,4 +60,4 @@ El cuadro de mando queda en http://127.0.0.1:8550. Las credenciales se generan e
 .venv\Scripts\python.exe src\verificacion\ejecutar_pruebas.py
 ```
 
-125 pruebas en unos 5 s, sin hardware, sin bus y sin Docker. Ninguna puede escribir el límite real del procesador.
+Más de 140 pruebas en unos 5 s, sin hardware, sin bus y sin Docker. Ninguna puede escribir el límite real del procesador.

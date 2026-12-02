@@ -274,6 +274,17 @@
     "REQ-0034",
     "REQ-0084"
    ]
+  },
+  {
+   "id": "D-25",
+   "tema": "Estrategia predictiva del control",
+   "decision": "El modelo publica el pico previsto en los próximos 30 s para cada límite de la tabla (GD.PC1.temperature.max30.limites, solo con el límite puesto o el pico cerca del umbral y con un horizonte de 30 s). El control admite dos estrategias, por reglas (escalón a escalón) y predictiva (el límite más alto cuyo pico queda bajo el umbral), elegibles por el administrador. Por defecto, reglas.",
+   "alternativas": "Un control predictivo con optimización continua del límite, o fijar la estrategia predictiva por defecto",
+   "justificacion": "Hasta la fase 37 del perfil del A/B, la predictiva perdió un 13,2 % de trabajo frente al 12,0 % de las reglas, sin freno en ninguna de las dos y con el mismo límite medio. En este equipo el único escalón con efecto es quitar el turbo (100 a 99 %) y la regla simple ya lo hace igual. La predictiva se conserva para un equipo o un modo de energía en que importen los escalones bajos.",
+   "requisitos": [
+    "REQ-0030",
+    "REQ-0031"
+   ]
   }
  ],
  "unidades": [

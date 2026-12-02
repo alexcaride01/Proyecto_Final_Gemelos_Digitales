@@ -1,8 +1,8 @@
 {
  "documento": {
   "id": "ICD-GD-PC1",
-  "version": "0.5",
-  "fecha": "2026-12-01"
+  "version": "0.6",
+  "fecha": "2026-12-02"
  },
  "interfaces": [
   {
@@ -130,7 +130,7 @@
    "tema": "gd/pc1/config",
    "origen": "Interfaz con rol de administrador",
    "destino": "Control, alertas, diagnóstico",
-   "objetivo": "Fijar la temperatura objetivo, el límite mínimo y el modo",
+   "objetivo": "Fijar la temperatura objetivo, el límite mínimo y el modo. Incluye la estrategia del control, reglas o predictivo",
    "tiempo": "Por cambio"
   },
   {
@@ -470,6 +470,19 @@
    "reglas": "K 50 si la entrada tiene más de 3 s",
    "usan": "Control (REQ-0030), registrador",
    "descripcion": "Pico de temperatura previsto dentro de los próximos 30 s con el límite actual. Con turbo a carga parcial llega antes de los 30 s"
+  },
+  {
+   "t": "GD.PC1.temperature.max30.limites",
+   "elemento": "GD",
+   "tipo": "STRING (JSON)",
+   "unidad": "°C",
+   "rango": "0 a 120",
+   "origen": "Modelo térmico, pico previsto en los próximos 30 s con cada límite de la tabla",
+   "periodo": "1 s, solo con el límite por debajo del 100 % o el pico a 78 °C o más",
+   "sentido": "Salida del gemelo",
+   "reglas": "K 50 si la entrada tiene más de 3 s",
+   "usan": "Control con la estrategia predictiva (REQ-0030 y REQ-0031), registrador",
+   "descripcion": "Objeto con el pico previsto para cada límite, por ejemplo {\"100\" 90,2, \"99\" 84,1, ...}. Se guarda en el campo v_txt del historian"
   },
   {
    "t": "GD.PC1.temperature.timetotarget",

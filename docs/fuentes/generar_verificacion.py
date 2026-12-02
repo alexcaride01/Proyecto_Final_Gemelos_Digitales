@@ -143,6 +143,8 @@ PRUEBAS = [  # nombre, patrón del fichero de resultados y función que da el re
     ("Reinicio con el límite bajado", "prueba_reinicio_2*.json", lambda d: f"el vigilante restituyó el 100 % en {d['restitucion']['ms']} ms, {f(d['restitucion']['s_desde_arranque'], 1)} s después de arrancar el equipo"),
     ("Bucle cerrado bc1 a bc7", "bucle_cerrado_bc*.json", None),
     ("Experimento A/B", "ab_2*.json", lambda d: f"{d['indicadores']['segundos_T94']['fabrica']} s a 94 °C de fábrica frente a {d['indicadores']['segundos_T94']['gemelo']} s con el gemelo, pérdida del {f(d['perdida_rendimiento_pct'], 1)} %"),
+    ("A/B con carga real (vídeo)", "comparacion_carga_real_2*.json", lambda d: f"{d['fabrica']['segundos_T94']} s a 94 °C de fábrica frente a {d['gemelo']['segundos_T94']} s, la misma tarea tarda un {f(d['perdida_tiempo_pct'], 1)} % más ({f(d['perdida_render_pct'], 1)} % la larga y {f(d['perdida_rafagas_pct'], 1)} % las ráfagas)"),
+    ("Estrategia predictiva", "comparacion_predictivo_2*.json", lambda d: "pérdida del " + " y del ".join(f"{f(e['perdida_trabajo_pct'], 1)} % ({e['etiqueta']})" for e in d['ensayos'][1:]) + f" hasta la fase {d['hasta_fase'].split('_')[0][1:]}, 0 s a 94 °C en las dos"),
     ("Recomendación y resistencia térmica", "prueba_resistencia_2*.json", lambda d: f"desvío máximo de la resistencia del {f(d['desvio_maximo'] * 100, 1)} % frente al umbral del 15 %, sin órdenes en modo recomendación"),
     ("Escenarios, diagnóstico y alertas", "prueba_servicios_ihm_2*.json", lambda d: f"escenarios en {f(min(x['s_respuesta'] for x in d['escenarios'].values()), 2)} a {f(max(x['s_respuesta'] for x in d['escenarios'].values()), 2)} s, servicio congelado detectado en {f(d['diagnostico']['s_hasta_sin_latido'], 1)} s"),
     ("Alerta de mínimo", "prueba_alerta_minimo_2*.json", lambda d: f"alerta inmediata con el límite en el mínimo en el simulador, límite real al {d['limite_real_minimo']} %"),
@@ -328,14 +330,15 @@ def construir(paginas=None):
     E.cabecera_y_pie(sec, f"VER  ·  Gemelo digital térmico  ·  v{VERSION}")
     E.portada(doc, DOCS / "figuras" / "barra_termica.png", titulo="Verificación y pruebas", sigla="VER",
               lema="Matriz de verificación requisito por requisito, informe de pruebas y validación del modelo",
-              version=f"{VERSION}, 1 de diciembre de 2026", paso="9 de 9, verificación, validación y sostenimiento")
+              version=f"{VERSION}, 2 de diciembre de 2026", paso="9 de 9, verificación, validación y sostenimiento")
     p = doc.add_paragraph()
     r = p.add_run("Control de versiones")
     r.bold, r.font.size, r.font.color.rgb = True, Pt(13), E.rgb(E.NAVY)
     E.T(doc, ["Versión", "Fecha", "Cambios"],
         [["0.1", "24/11/2026", "Primera versión, con la verificación de la captura, el actuador, el vigilante y las primeras pruebas de bucle cerrado."],
          ["0.2", "24/11/2026", f"Incorpora el experimento A/B, los servicios de alertas, diagnóstico y escenarios, el simulador con ventilador virtual y el cuadro de mando. Quedan 7 requisitos en parte y 1 pendiente, que se cierran el 24 y el 26/11 hasta los 36 cumplidos."],
-         ["0.3", "01/12/2026", "Revisión con la rúbrica de la asignatura. El cuerpo se reduce a 6 páginas como orienta la guía, con la matriz compacta y un resumen de las pruebas, y el detalle pasa a los anexos A (evidencias) y B (pruebas, con la instalación desde el paquete y las pruebas automáticas). REQ-0121 pasa a verificarse por prueba. El apartado 6 pasa a analizar las limitaciones que siguen abiertas aunque todos los requisitos se cumplan, con una acción, un responsable y un plazo para cada una. Se añaden la fuente de cada figura y tabla y la bibliografía. Referencias a la SRS v0.9, al SDD v0.5, a la ICD v0.5 y al documento del modelo v0.5."]],
+         ["0.3", "01/12/2026", "Revisión con la rúbrica de la asignatura. El cuerpo se reduce a 6 páginas como orienta la guía, con la matriz compacta y un resumen de las pruebas, y el detalle pasa a los anexos A (evidencias) y B (pruebas, con la instalación desde el paquete y las pruebas automáticas). REQ-0121 pasa a verificarse por prueba. El apartado 6 pasa a analizar las limitaciones que siguen abiertas aunque todos los requisitos se cumplan, con una acción, un responsable y un plazo para cada una. Se añaden la fuente de cada figura y tabla y la bibliografía. Referencias a la SRS v0.9, al SDD v0.5, a la ICD v0.5 y al documento del modelo v0.5."],
+         ["0.4", "02/12/2026", "A/B con carga real (codificación de vídeo con ffmpeg) y comparación de la estrategia predictiva del control con las reglas. La limitación de la carga sintética pasa a la de las ráfagas cortas. Referencias a la SRS v0.10, al SDD v0.6, a la ICD v0.6, al documento del modelo v0.6 y al de operación v0.3."]],
         [2.0, 2.6, 11.8])
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(8)
@@ -348,7 +351,7 @@ def construir(paginas=None):
     # 1
     E.H(doc, "1. Introducción")
     E.P(doc, "El presente documento corresponde al paso 9 del método de la guía, verificación, validación y sostenimiento. Recoge la matriz de verificación de los requisitos activos, el informe de las pruebas sobre el activo real, la validación del modelo MOD-001 y las limitaciones que siguen abiertas. La fuente de la matriz es docs/verificacion/matriz.json y el generador vuelve a leer el veredicto de cada evidencia, de modo que la matriz no puede quedar desfasada respecto a las pruebas.")
-    E.P(doc, f"Documentos de referencia, la guía de construcción (apartado 4.10 y tabla 7.1), la SRS v{M['documento']['srs']}, el SDD v0.5, la ICD v0.5, el documento del modelo v0.5 y el de operación v0.2. El cuerpo del documento (apartados 1 a 6) se ciñe a la extensión de 3 a 6 páginas que orienta la tabla 7.1 de la guía. El texto de cada evidencia y las tablas de detalle de cada prueba están en los anexos A y B.")
+    E.P(doc, f"Documentos de referencia, la guía de construcción (apartado 4.10 y tabla 7.1), la SRS v{M['documento']['srs']}, el SDD v0.6, la ICD v0.6, el documento del modelo v0.6 y el de operación v0.3. El cuerpo del documento (apartados 1 a 6) se ciñe a la extensión de 3 a 6 páginas que orienta la tabla 7.1 de la guía. El texto de cada evidencia y las tablas de detalle de cada prueba están en los anexos A y B.")
     E.cifras(doc, [(str(len(REQS)), "requisitos activos", E.NAVY), (str(cuenta["Cumple"]), "cumplen", "166534"),
                    (str(cuenta["Cumple en parte"]), "cumplen en parte", "854D0E"), (str(cuenta["Pendiente"] + cuenta["No cumple"]), "pendientes o no cumplen", E.NARANJA)])
 
@@ -402,6 +405,15 @@ def construir(paginas=None):
              ["REQ-0142, temperatura bajo el objetivo el 95 % del tiempo de carga", "Cumple" if v["REQ-0142"] else "No cumple"],
              ["Criterio de éxito del borrador, RPM medias como mucho un 15 % por encima", "Cumple" if v["criterio_rpm_15"] else "No cumple"]],
             [12.0, 4.4], pie=pie("Criterios evaluados con el experimento A/B"), tam=8.4)
+    cr = ultimo("comparacion_carga_real_2*.json")
+    if cr:
+        d = json.loads(cr.read_text(encoding="utf-8"))
+        E.P(doc, f"**Carga real.** El 02/12 se repitió la comparación con una aplicación real, una codificación de vídeo de tamaño fijo con ffmpeg (una larga, como un renderizado, y seis ráfagas cortas, como compilar y probar). De fábrica hubo {d['fabrica']['segundos_T94']} s de freno en {d['fabrica']['episodios_94']} episodios, porque cada ráfaga llevaba el chip a 93-94 °C con el turbo. Con el gemelo, ninguno y un máximo de {f(d['gemelo']['T_max'], 0)} °C. La misma tarea tardó un {f(d['perdida_tiempo_pct'], 1)} % más, un {f(d['perdida_render_pct'], 1)} % en la codificación larga y un {f(d['perdida_rafagas_pct'], 1)} % en las ráfagas, que es donde el turbo más rinde y donde el gemelo lo quita para no llegar al freno.")
+    cp = ultimo("comparacion_predictivo_2*.json")
+    if cp:
+        d = json.loads(cp.read_text(encoding="utf-8"))
+        e = {x["etiqueta"]: x for x in d["ensayos"]}
+        E.P(doc, f"**Estrategia predictiva.** Con el mismo perfil del A/B, la estrategia predictiva (D-25) se comparó hasta la fase 37 de 40, porque el ensayo se cortó al desconectar el cargador. Ninguna estrategia llegó al freno y las dos usaron solo el 100 y el 99 %, con el mismo límite medio, y perdieron un {f(e['abC']['perdida_trabajo_pct'], 1)} % (predictiva) y un {f(e['abB4']['perdida_trabajo_pct'], 1)} % (reglas) de trabajo, diferencia que cabe en el cambio de condiciones entre días. En este equipo el único escalón con efecto es quitar el turbo y la regla simple ya es tan buena como el modelo, así que el control sigue por reglas.")
 
     # 5 validación del modelo
     E.H(doc, "5. Validación del modelo")
@@ -424,7 +436,7 @@ def construir(paginas=None):
     E.T(doc, ["Limitación", "Efecto", "Acción propuesta", "Plazo"],
         [["La instalación desde el paquete se ha probado en una carpeta y un proyecto de Docker aparte del mismo equipo (apartado 4.9), no en otra máquina física", "La guía pide un despliegue reproducible en otra máquina. Queda demostrado que el paquete basta, pero no que funcione en otro hardware ni con otra instalación de Docker", "Repetir empaquetar.py, instalar.ps1 -Perfil sim y prueba_instalacion.py en un PC prestado con Docker Desktop (paquete de 0,8 MB, unos 30 min) y añadir el resultado", "Cuando haya otro equipo"],
          ["REQ-0110 se cumple con poco margen (CPU total del 3,0 al 3,2 % frente al 4 %, memoria de 1,66 a 1,88 GB frente a 2 GB)", "Una actualización de Docker Desktop o de WSL2 podría superar el límite", "Repetir prueba_captura.py tras cada actualización de la plataforma (plan de sostenimiento)", "Tras cada actualización"],
-         ["La pérdida de rendimiento (11,5 %) se midió con una carga sintética en Python y un único perfil", "No se sabe cuánto pierde un juego o una compilación real", "Repetir el A/B con una compilación de duración fija y con un juego, midiendo el tiempo de la tarea", "Siguiente vuelta"],
+         ["Con carga real la pérdida es del 11,7 %, pero en ráfagas cortas llega al 27 %, porque el gemelo quita el turbo en cargas que de fábrica se quedan en el borde del freno (93-94 °C)", "Las tareas cortas y repetidas son las que más notan el gemelo", "Probar un objetivo algo más alto o un margen que dependa de la duración prevista de la carga, y repetir el A/B con carga real", "Siguiente vuelta"],
          ["El mantenimiento predictivo tiene 3 medidas de la resistencia térmica en 3 días", "Todavía no hay tendencia ni fecha estimada de limpieza (REQ-0060 se verifica con el desvío, no con la tendencia)", "Dejar el gemelo en uso diario y revisar el estado de la refrigeración cada mes", "Un mes de uso"],
          ["Solo se ha ensayado el modo de máxima eficiencia de Lenovo (TBD-01)", "En un modo de más potencia el turbo y el freno pueden cambiar y el modelo no está validado", "Ensayo por escalones y A/B en el modo de más potencia si se consigue activarlo", "Siguiente vuelta"],
          ["El límite mínimo (60 %) y la deriva del 15 % siguen con valores de simulación (TBD-02 y TBD-07)", "Pueden ser más estrictos o más laxos de lo necesario", "Ensayos de usabilidad y datos de uso diario", "Un mes de uso"],

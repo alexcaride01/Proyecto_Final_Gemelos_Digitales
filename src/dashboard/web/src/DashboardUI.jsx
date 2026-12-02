@@ -164,6 +164,16 @@ function porQue(e) {
       `La prevista a 30 s había bajado a ${f1(c.T30 ?? e.T30)} °C, por debajo del umbral de vuelta de ${f0(c.umbral_subir)} °C.`,
       `El pico previsto si subía el límite era de ${f1(c.T30_subir)} °C, también por debajo, así que el turbo no volvería a calentar el chip (REQ-0031).`,
       `Habían pasado ${s === null ? '--' : f0(s)} s desde la orden anterior (mínimo ${f0(c.intervalo)} s). Subió un escalón de ${f0(c.escalon)} %.`]
+    case 'predictivo': {
+      const lista = Object.entries(c.picos || {}).sort((a, b) => +b[0] - +a[0]).map(([L, v]) => `${L} %, ${f1(v)} °C`).join(' · ')
+      return c.sentido === 'subir' ? [
+        `Estrategia predictiva. El modelo calculó el pico previsto en los próximos 30 s con cada límite (${lista}).`,
+        `Con el ${f0(c.objetivo)} % el pico quedaba por debajo del umbral de vuelta de ${f0(c.umbral_subir)} °C, así que subió ${f0(c.escalon)} puntos de una vez, tras ${s === null ? '--' : f0(s)} s desde la orden anterior (mínimo ${f0(c.intervalo)} s).`]
+        : [
+        `Estrategia predictiva. El modelo calculó el pico previsto en los próximos 30 s con cada límite (${lista}).`,
+        `Eligió el ${f0(c.objetivo)} %, el límite más alto que deja el pico por debajo de ${f0(c.umbral_bajar)} °C, sin pasar del mínimo del ${f0(c.minimo)} %.`,
+        c.primera ? 'Era la primera bajada del episodio, así que no esperó el intervalo entre órdenes.' : `Habían pasado ${s === null ? '--' : f0(s)} s desde la orden anterior (el intervalo mínimo es de ${f0(c.intervalo)} s).`]
+    }
     case 'apagado': return ['El gemelo se puso en pausa (modo apagado) y devolvió el límite al valor de fábrica.']
     case 'modelo_alarma': return ['El modelo estaba en alarma (su error a 30 s superaba los 5 °C), así que el control dejó de fiarse de sus predicciones y volvió al 100 %.']
     case 'sin_datos': return ['Más de 30 s sin datos del conector, vuelta al 100 % por seguridad.']
@@ -281,6 +291,7 @@ function Sistema({ estado, m }) {
   const ctl = estado?.config?.control || {}
   const [T_obj, setTobj] = useState(ctl.T_obj ?? 90)
   const [minimo, setMinimo] = useState(ctl.minimo ?? 60)
+  const [estrategia, setEstrategia] = useState(ctl.estrategia ?? 'reglas')
   const col = { activo: '#34d399', sin_latido: '#facc15', caido: '#ff2a2a', parado: '#ff2a2a' }
   const inf = estado?.informe
   return (
@@ -311,11 +322,14 @@ function Sistema({ estado, m }) {
               <input type="range" min="70" max="95" value={T_obj} onChange={(e) => setTobj(+e.target.value)} className="w-full" /></label>
             <label className="block text-xs text-slate-300">Límite mínimo de seguridad <span className="cifra text-naranja">{minimo} %</span>
               <input type="range" min="60" max="100" step="5" value={minimo} onChange={(e) => setMinimo(+e.target.value)} className="w-full" /></label>
-            <button className="boton boton-on" onClick={() => api('admin/ajustes', { ficha, T_obj, minimo }).then(() => setMsg(`Guardado, objetivo ${T_obj} °C y mínimo ${minimo} %`)).catch((e) => setMsg(e.message))}>Guardar ajustes</button>
+            <div className="flex items-center gap-2 text-xs text-slate-300">Estrategia
+              {['reglas', 'predictivo'].map((e) => <button key={e} className={`boton ${estrategia === e ? 'boton-on' : ''}`} onClick={() => setEstrategia(e)}>{e === 'reglas' ? 'Reglas' : 'Predictiva'}</button>)}
+            </div>
+            <button className="boton boton-on" onClick={() => api('admin/ajustes', { ficha, T_obj, minimo, estrategia }).then(() => setMsg(`Guardado, objetivo ${T_obj} °C, mínimo ${minimo} % y estrategia ${estrategia}`)).catch((e) => setMsg(e.message))}>Guardar ajustes</button>
           </div>
         )}
         {msg && <p className="mt-1.5 text-[11px] text-slate-400">{msg}</p>}
-        <p className="mt-1 text-[10px] text-tenue">La temperatura objetivo y el mínimo solo se cambian con el rol de administrador.</p>
+        <p className="mt-1 text-[10px] text-tenue">La temperatura objetivo, el mínimo y la estrategia (por reglas o predictiva) solo se cambian con el rol de administrador. Estrategia actual, {ctl.estrategia === 'predictivo' ? 'predictiva' : 'por reglas'}.</p>
       </div>
       <div>
         <div className="etiqueta mb-2">Avisos de Windows</div>

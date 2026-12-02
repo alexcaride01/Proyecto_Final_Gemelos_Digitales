@@ -10,7 +10,7 @@ Este script lee los dos resultados y evalúa
 - Criterio de éxito del borrador. RPM medias del ventilador como mucho un 15 % por encima del perfil de fábrica.
 Uso. .venv\\Scripts\\python.exe src\\verificacion\\comparar_ab.py [resultado A] [resultado B]
 (sin argumentos usa los últimos bucle_cerrado_abA_*.json y bucle_cerrado_abB_*.json)
-Salida. docs/verificacion/ab_<sello>.json
+Salida. docs/verificacion/ab_<sello>.json, o <nombre>_<sello>.json con un tercer argumento
 """
 import json
 import sys
@@ -46,7 +46,8 @@ def main():
                fabrica=str(fa.relative_to(RAIZ)).replace("\\", "/"), gemelo=str(fb.relative_to(RAIZ)).replace("\\", "/"),
                indicadores=indicadores, perdida_rendimiento_pct=perdida, aumento_rpm_pct=rpm,
                throttling_evitado_s=a["segundos_T94"] - b["segundos_T94"], veredicto=veredicto)
-    out = VER / f"ab_{datetime.now().strftime('%Y%m%d_%H%M')}.json"
+    # con un tercer argumento se guarda con otro nombre, para comparaciones que no sustituyen al A/B central (02/12)
+    out = VER / f"{sys.argv[3] if len(sys.argv) > 3 else 'ab'}_{datetime.now().strftime('%Y%m%d_%H%M')}.json"
     out.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False, indent=1))
     print("guardado en", out)

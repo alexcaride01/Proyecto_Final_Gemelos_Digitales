@@ -1,0 +1,82 @@
+{
+ "hasta_fase": "v37_100",
+ "referencia": "abA2",
+ "ensayos": [
+  {
+   "etiqueta": "abA2",
+   "ficheros": [
+    "variable_abA2_20261126_1458_fases.csv",
+    "bucle_abA2_20261126_1458.csv"
+   ],
+   "trabajo": 79181.54,
+   "segundos_carga": 956,
+   "segundos_T94": 63,
+   "segundos_T90": 150,
+   "T_max": 95.0,
+   "pct_bajo_90": 84.31,
+   "limite_medio": 100.0,
+   "limites_usados": [
+    100.0
+   ],
+   "cambios_de_limite": 0,
+   "rpm_media": 3968.3,
+   "P_media": 28.03,
+   "picos_de_un_segundo": [],
+   "perdida_trabajo_pct": 0.0
+  },
+  {
+   "etiqueta": "abB4",
+   "ficheros": [
+    "variable_abB4_20261126_1636_fases.csv",
+    "bucle_abB4_20261126_1636.csv"
+   ],
+   "trabajo": 69666.312,
+   "segundos_carga": 957,
+   "segundos_T94": 0,
+   "segundos_T90": 0,
+   "T_max": 81.0,
+   "pct_bajo_90": 100.0,
+   "limite_medio": 99.12,
+   "limites_usados": [
+    99.0,
+    100.0
+   ],
+   "cambios_de_limite": 16,
+   "rpm_media": 3935.7,
+   "P_media": 22.58,
+   "picos_de_un_segundo": [],
+   "perdida_trabajo_pct": 12.02
+  },
+  {
+   "etiqueta": "abC",
+   "ficheros": [
+    "variable_abC_20261202_1728_fases.csv",
+    "bucle_abC_20261202_1728.csv"
+   ],
+   "trabajo": 68754.761,
+   "segundos_carga": 957,
+   "segundos_T94": 0,
+   "segundos_T90": 1,
+   "T_max": 93.0,
+   "pct_bajo_90": 99.9,
+   "limite_medio": 99.1,
+   "limites_usados": [
+    99.0,
+    100.0
+   ],
+   "cambios_de_limite": 15,
+   "rpm_media": 3956.5,
+   "P_media": 23.4,
+   "picos_de_un_segundo": [
+    {
+     "s": 683.0,
+     "antes": 65.0,
+     "T": 93.0,
+     "despues": 64.0,
+     "fase": "v15_10"
+    }
+   ],
+   "perdida_trabajo_pct": 13.17
+  }
+ ]
+}

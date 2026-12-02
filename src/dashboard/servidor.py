@@ -12,7 +12,7 @@ API
   POST /api/escenario           {"tipo": "mantener" | "limite" | "rpm", "valor"}, respuesta por el WebSocket
   POST /api/informe             pide el informe semanal
   POST /api/admin/entrar        {"pin"} y devuelve una ficha de sesión
-  POST /api/admin/ajustes       {"ficha", "T_obj", "minimo"} (REQ-0130, solo con el rol de administrador)
+  POST /api/admin/ajustes       {"ficha", "T_obj", "minimo", "estrategia"} (REQ-0130, solo con el rol de administrador)
   POST /api/sim/config          {"Ta", "carga", "degradacion", "perfil"}, solo con el simulador activo
   POST /api/sim/ventilador      {"v": 0 a 100 o null}, ventilador virtual, solo con el simulador activo
   POST /api/captura?vista=      guarda la imagen de la escena 3D en docs/figuras/escena3d_<vista>.png
@@ -230,10 +230,12 @@ def entrar(d: dict):
 def ajustes(d: dict):
     if d.get("ficha") not in fichas:
         raise HTTPException(403, "hace falta el rol de administrador")
-    T_obj, minimo = d.get("T_obj"), d.get("minimo")
+    T_obj, minimo, estrategia = d.get("T_obj"), d.get("minimo"), d.get("estrategia")
     if not (isinstance(T_obj, (int, float)) and 70 <= T_obj <= 95 and isinstance(minimo, int) and 60 <= minimo <= 100):
         raise HTTPException(400, "valores fuera de rango (objetivo de 70 a 95 °C, mínimo de 60 a 100 %)")
-    publicar_config(T_obj=float(T_obj), minimo=int(minimo))
+    if estrategia is not None and estrategia not in ("reglas", "predictivo"):
+        raise HTTPException(400, "la estrategia es reglas o predictivo")
+    publicar_config(T_obj=float(T_obj), minimo=int(minimo), **({"estrategia": estrategia} if estrategia else {}))
     return {"ok": True}
 
 
