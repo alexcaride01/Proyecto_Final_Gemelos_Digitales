@@ -58,6 +58,10 @@ El desarrollo se fue apuntando a lo largo del proyecto, día a día. Este reposi
 - Documentos ajustados a la extensión de la guía y corrección de las tablas de versiones del CONOPS, la SRS y el modelo.
 - Creación de este repositorio y subida del proyecto por fases.
 
+### 02/12/2026, Mejoras finales
+
+- Avisos de Windows cuando el gemelo limita o suelta el procesador y con las alertas importantes, desde el servidor del cuadro de mando.
+
 ## Versiones de los documentos
 
 Cada documento se genera con su script de docs/fuentes y lleva su propia tabla de control de versiones, de la que sale esta lista.

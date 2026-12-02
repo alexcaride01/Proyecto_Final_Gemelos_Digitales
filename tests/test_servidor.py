@@ -85,3 +85,11 @@ def test_controles_del_simulador_solo_con_el_activo_virtual(cli, srv):
     assert cli.post("/api/sim/config", json={"carga": 100}).status_code == 200
     assert cli.post("/api/sim/ventilador", json={"v": 150}).status_code == 400
     assert cli.post("/api/sim/ventilador", json={"v": 50}).status_code == 200
+
+
+def test_activar_y_desactivar_los_avisos(cli, srv, tmp_path, monkeypatch):
+    monkeypatch.setattr(srv.avisador, "ajustes", tmp_path / "ajustes.json")
+    assert cli.post("/api/avisos", json={"activos": "no"}).status_code == 400
+    assert cli.post("/api/avisos", json={"activos": False}).json()["activos"] is False
+    assert srv.est.instantanea()["avisos"] is False
+    assert cli.post("/api/avisos", json={"activos": True}).json()["activos"] is True

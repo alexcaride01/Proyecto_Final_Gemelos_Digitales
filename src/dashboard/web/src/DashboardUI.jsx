@@ -318,6 +318,13 @@ function Sistema({ estado, m }) {
         <p className="mt-1 text-[10px] text-tenue">La temperatura objetivo y el mínimo solo se cambian con el rol de administrador.</p>
       </div>
       <div>
+        <div className="etiqueta mb-2">Avisos de Windows</div>
+        <button className={`boton ${estado?.avisos !== false ? 'boton-on' : ''}`} onClick={() => api('avisos', { activos: estado?.avisos === false })}>
+          {estado?.avisos !== false ? 'Activados' : 'Desactivados'}
+        </button>
+        <p className="mt-1 text-[10px] text-tenue">Avisa cuando el gemelo limita el procesador o lo devuelve al 100 % y con las alertas importantes, aunque el cuadro de mando esté cerrado.</p>
+      </div>
+      <div>
         <div className="etiqueta mb-2">Estado de la refrigeración</div>
         <Mantenimiento t={estado?.v?.['GD.PC1.diag.mantenimiento']} />
       </div>

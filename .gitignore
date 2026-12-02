@@ -15,6 +15,7 @@ data/control/
 data/alertas/
 data/diagnostico/
 data/verificacion/
+data/ihm/
 
 # Credenciales (nunca en git)
 config/.env

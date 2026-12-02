@@ -48,6 +48,8 @@ CRONOLOGIA = [
         "125 pruebas automáticas con pytest. Corrección del contexto de las órdenes del control que destaparon.",
         "Documentos ajustados a la extensión de la guía y corrección de las tablas de versiones del CONOPS, la SRS y el modelo.",
         "Creación de este repositorio y subida del proyecto por fases."]),
+    ("02/12/2026", "Mejoras finales", [
+        "Avisos de Windows cuando el gemelo limita o suelta el procesador y con las alertas importantes, desde el servidor del cuadro de mando."]),
 ]
 
 DOCUMENTOS = [("CONOPS", "Concepto de operación"), ("Requisitos", "Especificación de requisitos (SRS)"),

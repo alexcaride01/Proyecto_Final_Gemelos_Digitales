@@ -17,6 +17,7 @@ API
   POST /api/sim/ventilador      {"v": 0 a 100 o null}, ventilador virtual, solo con el simulador activo
   POST /api/captura?vista=      guarda la imagen de la escena 3D en docs/figuras/escena3d_<vista>.png
   POST /api/maqueta3d           guarda el glTF binario exportado desde la escena en docs/maqueta/maqueta_PC1.glb
+  POST /api/avisos              {"activos": true | false}, activa o desactiva los avisos de Windows (avisos.py)
 Uso. .venv\\Scripts\\python.exe src\\dashboard\\servidor.py [--puerto 8550] [--navegador]
 """
 import argparse
@@ -40,6 +41,8 @@ from fastapi.staticfiles import StaticFiles
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "src" / "comun"))
 sys.path.insert(0, str(RAIZ / "src" / "modelo"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import avisos  # noqa: E402
 import gdbus  # noqa: E402
 import rc  # noqa: E402
 
@@ -119,13 +122,22 @@ class Estado:
                     "datos_s": round(time.time() - self.t_ultimo, 1) if self.t_ultimo else None,
                     "servicios": self.servicios, "alertas": self.alertas, "config": self.config,
                     "eventos": list(self.eventos)[:40], "escenario": self.escenario, "informe": self.informe,
-                    "fantasma": dict(self.fantasma),
+                    "fantasma": dict(self.fantasma), "avisos": avisador.activos,
                     "punto": self.serie[-1] if self.serie else None}
 
 
 est = Estado()
+avisador = avisos.Avisador(RAIZ / "data" / "ihm" / "ajustes.json")
+
+
+def al_evento(tema, d):
+    est.evento(tema, d)
+    avisador.evento_control(d)
+
+
 bus = gdbus.Servicio("ihm", "IHM", {
-    "gd/pc1/tag/+": est.tag, "gd/pc1/gd/+": est.tag, "gd/pc1/evento/control": est.evento,
+    "gd/pc1/tag/+": est.tag, "gd/pc1/gd/+": est.tag, "gd/pc1/evento/control": al_evento,
+    "gd/pc1/alerta": lambda tema, d: avisador.alerta(d),
     "gd/pc1/sistema/estado": est.sistema, "gd/pc1/config": est.al_config, "gd/pc1/escenario/resultado": est.resultado})
 PIN = gdbus.leer_env().get("IHM_PIN_ADMIN")
 fichas = set()
@@ -223,6 +235,14 @@ def ajustes(d: dict):
         raise HTTPException(400, "valores fuera de rango (objetivo de 70 a 95 °C, mínimo de 60 a 100 %)")
     publicar_config(T_obj=float(T_obj), minimo=int(minimo))
     return {"ok": True}
+
+
+@app.post("/api/avisos")
+def activar_avisos(d: dict):
+    if not isinstance(d.get("activos"), bool):
+        raise HTTPException(400, "activos tiene que ser true o false")
+    avisador.activar(d["activos"])
+    return {"ok": True, "activos": avisador.activos}
 
 
 @app.post("/api/sim/config")

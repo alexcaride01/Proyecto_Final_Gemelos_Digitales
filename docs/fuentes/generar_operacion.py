@@ -14,7 +14,7 @@ from docx.shared import Cm, Pt  # noqa: E402
 DOCS = E.DOCS
 RAIZ = DOCS.parent
 OUT = DOCS / "Operacion_Gemelo_Termico_Caride_Alex.docx"
-VERSION = "0.2"
+VERSION = "0.3"
 NUM = [0]
 REST = sorted((DOCS / "verificacion").glob("prueba_restauracion_*.json"))
 E.ETIQUETAS.update({"Diaria": (E.CIAN_CLARO, E.CIAN_OSC), "Semanal": ("FEF9C3", "854D0E"), "Mensual": (E.NARANJA_CLARO, "9A3412"),
@@ -39,12 +39,13 @@ def construir(paginas=None):
     E.cabecera_y_pie(sec, f"OPS  ·  Gemelo digital térmico  ·  v{VERSION}")
     E.portada(doc, DOCS / "figuras" / "barra_termica.png", titulo="Operación, despliegue y sostenimiento", sigla="OPS",
               lema="Cómo se instala, se arranca, se para, se copia y se mantiene fiel el gemelo a lo largo del tiempo",
-              version=f"{VERSION}, 1 de diciembre de 2026", paso="8 y 9 de 9, despliegue y sostenimiento")
+              version=f"{VERSION}, 2 de diciembre de 2026", paso="8 y 9 de 9, despliegue y sostenimiento")
     p = doc.add_paragraph()
     r = p.add_run("Control de versiones")
     r.bold, r.font.size, r.font.color.rgb = True, Pt(13), E.rgb(E.NAVY)
     E.T(doc, ["Versión", "Fecha", "Cambios"], [["0.1", "24/11/2026", "Primera versión, con los procedimientos probados el 24/11/2026."],
-                                              ["0.2", "01/12/2026", "Revisión con la rúbrica de la asignatura. El calendario de sostenimiento asigna un responsable a cada tarea y distingue las automáticas, la revalidación tiene responsable y criterio de aceptación, se añade el procedimiento de instalación con el perfil sim y su prueba (apartado 3.1) y se añaden un glosario de operación y la bibliografía. La política de actualizaciones exige pasar las pruebas automáticas y separa los entornos."]], [2.0, 2.6, 11.8])
+                                              ["0.2", "01/12/2026", "Revisión con la rúbrica de la asignatura. El calendario de sostenimiento asigna un responsable a cada tarea y distingue las automáticas, la revalidación tiene responsable y criterio de aceptación, se añade el procedimiento de instalación con el perfil sim y su prueba (apartado 3.1) y se añaden un glosario de operación y la bibliografía. La política de actualizaciones exige pasar las pruebas automáticas y separa los entornos.",
+                                              ["0.3", "02/12/2026", "Avisos de Windows (apartado 4)."]]], [2.0, 2.6, 11.8])
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(8)
     r = p.add_run("Índice")
@@ -102,6 +103,7 @@ def construir(paginas=None):
         [2.2, 7.6, 6.6], pie=pie("Operaciones de src/infra/gemelo.ps1"), tam=8.6)
     E.P(doc, "El vigilante no se para nunca con estos scripts. Es la red de seguridad del gemelo y, si el control o el conector dejan de emitir latido con el límite por debajo del 100 %, lo devuelve al valor de fábrica en menos de 4 s.")
     E.P(doc, "Mantenimiento predictivo. El diagnóstico guarda cada resistencia térmica medida en carga sostenida en data/diagnostico/resistencias.jsonl y estima con su tendencia la fecha en que el desvío frente al modelo llegaría al 15 %. El estado aparece en la ficha del disipador y en el cajón Sistema del cuadro de mando, y si la fecha cae dentro de 30 días llega el aviso DIA-MANTENIMIENTO. Tras una limpieza o un cambio de pasta conviene anotarlo en el historial de la maqueta y, si cambia la referencia, recalibrar. El histórico se reconstruye desde InfluxDB con src/diagnostico/historico_resistencia.py.")
+    E.P(doc, "Avisos de Windows. El servidor del cuadro de mando enseña una notificación de Windows cuando el gemelo empieza a limitar el procesador o lo devuelve al 100 %, una vez por episodio, y con las alertas importantes (límite en el mínimo, mantenimiento de la refrigeración, servicio caído, vuelta a fábrica del vigilante y modelo que hay que revalidar). Como mucho avisa una vez cada 20 s y una vez por código cada 10 min. Se activan y se desactivan en el cajón Sistema del cuadro de mando y el ajuste queda en data/ihm/ajustes.json.")
     E.P(doc, "Durante una prueba de carga o la demostración el cuadro de mando debe estar en modo ligero (botón de la pluma). La gráfica integrada comparte encapsulado con la CPU y la escena 3D animada sin parar la lleva al 54 % y añade unos 6 W al paquete (11,7 W frente a 5,8 W en reposo), potencia que el modelo atribuye a la CPU. En la prueba bc5 del 25/11 eso hizo que el control subiera el límite antes de tiempo y el chip tocara el freno 4 s, y con el cuadro de mando cerrado (bc6) no ocurrió. En modo ligero la escena conserva todos sus efectos pero se dibuja a 12 fotogramas por segundo y a resolución 1x, y los paneles pierden el desenfoque de fondo, que obligaba a recomponer la página en cada fotograma. Medido el 26/11 en reposo, sobre 6,3 W con el navegador en una página de texto, el modo completo añade 11,8 W y el modo ligero 2,5 W. La prueba bc7 del 26/11, con el cuadro de mando abierto en modo ligero, terminó sin un solo segundo a 90 °C o más (máximo de 85 °C).")
     E.P(doc, "La tarea GemeloTermico-Arranque (src/infra/tarea_arranque.ps1, sin administrador) ejecuta gemelo.ps1 arrancar 60 s después de iniciar sesión y deja la salida en data/logs/arranque_gemelo.txt. Se añadió tras la prueba de reinicio del 24/11, en la que el vigilante devolvió el límite al 100 % a los 20 s del arranque pero Docker Desktop no se levantó por sí solo y el gemelo quedó sin bus, con el conector guardando los datos en su búfer local. Como todas las operaciones de gemelo.ps1 son idempotentes, la tarea no toca nada de lo que ya esté en marcha.")
 

@@ -263,7 +263,7 @@ def construir(paginas=None):
     E.cabecera_y_pie(sec, f"SDD  ·  Gemelo digital térmico  ·  v{VERSION}")
     E.portada(doc, DOCS / "figuras" / "barra_termica.png", titulo="Documento de diseño", sigla="SDD",
               lema="Decisiones, arquitectura, flujos e interfaces del gemelo, del sensor a la pantalla",
-              version=f"{VERSION}, 1 de diciembre de 2026", paso="3 de 9, arquitectura y diseño")
+              version=f"{VERSION}, 2 de diciembre de 2026", paso="3 de 9, arquitectura y diseño")
     p = doc.add_paragraph()
     r = p.add_run("Control de versiones")
     r.bold, r.font.size, r.font.color.rgb = True, Pt(13), E.rgb(E.NAVY)
@@ -271,7 +271,8 @@ def construir(paginas=None):
                                            ["0.2", "24/11/2026", "Recoge lo aprendido al cerrar el bucle. Decisiones D-14 (escritura por la API de energía en las tres clases de núcleo), D-15 (prioridad alta), D-16 (temas propios del activo virtual), D-17 (elección del actuador), D-18 (relanzamiento del vigilante) y D-19 (diagnóstico, alertas y escenarios en un solo contenedor por consumo de CPU). D-09 pasa a un cuadro de mando 3D en React servido por un proceso nativo. Referencias a la SRS y al CONOPS v0.6."],
                                            ["0.3", "25/11/2026", "Decisión D-20 sobre las mejoras del cuadro de mando (temperatura sin el gemelo calculada por el modelo, temperatura por núcleo en una sola señal, contexto de cada orden del control y repetición de episodios del historian)."],
                                            ["0.4", "26/11/2026", "Decisiones D-21 (tabla de escalones del límite con el primer escalón al 99 %) D-22 (mantenimiento predictivo de la refrigeración en el diagnóstico) y D-23 (realimentación del límite caducada). El modelo pasa a la v1.2 con la potencia de la gráfica integrada. Referencias a la SRS v0.8."],
-                                           ["0.5", "01/12/2026", "Revisión con la rúbrica de la asignatura. Nuevo apartado 3.2 con los principios de la guía aplicados (orientación a servicios, un único conector por sistema externo, lago de datos antes del procesamiento, mínimo privilegio, calidad del dato y separación de entornos). Fuente de cada figura y tabla, remisión al glosario común y bibliografía. Se quita la tabla histórica de cambios a la SRS v0.3 y se actualizan los riesgos. Referencias al CONOPS v0.8 y a la SRS v0.9."]], [1.6, 2.2, 12.6], tam=8)
+                                           ["0.5", "01/12/2026", "Revisión con la rúbrica de la asignatura. Nuevo apartado 3.2 con los principios de la guía aplicados (orientación a servicios, un único conector por sistema externo, lago de datos antes del procesamiento, mínimo privilegio, calidad del dato y separación de entornos). Fuente de cada figura y tabla, remisión al glosario común y bibliografía. Se quita la tabla histórica de cambios a la SRS v0.3 y se actualizan los riesgos. Referencias al CONOPS v0.8 y a la SRS v0.9.",
+                                           ["0.6", "02/12/2026", "Decisión D-24, avisos de Windows desde el servidor del cuadro de mando."]]], [1.6, 2.2, 12.6], tam=8)
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(8)
     r = p.add_run("Índice")

@@ -1,8 +1,8 @@
 {
  "documento": {
   "id": "SDD-GD-PC1",
-  "version": "0.5",
-  "fecha": "2026-12-01"
+  "version": "0.6",
+  "fecha": "2026-12-02"
  },
  "decisiones": [
   {
@@ -262,6 +262,17 @@
    "requisitos": [
     "REQ-0031",
     "REQ-0140"
+   ]
+  },
+  {
+   "id": "D-24",
+   "tema": "Avisos de Windows",
+   "decision": "El servidor del cuadro de mando (UD-12), que corre de forma nativa en la sesión del usuario y ya escucha el bus, enseña notificaciones de Windows cuando el gemelo empieza a limitar o devuelve el 100 % (una vez por episodio) y con las alertas importantes (CTL-MINIMO, DIA-MANTENIMIENTO, DIA-SERVICIO, VIG-RESTITUCION, DIA-RESISTENCIA, DIA-MODELO y MOD-CANDIDATA). Como mucho un aviso cada 20 s y uno por código cada 10 min, y se pueden desactivar desde el cajón Sistema.",
+   "alternativas": "Un servicio nuevo en un contenedor, que no puede mostrar notificaciones en el escritorio de Windows, o una librería de notificaciones de terceros",
+   "justificacion": "El usuario se entera de lo que hace el gemelo aunque no tenga abierto el cuadro de mando. Se usa la API de notificaciones de Windows desde PowerShell, sin instalar nada, y el texto viaja en variables de entorno para que un mensaje del bus no pueda inyectar órdenes.",
+   "requisitos": [
+    "REQ-0034",
+    "REQ-0084"
    ]
   }
  ],
