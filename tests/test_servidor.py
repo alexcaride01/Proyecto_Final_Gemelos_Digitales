@@ -100,3 +100,35 @@ def test_elegir_la_estrategia_con_rol(cli, srv):
     assert cli.post("/api/admin/ajustes", json={"ficha": ficha, "T_obj": 90, "minimo": 60, "estrategia": "magia"}).status_code == 400
     assert cli.post("/api/admin/ajustes", json={"ficha": ficha, "T_obj": 90, "minimo": 60, "estrategia": "predictivo"}).status_code == 200
     assert srv.bus.publicados[-1][1]["control"]["estrategia"] == "predictivo"
+
+
+def test_recalibracion_solo_con_rol_y_sin_candidata(cli, srv, tmp_path, monkeypatch):
+    monkeypatch.setattr(srv, "RAIZ", tmp_path)
+    for ruta in ("buscar", "aprobar", "descartar"):
+        assert cli.post(f"/api/admin/modelo/{ruta}", json={}).status_code == 403
+    ficha = cli.post("/api/admin/entrar", json={"pin": PIN_PRUEBA}).json()["ficha"]
+    assert cli.post("/api/admin/modelo/aprobar", json={"ficha": ficha}).status_code == 404
+    assert cli.post("/api/admin/modelo/descartar", json={"ficha": ficha}).status_code == 404
+    r = cli.get("/api/modelo/recalibracion").json()
+    assert r["candidata"] is None and r["informe"] is None
+
+
+def test_buscar_lanza_la_recalibracion_y_avisa_si_hay_candidata(cli, srv, monkeypatch):
+    import threading
+    hecho = threading.Event()
+
+    class Falso:
+        def proponer(self, dias):
+            hecho.set()
+            return {"estado": "candidata", "version_candidata": "v1.3", "mejora_reciente": 0.4}
+    avisos = []
+    monkeypatch.setattr(srv.recal, "modulo", lambda: Falso())
+    monkeypatch.setattr(srv.avisador, "alerta", lambda d: avisos.append(d))
+    ficha = cli.post("/api/admin/entrar", json={"pin": PIN_PRUEBA}).json()["ficha"]
+    assert cli.post("/api/admin/modelo/buscar", json={"ficha": ficha}).status_code == 200
+    assert hecho.wait(5)
+    for _ in range(50):
+        if avisos:
+            break
+        __import__("time").sleep(0.05)
+    assert avisos and avisos[0]["codigo"] == "MOD-CANDIDATA"

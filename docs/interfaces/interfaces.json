@@ -50,7 +50,7 @@
    "nombre": "Interfaz y usuario",
    "extremos": "UD-12 gd-ihm con el navegador local",
    "protocolo": "HTTP y WebSocket en la interfaz local, puerto 8550, servidor FastAPI que hace de puente con el bus. Las credenciales del bus y el PIN quedan en el servidor",
-   "sentido": "Visualización en 3D, pausa del gemelo, escenarios, ajustes de administrador, exportación de la maqueta 3D y repetición de episodios del historian (GET /api/episodios y /api/episodio con desde y hasta, como mucho 3 h)",
+   "sentido": "Visualización en 3D, pausa del gemelo, escenarios, ajustes de administrador, exportación de la maqueta 3D y repetición de episodios del historian (GET /api/episodios y /api/episodio con desde y hasta, como mucho 3 h). Avisos de Windows (POST /api/avisos) y recalibración del modelo (GET /api/modelo/recalibracion, y buscar, aprobar y descartar con el rol de administrador)",
    "estado": "Implementada"
   },
   {

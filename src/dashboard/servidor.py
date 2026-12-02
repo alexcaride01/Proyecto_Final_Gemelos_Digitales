@@ -18,6 +18,10 @@ API
   POST /api/captura?vista=      guarda la imagen de la escena 3D en docs/figuras/escena3d_<vista>.png
   POST /api/maqueta3d           guarda el glTF binario exportado desde la escena en docs/maqueta/maqueta_PC1.glb
   POST /api/avisos              {"activos": true | false}, activa o desactiva los avisos de Windows (avisos.py)
+  GET  /api/modelo/recalibracion   último informe de la recalibración automática y versión candidata pendiente
+  POST /api/admin/modelo/buscar    {"ficha"}, lanza la recalibración ahora (src/modelo/recalibrar.py)
+  POST /api/admin/modelo/aprobar   {"ficha"}, la candidata pasa a versión en servicio y se reinician modelo y usuario
+  POST /api/admin/modelo/descartar {"ficha"}, borra la candidata
 Uso. .venv\\Scripts\\python.exe src\\dashboard\\servidor.py [--puerto 8550] [--navegador]
 """
 import argparse
@@ -26,11 +30,13 @@ import collections
 import json
 import secrets
 import sqlite3
+import subprocess
 import sys
 import threading
 import time
 import uuid
 import webbrowser
+from datetime import datetime
 from pathlib import Path
 
 import uvicorn
@@ -122,7 +128,7 @@ class Estado:
                     "datos_s": round(time.time() - self.t_ultimo, 1) if self.t_ultimo else None,
                     "servicios": self.servicios, "alertas": self.alertas, "config": self.config,
                     "eventos": list(self.eventos)[:40], "escenario": self.escenario, "informe": self.informe,
-                    "fantasma": dict(self.fantasma), "avisos": avisador.activos,
+                    "fantasma": dict(self.fantasma), "avisos": avisador.activos, "recalibracion": recal.resumen(),
                     "punto": self.serie[-1] if self.serie else None}
 
 
@@ -245,6 +251,140 @@ def activar_avisos(d: dict):
         raise HTTPException(400, "activos tiene que ser true o false")
     avisador.activar(d["activos"])
     return {"ok": True, "activos": avisador.activos}
+
+
+class Recalibracion:
+    """Recalibración automática del modelo (src/modelo/recalibrar.py). Busca una candidata cada 7 días con los datos de
+    uso real y nunca la adopta sola, la aprueba o la descarta el administrador con su PIN."""
+    CADA_S = 7 * 86400
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.buscando = False
+        self.mensaje = ""
+
+    def modulo(self):
+        import recalibrar          # se importa al usarlo, carga pandas y scipy
+        return recalibrar
+
+    def informe(self):
+        f = RAIZ / "modelos" / "MOD-001" / "candidatas" / "ultimo_informe.json"
+        try:
+            return json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+
+    def candidata(self):
+        c = sorted((RAIZ / "modelos" / "MOD-001" / "candidatas").glob("v*/informe.json"))
+        return json.loads(c[-1].read_text(encoding="utf-8")) if c else None
+
+    def resumen(self):
+        inf, cand = self.informe(), self.candidata()
+        r = lambda x: None if x is None else round(x, 2)   # noqa: E731
+        return {"buscando": self.buscando, "mensaje": self.mensaje, "fecha": inf and inf.get("fecha"), "estado": inf and inf.get("estado"),
+                "motivo": inf and inf.get("motivo"), "version_actual": inf and inf.get("version_actual"),
+                "candidata": cand and {"version": cand.get("version_candidata"), "mejora": cand.get("mejora_reciente"),
+                                       "actual": r(cand["validacion_reciente"]["actual"]["mae_transitorios"]),
+                                       "nueva": r(cand["validacion_reciente"]["candidata"]["mae_transitorios"]),
+                                       "parametros": cand.get("parametros")}}
+
+    def buscar(self):
+        with self.lock:
+            if self.buscando:
+                return False
+            self.buscando, self.mensaje = True, "buscando una versión mejor con los datos de uso real"
+
+        def tarea():
+            try:
+                inf = self.modulo().proponer(7)
+                self.mensaje = {"candidata": f"hay una versión candidata, {inf.get('version_candidata')}",
+                                "sin_mejora": "sin mejora, se mantiene la versión en servicio"}.get(inf["estado"], inf.get("motivo", ""))
+                if inf["estado"] == "candidata":
+                    avisador.alerta({"codigo": "MOD-CANDIDATA", "nivel": "aviso",
+                                     "texto": f"Hay una versión candidata del modelo ({inf['version_candidata']}) que mejora el error a 30 s en {inf['mejora_reciente']:.2f} °C. Apruébala o descártala en el cajón Sistema."})
+            except Exception as e:  # noqa: BLE001
+                self.mensaje = f"la recalibración falló ({e.__class__.__name__}, {e})"
+            finally:
+                self.buscando = False
+        threading.Thread(target=tarea, daemon=True).start()
+        return True
+
+    def periodica(self):
+        """Hilo del servidor, comprueba cada hora si toca buscar (más de 7 días desde el último informe)."""
+        while True:
+            inf = self.informe()
+            try:
+                desde = time.time() - datetime.fromisoformat(inf["fecha"]).timestamp() if inf else None
+            except (KeyError, ValueError):
+                desde = None
+            if desde is None or desde > self.CADA_S:
+                self.buscar()
+            time.sleep(3600)
+
+    def reiniciar_servicios(self):
+        subprocess.run(["docker", "compose", "--env-file", "config/.env", "restart", "modelo", "usuario"], cwd=RAIZ,
+                       capture_output=True, timeout=180, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+    def aprobar(self):
+        c = sorted((RAIZ / "modelos" / "MOD-001" / "candidatas").glob("v*/params.json"))
+        if not c:
+            return None
+        destino = self.modulo().aprobar(c[-1].parent)
+
+        def validar_y_reiniciar():
+            self.mensaje = f"{destino.name} aprobada, validando y reiniciando los servicios del modelo"
+            subprocess.run([sys.executable, str(RAIZ / "src" / "modelo" / "validar_mod001.py"), "--version", destino.name], cwd=RAIZ,
+                           capture_output=True, timeout=1800, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            self.reiniciar_servicios()
+            self.mensaje = f"{destino.name} en servicio"
+        threading.Thread(target=validar_y_reiniciar, daemon=True).start()
+        return destino.name
+
+    def descartar(self):
+        c = sorted((RAIZ / "modelos" / "MOD-001" / "candidatas").glob("v*/params.json"))
+        if not c:
+            return None
+        self.modulo().descartar(c[-1].parent)
+        self.mensaje = "candidata descartada, se mantiene la versión en servicio"
+        return True
+
+
+recal = Recalibracion()
+
+
+def exigir_admin(d):
+    if d.get("ficha") not in fichas:
+        raise HTTPException(403, "hace falta el rol de administrador")
+
+
+@app.get("/api/modelo/recalibracion")
+def ver_recalibracion():
+    return {**recal.resumen(), "informe": recal.informe()}
+
+
+@app.post("/api/admin/modelo/buscar")
+def buscar_candidata(d: dict):
+    exigir_admin(d)
+    if not recal.buscar():
+        raise HTTPException(409, "ya hay una búsqueda en marcha")
+    return {"ok": True}
+
+
+@app.post("/api/admin/modelo/aprobar")
+def aprobar_candidata(d: dict):
+    exigir_admin(d)
+    v = recal.aprobar()
+    if v is None:
+        raise HTTPException(404, "no hay ninguna versión candidata")
+    return {"ok": True, "version": v}
+
+
+@app.post("/api/admin/modelo/descartar")
+def descartar_candidata(d: dict):
+    exigir_admin(d)
+    if recal.descartar() is None:
+        raise HTTPException(404, "no hay ninguna versión candidata")
+    return {"ok": True}
 
 
 @app.post("/api/sim/config")
@@ -424,6 +564,7 @@ def main():
     app.mount("/", StaticFiles(directory=DIST, html=True), name="web")
     bus.arrancar()
     threading.Thread(target=latido, daemon=True).start()
+    threading.Thread(target=recal.periodica, daemon=True).start()      # recalibración semanal del modelo (02/12)
     if a.navegador:
         threading.Timer(1.5, lambda: webbrowser.open(f"http://127.0.0.1:{a.puerto}")).start()
     uvicorn.run(app, host="127.0.0.1", port=a.puerto, log_level="warning")

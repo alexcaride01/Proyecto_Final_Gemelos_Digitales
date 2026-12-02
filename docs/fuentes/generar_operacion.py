@@ -45,7 +45,7 @@ def construir(paginas=None):
     r.bold, r.font.size, r.font.color.rgb = True, Pt(13), E.rgb(E.NAVY)
     E.T(doc, ["Versión", "Fecha", "Cambios"], [["0.1", "24/11/2026", "Primera versión, con los procedimientos probados el 24/11/2026."],
                                               ["0.2", "01/12/2026", "Revisión con la rúbrica de la asignatura. El calendario de sostenimiento asigna un responsable a cada tarea y distingue las automáticas, la revalidación tiene responsable y criterio de aceptación, se añade el procedimiento de instalación con el perfil sim y su prueba (apartado 3.1) y se añaden un glosario de operación y la bibliografía. La política de actualizaciones exige pasar las pruebas automáticas y separa los entornos.",
-                                              ["0.3", "02/12/2026", "Avisos de Windows (apartado 4)."]]], [2.0, 2.6, 11.8])
+                                              ["0.3", "02/12/2026", "Avisos de Windows (apartado 4) y recalibración automática del modelo con aprobación (apartados 6.4 y 6.5)."]]], [2.0, 2.6, 11.8])
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(8)
     r = p.add_run("Índice")
@@ -149,6 +149,7 @@ def construir(paginas=None):
               "Tras una actualización de Windows o de la BIOS se repite la prueba del actuador y se comprueba que el límite sigue actuando sobre las tres clases de núcleo, porque un cambio del plan de energía podría volver a dejar sin efecto el estado máximo del procesador, como ocurrió hasta el 24/11/2026.",
               "Los cambios en los requisitos se registran en la SRS con su versión y se reflejan en la matriz de verificación, que se regenera con docs/fuentes/generar_verificacion.py."])
     E.H(doc, "6.4 Revalidación del modelo", 2)
+    E.P(doc, "Recalibración automática. Cada 7 días el servidor del cuadro de mando reajusta el modelo con el uso real (src/modelo/recalibrar.py) y solo propone una versión candidata si predice mejor. Llega un aviso de Windows y en el cajón Sistema se ven la comparación y los botones de aprobar y descartar, que exigen el PIN de administrador. Al aprobarla se valida con validar_mod001.py y se reinician los servicios del modelo. Para volver a la versión anterior basta con borrar la carpeta de la nueva en modelos/MOD-001 y reiniciar los servicios. El procedimiento manual que sigue queda para después de una limpieza o un cambio de pasta.")
     E.P(doc, "El modelo MOD-001 se revalida tras cada limpieza de la refrigeración o cambio de pasta térmica, cuando el diagnóstico avisa (más de 30 días, cambio de la maqueta o resistencia térmica desviada) y cuando el error en vivo supera los 3 °C de forma sostenida. El procedimiento es el siguiente.")
     E.B(doc, ["Con el cargador conectado, ensayo por escalones con src/ensayos/ensayo_escalones.py y exportación con exportar_ensayo.py.",
               "Calibración con src/modelo/calibrar.py, que genera una versión nueva en modelos/MOD-001 (por ejemplo v1.2) sin tocar las anteriores.",
@@ -161,6 +162,8 @@ def construir(paginas=None):
         [["Continua", "Vigilancia de latidos, alertas, vuelta a fábrica y registro de incidencias", "Gemelo (diagnóstico, alertas y vigilante)"],
          ["Diaria", "Mirar el estado y las alertas en el cuadro de mando", "Usuario"],
          ["Semanal", "Informe semanal de throttling evitado, tiempo con límite y rendimiento, los lunes a las 8 en data/informes", "Gemelo (alertas)"],
+         ["Semanal", "Buscar una versión mejor del modelo con el uso real de la semana y avisar si la hay", "Gemelo (servidor del cuadro de mando)"],
+         ["Cuando haya candidata", "Aprobar o descartar la versión candidata del modelo en el cajón Sistema", "Administrador"],
          ["Semanal", "Revisar el informe semanal y hacer una copia de seguridad con copia_seguridad.py", "Administrador"],
          ["Mensual", "Revalidar el modelo (apartado 6.4), probar una restauración con restaurar.py en modo prueba y revisar el estado de la refrigeración", "Administrador"],
          ["Tras mantenimiento", "Anotar el cambio en el historial de la maqueta, revalidar el modelo y repetir la prueba del actuador tras limpieza, cambio de pasta, actualización de BIOS o de Windows", "Administrador"],

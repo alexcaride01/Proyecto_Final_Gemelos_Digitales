@@ -141,7 +141,7 @@ def construir(paginas=None):
                                            ["0.3", "25/11/2026", "Mejoras del cuadro de mando. Tag PC1.CPU.cores.temperature (temperatura de cada núcleo cada 2 s), tag GD.PC1.temperature.sin_gemelo (lo que habría sin el gemelo), MSG-12 con el contexto de cada orden del control e IF-06 con la repetición de episodios del historian."],
                                            ["0.4", "26/11/2026", "Tags GD.PC1.diag.mantenimiento (mantenimiento predictivo de la refrigeración) y GD.PC1.temperature.max30 (pico previsto en 30 s, usado por el control), y PC1.GPU.load y PC1.CPU.load como entradas del modelo v1.2."],
                                            ["0.5", "01/12/2026", "Revisión con la rúbrica de la asignatura. Nuevos apartados 3.4, comportamiento ante la desconexión del activo y de cada enlace, y 3.5, suscripción y acceso a los históricos. Fuente de cada figura y tabla y bibliografía. Referencias a la SRS v0.9 y al SDD v0.5.",
-                                           ["0.6", "02/12/2026", "Tag GD.PC1.temperature.max30.limites para la estrategia predictiva del control y estrategia en MSG-07."]]], [2.0, 2.6, 11.8])
+                                           ["0.6", "02/12/2026", "Tag GD.PC1.temperature.max30.limites para la estrategia predictiva del control y estrategia en MSG-07. IF-06 con los avisos de Windows y la recalibración del modelo."]]], [2.0, 2.6, 11.8])
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(8)
     r = p.add_run("Índice")

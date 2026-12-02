@@ -332,6 +332,34 @@ function Sistema({ estado, m }) {
         <p className="mt-1 text-[10px] text-tenue">La temperatura objetivo, el mínimo y la estrategia (por reglas o predictiva) solo se cambian con el rol de administrador. Estrategia actual, {ctl.estrategia === 'predictivo' ? 'predictiva' : 'por reglas'}.</p>
       </div>
       <div>
+        <div className="etiqueta mb-2">Recalibración del modelo</div>
+        {(() => {
+          const r = estado?.recalibracion || {}
+          const c = r.candidata
+          const est = { candidata: 'hay una versión candidata', sin_mejora: 'sin mejora, sigue la versión en servicio', sin_datos_suficientes: 'sin datos suficientes' }
+          return (
+            <div className="space-y-1.5 text-xs text-slate-300">
+              <p>{r.buscando ? 'Buscando una versión mejor con los datos de uso real...' : r.fecha ? `Última búsqueda ${new Date(r.fecha).toLocaleDateString()}, ${est[r.estado] || r.estado}${r.motivo && r.estado !== 'candidata' ? ` (${r.motivo})` : ''}.` : 'Todavía no se ha buscado ninguna versión.'}</p>
+              {r.mensaje && !r.buscando && <p className="text-[11px] text-slate-400">{r.mensaje}</p>}
+              {c && (
+                <div className="rounded-lg border border-cian/30 bg-cian/5 p-2">
+                  <div className="font-mono text-[11px] text-cian">Candidata {c.version}, error a 30 s en transitorios {c.actual} a {c.nueva} °C</div>
+                  <div className="text-[10px] text-slate-400">{Object.entries(c.parametros || {}).map(([k, v]) => `${k} ${v.actual} a ${v.candidata}`).join(' · ')}</div>
+                  {ficha && (
+                    <div className="mt-1.5 flex gap-2">
+                      <button className="boton boton-on" onClick={() => api('admin/modelo/aprobar', { ficha }).then((d) => setMsg(`Aprobada ${d.version}, se valida y se reinician los servicios del modelo`)).catch((e) => setMsg(e.message))}>Aprobar</button>
+                      <button className="boton" onClick={() => api('admin/modelo/descartar', { ficha }).then(() => setMsg('Candidata descartada')).catch((e) => setMsg(e.message))}>Descartar</button>
+                    </div>
+                  )}
+                </div>
+              )}
+              {ficha && !r.buscando && <button className="boton" onClick={() => api('admin/modelo/buscar', { ficha }).then(() => setMsg('Buscando, tarda un par de minutos')).catch((e) => setMsg(e.message))}>Buscar ahora</button>}
+              <p className="text-[10px] text-tenue">Cada semana el gemelo reajusta el modelo con el uso real y solo propone la versión nueva si predice mejor. Nunca la adopta sola, la aprueba o la descarta el administrador.</p>
+            </div>
+          )
+        })()}
+      </div>
+      <div>
         <div className="etiqueta mb-2">Avisos de Windows</div>
         <button className={`boton ${estado?.avisos !== false ? 'boton-on' : ''}`} onClick={() => api('avisos', { activos: estado?.avisos === false })}>
           {estado?.avisos !== false ? 'Activados' : 'Desactivados'}

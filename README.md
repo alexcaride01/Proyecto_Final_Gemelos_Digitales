@@ -8,6 +8,7 @@ El gemelo lee en tiempo real la telemetría del portátil (temperatura, potencia
 - **Resultado central.** Con el mismo perfil de carga de 25 min, 63 s de freno térmico con el perfil de fábrica frente a 0 s con el gemelo, con un 11,5 % menos de trabajo y sin subir las RPM del ventilador. Con una aplicación real (codificación de vídeo con ffmpeg), 39 s de freno frente a 0 s y la misma tarea un 11,7 % más lenta.
 - **Modelo.** MOD-001, circuito RC de tres nodos con presupuesto de turbo y observador de Kalman. Error a 30 s de 2,96 °C en los transitorios, un 57 % menos que la persistencia.
 - **Verificación.** Los 36 requisitos de la especificación se cumplen, con su evidencia en docs/verificacion.
+- **Sostenimiento.** Cada semana el gemelo reajusta el modelo con el uso real y solo propone la versión nueva si predice mejor. El administrador la aprueba o la descarta con su PIN, y avisa por notificaciones de Windows.
 
 ## Historial
 
@@ -60,4 +61,4 @@ El cuadro de mando queda en http://127.0.0.1:8550. Las credenciales se generan e
 .venv\Scripts\python.exe src\verificacion\ejecutar_pruebas.py
 ```
 
-Más de 140 pruebas en unos 5 s, sin hardware, sin bus y sin Docker. Ninguna puede escribir el límite real del procesador.
+150 pruebas en menos de medio minuto, sin hardware, sin bus y sin Docker. Ninguna puede escribir el límite real del procesador.

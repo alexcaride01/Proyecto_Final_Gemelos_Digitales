@@ -19,7 +19,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 CARPETAS = ["src", "docker", "modelos", "docs/maqueta", "tests"]
 FICHEROS = ["docker-compose.yml", "requirements.txt", "pytest.ini", "config/mosquitto/mosquitto.conf"]
-EXCLUIR_PARTES = {"node_modules", "__pycache__", ".vite"}
+EXCLUIR_PARTES = {"node_modules", "__pycache__", ".vite", "candidatas"}
 EXCLUIR_SUFIJOS = {".pyc", ".pyo", ".log"}
 
 INSTRUCCIONES = """Gemelo digital térmico, instalación en otra máquina con el activo virtual (perfil sim)

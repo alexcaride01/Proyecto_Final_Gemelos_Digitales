@@ -634,11 +634,16 @@ def predecir_serie(p: Parametros, df, **opciones):
     import pandas as pd
     pr = Predictor(p, **opciones)
     filas = []
-    limites = df["limite"].values if "limite" in df else [None] * len(df)
-    for T, P, rpm, L in zip(df["T"].values, df["P"].values, df["rpm"].values, limites):
+    n = len(df)
+    limites = df["limite"].values if "limite" in df else [None] * n
+    # carga de la gráfica integrada y de la CPU, entradas de la v1.2 que el servicio en vivo sí le pasa (02/12)
+    gpus = df["gpu"].values if "gpu" in df else [None] * n
+    cargas = df["carga"].values if "carga" in df else [None] * n
+    for T, P, rpm, L, g, c in zip(df["T"].values, df["P"].values, df["rpm"].values, limites, gpus, cargas):
         if L is not None and np.isfinite(L):
             pr.orden(float(L))
-        pr.actualizar(float(T), float(P), float(rpm))
+        pr.actualizar(float(T), float(P), float(rpm), gpu=None if g is None or not np.isfinite(g) else float(g),
+                      carga=None if c is None or not np.isfinite(c) else float(c))
         r = pr.prever()
         filas.append((r.T30, r.T60, r.t_objetivo, r.throttling_previsto, pr.obs.Tj, r.Th, r.Ta_ef, r.estado_politica))
     return pd.DataFrame(filas, columns=["T30", "T60", "t_obj", "throttling", "Tj_est", "Th_est", "Ta_ef", "estado"])

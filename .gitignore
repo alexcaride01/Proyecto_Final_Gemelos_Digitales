@@ -42,3 +42,6 @@ node_modules/
 
 # Paquetes de instalación generados con src/infra/empaquetar.py
 data/paquetes/
+
+# Versiones candidatas del modelo y último informe de la recalibración automática (no se suben hasta aprobarlas)
+modelos/MOD-001/candidatas/

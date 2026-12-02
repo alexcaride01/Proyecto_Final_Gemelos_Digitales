@@ -285,6 +285,17 @@
     "REQ-0030",
     "REQ-0031"
    ]
+  },
+  {
+   "id": "D-26",
+   "tema": "Recalibración automática con aprobación",
+   "decision": "Cada 7 días, el servidor del cuadro de mando (proceso nativo con acceso de escritura a modelos) ejecuta src/modelo/recalibrar.py. Toma del historian los tramos de uso real con carga, reajusta Ta, Rsh y Rha dentro de cotas estrechas sobre la versión en servicio y valida la candidata con el tercio más reciente y con el ensayo V2. Solo la propone (modelos/MOD-001/candidatas) si mejora el error a 30 s en transitorios al menos 0,1 °C, cumple REQ-0021 y no empeora más de 0,2 °C la referencia. El administrador la aprueba o la descarta con su PIN, y al aprobarla se valida con validar_mod001.py y se reinician los servicios del modelo.",
+   "alternativas": "Adoptar la versión nueva de forma automática, recalibrar todos los parámetros o hacerlo en un contenedor, que monta los modelos de solo lectura",
+   "justificacion": "Acerca el gemelo al aprendizaje continuo del nivel 5 sin perder el control humano sobre lo que decide el actuador. La primera ejecución con la semana del 25/11 al 02/12 no propuso nada, la candidata ajustaba mejor la simulación libre pero predecía peor, lo que confirma que las salvaguardas hacen falta.",
+   "requisitos": [
+    "REQ-0021",
+    "REQ-0085"
+   ]
   }
  ],
  "unidades": [

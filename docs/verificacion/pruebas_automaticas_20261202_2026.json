@@ -1,16 +1,16 @@
 {
- "fecha_utc": "2026-12-02T18:14:51+00:00",
- "informe_junit": "pruebas_automaticas_20261202_1914.xml",
- "total": 143,
+ "fecha_utc": "2026-12-02T19:26:51+00:00",
+ "informe_junit": "pruebas_automaticas_20261202_2026.xml",
+ "total": 150,
  "fallos": 0,
- "segundos": 6.21,
+ "segundos": 22.61,
  "fallidas": [],
  "modulos": {
   "test_avisos": {
    "pruebas": 7,
    "fallos": 0,
    "omitidas": 0,
-   "segundos": 0.04,
+   "segundos": 0.02,
    "descripcion": "Avisos de Windows, qué avisa, una vez por episodio y sin saturar"
   },
   "test_comparaciones": {
@@ -24,14 +24,14 @@
    "pruebas": 24,
    "fallos": 0,
    "omitidas": 0,
-   "segundos": 0.04,
+   "segundos": 0.02,
    "descripcion": "Lista blanca de escritura y calidad del dato V, Q y K"
   },
   "test_control": {
    "pruebas": 22,
    "fallos": 0,
    "omitidas": 0,
-   "segundos": 0.26,
+   "segundos": 0.25,
    "descripcion": "Regla de control, umbrales, intervalo, mínimo, modos y vuelta a fábrica"
   },
   "test_documentos": {
@@ -45,7 +45,7 @@
    "pruebas": 3,
    "fallos": 0,
    "omitidas": 0,
-   "segundos": 2.22,
+   "segundos": 1.9,
    "descripcion": "Paquete de instalación sin secretos y con manifiesto correcto"
   },
   "test_rc": {
@@ -55,6 +55,13 @@
    "segundos": 0.09,
    "descripcion": "Modelo MOD-001, circuito, turbo, escalones, predictor y fantasma"
   },
+  "test_recalibracion": {
+   "pruebas": 5,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 17.38,
+   "descripcion": "Recalibración automática, propone solo si mejora y nunca adopta sola"
+  },
   "test_seguridad": {
    "pruebas": 3,
    "fallos": 0,
@@ -63,24 +70,24 @@
    "descripcion": "Bloqueo de la escritura del límite real durante las pruebas"
   },
   "test_servidor": {
-   "pruebas": 18,
+   "pruebas": 20,
    "fallos": 0,
    "omitidas": 0,
-   "segundos": 0.33,
+   "segundos": 0.21,
    "descripcion": "API del cuadro de mando, roles, PIN y validación de entradas"
   },
   "test_tendencia": {
    "pruebas": 7,
    "fallos": 0,
    "omitidas": 0,
-   "segundos": 0.01,
+   "segundos": 0.0,
    "descripcion": "Mantenimiento predictivo de la refrigeración (MOD-002)"
   },
   "test_vigilante": {
    "pruebas": 10,
    "fallos": 0,
    "omitidas": 0,
-   "segundos": 0.02,
+   "segundos": 0.01,
    "descripcion": "Detección de fallos y restitución del 100 %"
   }
  },

@@ -1,0 +1,55 @@
+{
+ "fecha": "2026-12-02T19:21:25+00:00",
+ "version_actual": "v1.2",
+ "dias": 7,
+ "desde": "2026-11-25T19:21:25+00:00",
+ "hasta": "2026-12-02T19:21:25+00:00",
+ "tramos": 15,
+ "ajuste": {
+  "rmse_libre_antes": 1.2931004486377984,
+  "rmse_libre_despues": 1.1889542149271655,
+  "segundos_ajuste": 24263
+ },
+ "parametros": {
+  "Ta": {
+   "actual": 36.7717,
+   "candidata": 37.3302
+  },
+  "Rsh": {
+   "actual": 0.6652,
+   "candidata": 0.4656
+  },
+  "Rha": {
+   "actual": 0.3438,
+   "candidata": 0.3653
+  }
+ },
+ "validacion_reciente": {
+  "actual": {
+   "n_transitorios": 1822,
+   "mae_transitorios": 3.931333406459621,
+   "mae_persistencia_transitorios": 5.001444921759317
+  },
+  "candidata": {
+   "n_transitorios": 1822,
+   "mae_transitorios": 3.957439211686012,
+   "mae_persistencia_transitorios": 5.001444921759317
+  }
+ },
+ "referencia": {
+  "actual": {
+   "n_transitorios": 370,
+   "mae_transitorios": 2.928445544330799,
+   "mae_persistencia_transitorios": 7.359459459459459
+  },
+  "candidata": {
+   "n_transitorios": 370,
+   "mae_transitorios": 3.7353271752201906,
+   "mae_persistencia_transitorios": 7.359459459459459
+  }
+ },
+ "mejora_reciente": -0.026,
+ "cambio_referencia": 0.807,
+ "estado": "sin_mejora",
+ "motivo": "mejora de -0.03 °C, menos de 0.1, no cumpliría REQ-0021, empeora 0.81 °C el conjunto de referencia"
+}

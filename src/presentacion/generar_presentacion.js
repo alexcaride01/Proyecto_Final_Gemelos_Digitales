@@ -260,7 +260,7 @@ cifra(s, 7.1, 1.35, 2.4, '13 s', 'parada con el 100 %', K.cian, 28, 'Parada')
 cifra(s, 4.5, 2.6, 2.4, `${n(REST.puntos_restaurados / 1e6, 2)} M`, 'puntos de la copia restaurados', K.verde, 28, 'Copia')
 cifra(s, 7.1, 2.6, 2.4, `${n(SERV.escenarios.mantener.s_respuesta, 1)} s`, 'por escenario de 10 min', K.violeta, 28, 'Escenarios')
 T(s, 'SOSTENIMIENTO', { x: 4.5, y: 3.95, w: 5, h: 0.22, fontFace: MONO, fontSize: 9, color: K.verde, charSpacing: 3, objectName: 'Sostenimiento título' })
-T(s, 'Revalidación mensual del modelo y mantenimiento predictivo de la refrigeración', { x: 4.5, y: 4.2, w: 5, h: 0.6, fontSize: 12, objectName: 'Sostenimiento' })
+T(s, 'Recalibración semanal del modelo con aprobación y mantenimiento predictivo de la refrigeración', { x: 4.5, y: 4.2, w: 5, h: 0.6, fontSize: 12, objectName: 'Sostenimiento' })
 s.addNotes(`La matriz de verificación se genera desde un JSON y vuelve a leer el veredicto de cada prueba, de modo que no puede quedar desfasada. Cumplen ${cuenta.Cumple} requisitos y ${cuenta['Cumple en parte']} en parte. La operación está automatizada, con arranque, parada ordenada, copia de seguridad y restauración probada en un contenedor aparte, y hay un plan de sostenimiento con la revalidación del modelo. El código tiene además 125 pruebas automáticas que pasan en unos 5 s sin tocar el hardware, y el gemelo se instala desde cero con un paquete de menos de 1 MB.`)
 
 // ---------------------------------------------------------------- 12 demo
@@ -316,13 +316,13 @@ concl.forEach(([t, d, col], i) => {
   T(s, d, { x: 0.55, y: y + 0.36, w: 5.6, h: 0.45, fontSize: 13, objectName: `Conclusión ${i + 1} texto` })
 })
 T(s, 'SIGUIENTES PASOS', { x: 6.6, y: 1.4, w: 2.9, h: 0.25, fontFace: MONO, fontSize: 10, color: K.tenue, charSpacing: 3, objectName: 'Siguientes título' })
-;['Más semanas de uso diario', 'Tendencia de la refrigeración', 'Revalidación mensual'].forEach((t, i) => {
+;['Más semanas de uso diario', 'Tendencia de la refrigeración', 'Aprobar recalibraciones'].forEach((t, i) => {
   punto(s, 6.62, 1.86 + i * 0.4, K.cian, `Siguiente punto ${i}`)
   T(s, t, { x: 6.85, y: 1.76 + i * 0.4, w: 2.65, h: 0.32, fontSize: 12, objectName: `Siguiente ${i}` })
 })
 T(s, 'GRACIAS', { x: 6.6, y: 3.55, w: 2.9, h: 0.7, fontFace: MONO, fontSize: 36, bold: true, color: C.background1, align: 'center', charSpacing: 6, glow: brillo(K.cian, 14), objectName: 'Gracias' })
 visor(s, 6.55, 3.4, 3.0, 1.0, K.cian, 0.22, 'Visor final')
-s.addNotes('Tres ideas para cerrar. Predecir funciona, actuar funciona y hay que medir antes de creer, porque los hallazgos que más cambiaron el diseño, el turbo, las clases de núcleo y una lectura del límite que llegaba tarde y borraba la memoria del modelo, solo salieron al probar sobre el equipo real. Los siguientes pasos son acumular semanas de uso diario, dejar que el mantenimiento predictivo saque la tendencia de la refrigeración y revalidar el modelo cada mes.')
+s.addNotes('Tres ideas para cerrar. Predecir funciona, actuar funciona y hay que medir antes de creer, porque los hallazgos que más cambiaron el diseño, el turbo, las clases de núcleo y una lectura del límite que llegaba tarde y borraba la memoria del modelo, solo salieron al probar sobre el equipo real. Los siguientes pasos son acumular semanas de uso diario, dejar que el mantenimiento predictivo saque la tendencia de la refrigeración y aprobar las versiones del modelo que el propio gemelo proponga cada semana con el uso real.')
 
 // ---------------------------------------------------------------- escritura
 const OUT = path.join(RAIZ, 'docs', 'Presentacion_Gemelo_Termico_Caride_Alex.pptx')

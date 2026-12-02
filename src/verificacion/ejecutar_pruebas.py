@@ -26,6 +26,7 @@ DESCRIPCION = {
     "test_seguridad": "Bloqueo de la escritura del límite real durante las pruebas",
     "test_avisos": "Avisos de Windows, qué avisa, una vez por episodio y sin saturar",
     "test_comparaciones": "Tiempo de cada tarea en el A/B con carga real",
+    "test_recalibracion": "Recalibración automática, propone solo si mejora y nunca adopta sola",
 }
 
 
