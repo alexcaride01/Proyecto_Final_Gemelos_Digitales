@@ -1,0 +1,20 @@
+{
+ "desde": "2026-11-30T08:00:03+00:00",
+ "hasta": "2026-12-07T08:00:03+00:00",
+ "throttling": {
+  "segundos_a_94": 54,
+  "minutos_con_freno": 9
+ },
+ "episodios_del_gemelo": {
+  "evitados": 17,
+  "no_evitados": 3
+ },
+ "limite_activo_h": 0.41,
+ "carga_alta_h": 0.52,
+ "rendimiento": {
+  "frecuencia_relativa_limitado": 0.964,
+  "fraccion_carga_limitada": 0.75,
+  "rendimiento_relativo_estimado": 0.973
+ },
+ "nota": "El límite se lee cada 5 s, de ahí el factor 5. Un episodio del gemelo cuenta como evitado si en los 60 s siguientes a la bajada desde el 100 % el paquete no llega a 94 °C. El rendimiento relativo compara la frecuencia media de los minutos con carga del 80 % o más con y sin límite."
+}
