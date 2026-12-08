@@ -65,6 +65,14 @@ El desarrollo se fue apuntando a lo largo del proyecto, día a día. Este reposi
 - A/B con carga real, una codificación de vídeo con ffmpeg. 39 s de freno de fábrica frente a 0 s con el gemelo y un 11,7 % más de tiempo, un 4 % en la codificación larga y un 27 % en las ráfagas cortas.
 - Recalibración automática semanal del modelo con el uso real. Solo propone una versión si predice mejor y nunca la adopta sola, la aprueba el administrador con su PIN. La primera ejecución no propuso nada.
 
+### 07/12/2026, Exposición
+
+- Versión de 7 minutos de la presentación con la demostración incluida (docs/Presentacion_Gemelo_Termico_Caride_Alex_7min.pptx). El mismo generador hace la completa y la corta.
+
+### 08/12/2026, Revisión antes de la entrega
+
+- Las tablas de control de versiones del SDD, la ICD, el modelo y la operación no mostraban su última versión (una fila anidada en la anterior), y las portadas del CONOPS y la SRS tenían una versión o una fecha antiguas. Corregido y cubierto por una prueba automática nueva que compara la portada con el control de versiones.
+
 ## Versiones de los documentos
 
 Cada documento se genera con su script de docs/fuentes y lleva su propia tabla de control de versiones, de la que sale esta lista.
@@ -106,6 +114,7 @@ Cada documento se genera con su script de docs/fuentes y lleva su propia tabla d
 | 0.3 | 25/11/2026 | Decisión D-20 sobre las mejoras del cuadro de mando (temperatura sin el gemelo calculada por el modelo, temperatura por núcleo en una sola señal, contexto de cada orden del control y repetición de episodios del historian). |
 | 0.4 | 26/11/2026 | Decisiones D-21 (tabla de escalones del límite con el primer escalón al 99 %) D-22 (mantenimiento predictivo de la refrigeración en el diagnóstico) y D-23 (realimentación del límite caducada). El modelo pasa a la v1.2 con la potencia de la gráfica integrada. Referencias a la SRS v0.8. |
 | 0.5 | 01/12/2026 | Revisión con la rúbrica de la asignatura. Nuevo apartado 3.2 con los principios de la guía aplicados (orientación a servicios, un único conector por sistema externo, lago de datos antes del procesamiento, mínimo privilegio, calidad del dato y separación de entornos). Fuente de cada figura y tabla, remisión al glosario común y bibliografía. Se quita la tabla histórica de cambios a la SRS v0.3 y se actualizan los riesgos. Referencias al CONOPS v0.8 y a la SRS v0.9. |
+| 0.6 | 02/12/2026 | Decisiones D-24, avisos de Windows desde el servidor del cuadro de mando, D-25, estrategia predictiva del control elegible, y D-26, recalibración automática del modelo con aprobación del administrador. |
 
 ### Especificación de interfaces (ICD)
 
@@ -116,6 +125,7 @@ Cada documento se genera con su script de docs/fuentes y lleva su propia tabla d
 | 0.3 | 25/11/2026 | Mejoras del cuadro de mando. Tag PC1.CPU.cores.temperature (temperatura de cada núcleo cada 2 s), tag GD.PC1.temperature.sin_gemelo (lo que habría sin el gemelo), MSG-12 con el contexto de cada orden del control e IF-06 con la repetición de episodios del historian. |
 | 0.4 | 26/11/2026 | Tags GD.PC1.diag.mantenimiento (mantenimiento predictivo de la refrigeración) y GD.PC1.temperature.max30 (pico previsto en 30 s, usado por el control), y PC1.GPU.load y PC1.CPU.load como entradas del modelo v1.2. |
 | 0.5 | 01/12/2026 | Revisión con la rúbrica de la asignatura. Nuevos apartados 3.4, comportamiento ante la desconexión del activo y de cada enlace, y 3.5, suscripción y acceso a los históricos. Fuente de cada figura y tabla y bibliografía. Referencias a la SRS v0.9 y al SDD v0.5. |
+| 0.6 | 02/12/2026 | Tag GD.PC1.temperature.max30.limites para la estrategia predictiva del control y estrategia en MSG-07. IF-06 con los avisos de Windows y la recalibración del modelo. |
 
 ### Modelo térmico MOD-001
 
@@ -126,6 +136,7 @@ Cada documento se genera con su script de docs/fuentes y lleva su propia tabla d
 | 0.3 | 25/11/2026 | Estimación de la temperatura sin el gemelo (fantasma, apartado 6.5), que el servicio del modelo publica para el cuadro de mando, validada con el experimento A/B. |
 | 0.4 | 26/11/2026 | Versión v1.2 del modelo con la potencia de la gráfica integrada y la memoria del pico de potencia al limitar (apartado 6.6), validada con las pruebas de bucle cerrado bc4, bc5 y bc6. |
 | 0.5 | 01/12/2026 | Revisión con la rúbrica de la asignatura. Nuevo apartado 8 con la jerarquía de modelos, la ficha del modelo de diagnóstico de la refrigeración (MOD-002) ligado a sus modos de fallo y el encapsulado para su reutilización. Fuente de cada figura y tabla y bibliografía. Referencias a la SRS v0.9, al SDD v0.5 y a la ICD v0.5. |
+| 0.6 | 02/12/2026 | El servicio publica también el pico previsto con cada límite de la tabla, para la estrategia predictiva del control, y recalibración automática semanal con aprobación (apartado 8). |
 
 ### Operación, despliegue y sostenimiento
 
@@ -133,6 +144,7 @@ Cada documento se genera con su script de docs/fuentes y lleva su propia tabla d
 |---|---|---|
 | 0.1 | 24/11/2026 | Primera versión, con los procedimientos probados el 24/11/2026. |
 | 0.2 | 01/12/2026 | Revisión con la rúbrica de la asignatura. El calendario de sostenimiento asigna un responsable a cada tarea y distingue las automáticas, la revalidación tiene responsable y criterio de aceptación, se añade el procedimiento de instalación con el perfil sim y su prueba (apartado 3.1) y se añaden un glosario de operación y la bibliografía. La política de actualizaciones exige pasar las pruebas automáticas y separa los entornos. |
+| 0.3 | 02/12/2026 | Avisos de Windows (apartado 4) y recalibración automática del modelo con aprobación (apartados 6.4 y 6.5). |
 
 ### Verificación y pruebas
 

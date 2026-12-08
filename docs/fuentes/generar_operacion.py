@@ -44,8 +44,8 @@ def construir(paginas=None):
     r = p.add_run("Control de versiones")
     r.bold, r.font.size, r.font.color.rgb = True, Pt(13), E.rgb(E.NAVY)
     E.T(doc, ["Versión", "Fecha", "Cambios"], [["0.1", "24/11/2026", "Primera versión, con los procedimientos probados el 24/11/2026."],
-                                              ["0.2", "01/12/2026", "Revisión con la rúbrica de la asignatura. El calendario de sostenimiento asigna un responsable a cada tarea y distingue las automáticas, la revalidación tiene responsable y criterio de aceptación, se añade el procedimiento de instalación con el perfil sim y su prueba (apartado 3.1) y se añaden un glosario de operación y la bibliografía. La política de actualizaciones exige pasar las pruebas automáticas y separa los entornos.",
-                                              ["0.3", "02/12/2026", "Avisos de Windows (apartado 4) y recalibración automática del modelo con aprobación (apartados 6.4 y 6.5)."]]], [2.0, 2.6, 11.8])
+                                              ["0.2", "01/12/2026", "Revisión con la rúbrica de la asignatura. El calendario de sostenimiento asigna un responsable a cada tarea y distingue las automáticas, la revalidación tiene responsable y criterio de aceptación, se añade el procedimiento de instalación con el perfil sim y su prueba (apartado 3.1) y se añaden un glosario de operación y la bibliografía. La política de actualizaciones exige pasar las pruebas automáticas y separa los entornos."],
+                                              ["0.3", "02/12/2026", "Avisos de Windows (apartado 4) y recalibración automática del modelo con aprobación (apartados 6.4 y 6.5)."]], [2.0, 2.6, 11.8])
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(8)
     r = p.add_run("Índice")

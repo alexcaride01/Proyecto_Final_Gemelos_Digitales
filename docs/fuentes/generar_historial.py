@@ -53,6 +53,10 @@ CRONOLOGIA = [
         "Estrategia predictiva del control, que elige con el modelo el límite más alto seguro. Comparada con las reglas en el perfil del A/B, no mejora, porque en este equipo lo único que cuenta es quitar el turbo. Se conserva como opción y el control sigue por reglas.",
         "A/B con carga real, una codificación de vídeo con ffmpeg. 39 s de freno de fábrica frente a 0 s con el gemelo y un 11,7 % más de tiempo, un 4 % en la codificación larga y un 27 % en las ráfagas cortas.",
         "Recalibración automática semanal del modelo con el uso real. Solo propone una versión si predice mejor y nunca la adopta sola, la aprueba el administrador con su PIN. La primera ejecución no propuso nada."]),
+    ("07/12/2026", "Exposición", [
+        "Versión de 7 minutos de la presentación con la demostración incluida (docs/Presentacion_Gemelo_Termico_Caride_Alex_7min.pptx). El mismo generador hace la completa y la corta."]),
+    ("08/12/2026", "Revisión antes de la entrega", [
+        "Las tablas de control de versiones del SDD, la ICD, el modelo y la operación no mostraban su última versión (una fila anidada en la anterior), y las portadas del CONOPS y la SRS tenían una versión o una fecha antiguas. Corregido y cubierto por una prueba automática nueva que compara la portada con el control de versiones."]),
 ]
 
 DOCUMENTOS = [("CONOPS", "Concepto de operación"), ("Requisitos", "Especificación de requisitos (SRS)"),

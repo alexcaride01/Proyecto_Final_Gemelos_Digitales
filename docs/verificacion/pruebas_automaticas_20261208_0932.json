@@ -1,0 +1,97 @@
+{
+ "fecha_utc": "2026-12-08T08:33:00+00:00",
+ "informe_junit": "pruebas_automaticas_20261208_0932.xml",
+ "total": 158,
+ "fallos": 0,
+ "segundos": 29.4,
+ "fallidas": [],
+ "modulos": {
+  "test_avisos": {
+   "pruebas": 7,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 0.03,
+   "descripcion": "Avisos de Windows, qué avisa, una vez por episodio y sin saturar"
+  },
+  "test_comparaciones": {
+   "pruebas": 1,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 0.0,
+   "descripcion": "Tiempo de cada tarea en el A/B con carga real"
+  },
+  "test_conector": {
+   "pruebas": 24,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 0.03,
+   "descripcion": "Lista blanca de escritura y calidad del dato V, Q y K"
+  },
+  "test_control": {
+   "pruebas": 22,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 0.39,
+   "descripcion": "Regla de control, umbrales, intervalo, mínimo, modos y vuelta a fábrica"
+  },
+  "test_documentos": {
+   "pruebas": 30,
+   "fallos": 0,
+   "omitidas": 1,
+   "segundos": 1.78,
+   "descripcion": "Trazabilidad, matriz de verificación y normas de redacción"
+  },
+  "test_paquete": {
+   "pruebas": 3,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 2.46,
+   "descripcion": "Paquete de instalación sin secretos y con manifiesto correcto"
+  },
+  "test_rc": {
+   "pruebas": 26,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 0.11,
+   "descripcion": "Modelo MOD-001, circuito, turbo, escalones, predictor y fantasma"
+  },
+  "test_recalibracion": {
+   "pruebas": 5,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 21.72,
+   "descripcion": "Recalibración automática, propone solo si mejora y nunca adopta sola"
+  },
+  "test_seguridad": {
+   "pruebas": 3,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 0.0,
+   "descripcion": "Bloqueo de la escritura del límite real durante las pruebas"
+  },
+  "test_servidor": {
+   "pruebas": 20,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 0.51,
+   "descripcion": "API del cuadro de mando, roles, PIN y validación de entradas"
+  },
+  "test_tendencia": {
+   "pruebas": 7,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 0.01,
+   "descripcion": "Mantenimiento predictivo de la refrigeración (MOD-002)"
+  },
+  "test_vigilante": {
+   "pruebas": 10,
+   "fallos": 0,
+   "omitidas": 0,
+   "segundos": 0.01,
+   "descripcion": "Detección de fallos y restitución del 100 %"
+  }
+ },
+ "veredicto": {
+  "todas_pasan": true
+ }
+}

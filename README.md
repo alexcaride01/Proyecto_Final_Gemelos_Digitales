@@ -33,7 +33,7 @@ El desarrollo se fue apuntando a lo largo del proyecto, desde la Fase 0 del 11/1
 
 ## Documentos
 
-En docs, generados con los scripts de docs/fuentes. Concepto de operación (CONOPS), especificación de requisitos (SRS), documento de diseño (SDD), especificación de interfaces (ICD), maqueta digital (con docs/maqueta/maqueta_PC1.json y el modelo 3D maqueta_PC1.glb), modelo MOD-001, operación y sostenimiento, verificación y la presentación.
+En docs, generados con los scripts de docs/fuentes. Concepto de operación (CONOPS), especificación de requisitos (SRS), documento de diseño (SDD), especificación de interfaces (ICD), maqueta digital (con docs/maqueta/maqueta_PC1.json y el modelo 3D maqueta_PC1.glb), modelo MOD-001, operación y sostenimiento, verificación y la presentación, completa y en su versión de 7 minutos con la demostración.
 
 ## Puesta en marcha
 
@@ -61,4 +61,4 @@ El cuadro de mando queda en http://127.0.0.1:8550. Las credenciales se generan e
 .venv\Scripts\python.exe src\verificacion\ejecutar_pruebas.py
 ```
 
-150 pruebas en menos de medio minuto, sin hardware, sin bus y sin Docker. Ninguna puede escribir el límite real del procesador.
+158 pruebas en unos 30 s, sin hardware, sin bus y sin Docker. Ninguna puede escribir el límite real del procesador.

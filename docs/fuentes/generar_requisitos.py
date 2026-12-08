@@ -271,7 +271,7 @@ def construir(paginas=None):
     E.cabecera_y_pie(sec, f"SRS  ·  Gemelo digital térmico  ·  v{VERSION}")
     E.portada(doc, barra, titulo="Especificación de requisitos", sigla="SRS",
               lema=f"{len(REQS)} requisitos identificados, priorizados, verificables y trazados al CONOPS v0.8",
-              version=f"{VERSION}, 26 de noviembre de 2026", paso="2 de 9, especificación de requisitos")
+              version=f"{VERSION}, 2 de diciembre de 2026", paso="2 de 9, especificación de requisitos")
 
     p = doc.add_paragraph()
     r = p.add_run("Control de versiones")

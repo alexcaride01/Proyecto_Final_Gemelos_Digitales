@@ -76,3 +76,29 @@ def test_cada_figura_y_tabla_lleva_fuente(ruta):
     leyendas = [p.text for p in docx.Document(ruta).paragraphs if re.match(r"^(Figura|Tabla) [A-Z]?\.?\d", p.text.strip())]
     assert leyendas, "el documento no tiene leyendas"
     assert [x[:60] for x in leyendas if "Fuente" not in x] == []
+
+
+MESES = {"noviembre": 11, "diciembre": 12}
+
+
+@pytest.mark.parametrize("ruta", DOCS, ids=[d.stem for d in DOCS])
+def test_portada_y_control_de_versiones_coinciden(ruta):
+    """La portada lleva la última fila del control de versiones, con su fecha, y las versiones van en orden.
+
+    Encontró el 08/12/2026 filas de versión anidadas en la anterior por un corchete sin cerrar (no salían en el
+    documento ni en HISTORIAL.md) y portadas con una versión o una fecha antiguas.
+    """
+    import docx
+    d = docx.Document(ruta)
+    tablas = [t for t in d.tables if t.rows[0].cells[0].text == "Versión"]
+    if not tablas:
+        pytest.skip("documento sin tabla de control de versiones")
+    filas = [(r.cells[0].text.strip(), r.cells[1].text.strip()) for r in tablas[0].rows[1:]]
+    numeros = [tuple(int(x) for x in v.split(".")) for v, _ in filas]
+    assert numeros == sorted(numeros) and len(set(numeros)) == len(numeros), filas
+    ultima, fecha = filas[-1]
+    portada = [c.text for t in d.tables[:3] for r in t.rows for c in r.cells] + [p.text for p in d.paragraphs[:25]]
+    m = next((re.search(r"(\d+\.\d+), (\d+) de (\w+) de (\d{4})", x) for x in portada if re.search(r"\d+\.\d+, \d+ de \w+ de \d{4}", x)), None)
+    assert m, "la portada no muestra la versión"
+    assert m.group(1) == ultima
+    assert f"{int(m.group(2)):02d}/{MESES[m.group(3)]:02d}/{m.group(4)}" == fecha

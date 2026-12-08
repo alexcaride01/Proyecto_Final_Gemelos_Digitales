@@ -585,7 +585,7 @@ def barra_termica(ruta):
 
 def portada(doc, barra, titulo="Concepto de operación", sigla="CONOPS",
             lema="Predice la temperatura a 30 y 60 segundos y limita el procesador antes del throttling",
-            version="0.7, 26 de noviembre de 2026", paso="1 de 9, propósito y casos de uso"):
+            version="0.8, 1 de diciembre de 2026", paso="1 de 9, propósito y casos de uso"):
     for _ in range(2):
         doc.add_paragraph()
     t = tabla_base(doc, 1, [16.4], bordes=False)
