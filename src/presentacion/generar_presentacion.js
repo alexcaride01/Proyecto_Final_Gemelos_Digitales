@@ -1,7 +1,7 @@
-// Genera la presentación de 15 minutos del gemelo digital térmico (docs/Presentacion_Gemelo_Termico_Caride_Alex.pptx)
+// Genera la presentación de la exposición del gemelo digital térmico (docs/Presentacion_Gemelo_Termico_Caride_Alex.pptx)
 // con la estética del cuadro de mando: fondo de rejilla, etiquetas monoespaciadas, cifras en neón y esquinas de visor.
 // Las cifras se leen de los resultados guardados en docs/ y modelos/, y las figuras salen de figuras_presentacion.py.
-// Uso. tools\node\node.exe src\presentacion\generar_presentacion.js (con NODE_PATH en src\presentacion\node_modules)
+// Uso. tools\node\node.exe src\presentacion\generar_presentacion.js [--completa] (con NODE_PATH en src\presentacion\node_modules)
 const fs = require('fs')
 const path = require('path')
 const pptxgen = require('pptxgenjs')
@@ -77,10 +77,11 @@ const imagen = (s, f, x, y, w, h, nombre, color) => {
   s.addImage({ path: FIG(f), x, y, w, h, altText: nombre, objectName: nombre })
   if (color) visor(s, x - 0.08, y - 0.08, w + 0.16, h + 0.16, color, 0.26, nombre)
 }
-// Dos versiones. La completa (unos 15 min con la demo) y, con --corta, la de 7 min en total con la demo incluida
-// (docs/Presentacion_Gemelo_Termico_Caride_Alex_7min.pptx). Cada diapositiva es una función y cada versión elige cuáles
-// y en qué orden. Las secciones y la numeración de las etiquetas se ponen solas.
-const CORTA = process.argv.includes('--corta')
+// Dos versiones. Por defecto la de la exposición, 7 diapositivas y 7 min en total con la demo incluida
+// (docs/Presentacion_Gemelo_Termico_Caride_Alex.pptx), y con --completa la de 14 diapositivas, unos 15 min con la demo
+// (docs/Presentacion_Gemelo_Termico_Caride_Alex_completa.pptx). Cada diapositiva es una función y cada versión elige
+// cuáles y en qué orden. Las secciones y la numeración de las etiquetas se ponen solas.
+const CORTA = !process.argv.includes('--completa')
 let SECCION = null
 let NUM = 0
 const diapositiva = (master) => pres.addSlide({ masterName: master, sectionTitle: SECCION })
@@ -412,7 +413,7 @@ for (const [seccion, ids] of ORDEN) {
 }
 
 // ---------------------------------------------------------------- escritura
-const OUT = path.join(RAIZ, 'docs', CORTA ? 'Presentacion_Gemelo_Termico_Caride_Alex_7min.pptx' : 'Presentacion_Gemelo_Termico_Caride_Alex.pptx')
+const OUT = path.join(RAIZ, 'docs', CORTA ? 'Presentacion_Gemelo_Termico_Caride_Alex.pptx' : 'Presentacion_Gemelo_Termico_Caride_Alex_completa.pptx')
 const SKILL = process.env.PPTX_SKILL
 pres.writeFile({ fileName: OUT }).then(async () => {
   if (SKILL) {

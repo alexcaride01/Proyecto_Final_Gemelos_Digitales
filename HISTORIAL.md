@@ -67,7 +67,7 @@ El desarrollo se fue apuntando a lo largo del proyecto, día a día. Este reposi
 
 ### 07/12/2026, Exposición
 
-- Versión de 7 minutos de la presentación con la demostración incluida (docs/Presentacion_Gemelo_Termico_Caride_Alex_7min.pptx). El mismo generador hace la completa y la corta.
+- Presentación reducida a 7 diapositivas para una exposición de 7 minutos con la demostración incluida (docs/Presentacion_Gemelo_Termico_Caride_Alex.pptx). El generador conserva la versión completa de 14 diapositivas con la opción --completa.
 
 ### 08/12/2026, Revisión antes de la entrega
 

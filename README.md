@@ -33,7 +33,7 @@ El desarrollo se fue apuntando a lo largo del proyecto, desde la Fase 0 del 11/1
 
 ## Documentos
 
-En docs, generados con los scripts de docs/fuentes. Concepto de operación (CONOPS), especificación de requisitos (SRS), documento de diseño (SDD), especificación de interfaces (ICD), maqueta digital (con docs/maqueta/maqueta_PC1.json y el modelo 3D maqueta_PC1.glb), modelo MOD-001, operación y sostenimiento, verificación y la presentación, completa y en su versión de 7 minutos con la demostración.
+En docs, generados con los scripts de docs/fuentes. Concepto de operación (CONOPS), especificación de requisitos (SRS), documento de diseño (SDD), especificación de interfaces (ICD), maqueta digital (con docs/maqueta/maqueta_PC1.json y el modelo 3D maqueta_PC1.glb), modelo MOD-001, operación y sostenimiento, verificación y la presentación de la exposición (7 diapositivas, 7 minutos con la demostración incluida).
 
 ## Puesta en marcha
 
