@@ -27,6 +27,7 @@ Uso. .venv\\Scripts\\python.exe src\\dashboard\\servidor.py [--puerto 8550] [--n
 import argparse
 import asyncio
 import collections
+import ctypes
 import json
 import secrets
 import sqlite3
@@ -562,6 +563,12 @@ def main():
     if otro is False:
         sys.exit(f"El puerto {a.puerto} lo ocupa otro programa, se puede usar otro con --puerto")
     app.mount("/", StaticFiles(directory=DIST, html=True), name="web")
+    # prioridad por encima de lo normal, como el conector y el vigilante (que van en alta). Con la CPU al 100 % el
+    # servidor perdía su latido 2-4 s y los avisos llegaban tarde (09/12)
+    k32 = ctypes.WinDLL("kernel32")
+    k32.GetCurrentProcess.restype = ctypes.c_void_p
+    k32.SetPriorityClass(ctypes.c_void_p(k32.GetCurrentProcess()), avisos.POR_ENCIMA_DE_NORMAL)
+    avisos.NOTIFICADOR.preparar()          # PowerShell de los avisos abierto desde el principio
     bus.arrancar()
     threading.Thread(target=latido, daemon=True).start()
     threading.Thread(target=recal.periodica, daemon=True).start()      # recalibración semanal del modelo (02/12)

@@ -24,9 +24,11 @@ Uso. python src/control/servicio.py (en el contenedor gd-control)
 """
 import json
 import logging
+import queue
 import signal
 import sqlite3
 import sys
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -42,6 +44,42 @@ DEFECTO = dict(modo="automatico", estrategia="reglas", T_obj=90.0, margen=2.0, h
 ESTRATEGIAS = ("reglas", "predictivo")
 RPM_MIN, RPM_MAX, PASO_FAN, INTERVALO_FAN = 1900.0, 5400.0, 0.15, 10.0
 LIMITES_CONFIG = dict(T_obj=(70, 95), margen=(0, 10), histeresis=(1, 15), escalon=(5, 20), minimo=(60, 100), intervalo=(5, 120))
+
+
+class EscritorDB:
+    """Escribe en SQLite desde un hilo propio, para que el bucle de control y el hilo del bus no esperen nunca al disco.
+    La base está en una carpeta de Windows montada en el contenedor. Con la CPU al 100 % cada commit tardaba de 1,2 a
+    2,8 s, el latido del control se cortaba hasta 3,9 s y el vigilante restituía el 100 % con el control vivo (demo del
+    09/12). Las sentencias se aplican en el mismo orden en que se piden."""
+
+    def __init__(self, db):
+        self.db = db
+        self.cola = queue.Queue()
+        threading.Thread(target=self.bucle, name="escritor-db", daemon=True).start()
+
+    def __call__(self, sql, params=()):
+        self.cola.put((sql, params))
+
+    def bucle(self):
+        while True:
+            lote = [self.cola.get()]
+            while not self.cola.empty():               # junta lo pendiente en un solo commit
+                lote.append(self.cola.get_nowait())
+            try:
+                for sql, params in lote:
+                    self.db.execute(sql, params)
+                self.db.commit()
+            except Exception:
+                logging.exception("error al escribir en %s", DB)
+            finally:
+                for _ in lote:
+                    self.cola.task_done()
+
+    def vaciar(self, espera=5.0):
+        """Espera a que se escriba lo pendiente (al parar el servicio y en las pruebas)."""
+        fin = time.monotonic() + espera
+        while self.cola.unfinished_tasks and time.monotonic() < fin:
+            time.sleep(0.02)
 
 
 class Control:
@@ -66,6 +104,7 @@ class Control:
             # contexto de cada decisión (regla, umbrales, pico previsto), para explicarla en el cuadro de mando (25/11)
             self.db.execute("alter table cambios add column contexto text")
         self.db.commit()
+        self.registrar = EscritorDB(self.db)     # a partir de aquí solo escribe el hilo del escritor
         self.bus = gdbus.Servicio("control", "CONTROL", {
             "gd/pc1/gd/+": self.al_gd,
             "gd/pc1/tag/PC1.CPU.temperature": self.al_tag,
@@ -93,9 +132,8 @@ class Control:
             self.limite = L
 
     def al_resultado(self, tema, d):
-        self.db.execute("update cambios set ok = ?, ms = ?, respuesta = ? where id = ?",
-                        (int(bool(d.get("ok"))), d.get("ms"), d.get("motivo", ""), d.get("id")))
-        self.db.commit()
+        self.registrar("update cambios set ok = ?, ms = ?, respuesta = ? where id = ?",
+                       (int(bool(d.get("ok"))), d.get("ms"), d.get("motivo", ""), d.get("id")))
         if d.get("aplicado") is not None:
             self.limite = int(d["aplicado"])
         if not d.get("ok"):
@@ -142,11 +180,10 @@ class Control:
         ts = gdbus.ahora_iso()
         tema = "gd/pc1/sim/cmd/powerlimit" if self.src == "sim" else "gd/pc1/cmd/powerlimit"
         self.bus.publicar(tema, {"v": int(nuevo), "id": id_, "ts": ts, "motivo": motivo, "T30": T30})
-        self.db.execute("insert into cambios (ts, anterior, nuevo, motivo, T, T30, modo, id, ok, ms, respuesta, contexto) "
-                        "values (?,?,?,?,?,?,?,?,?,?,?,?)",
-                        (ts, anterior, int(nuevo), motivo, T, T30, self.cfg["modo"], id_, None, None, None,
-                         json.dumps(contexto, ensure_ascii=False) if contexto else None))
-        self.db.commit()
+        self.registrar("insert into cambios (ts, anterior, nuevo, motivo, T, T30, modo, id, ok, ms, respuesta, contexto) "
+                       "values (?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (ts, anterior, int(nuevo), motivo, T, T30, self.cfg["modo"], id_, None, None, None,
+                        json.dumps(contexto, ensure_ascii=False) if contexto else None))
         self.bus.publicar("gd/pc1/evento/control", {"ts": ts, "anterior": anterior, "nuevo": int(nuevo), "motivo": motivo,
                                                     "T": T, "T30": T30, "modo": self.cfg["modo"], "id": id_,
                                                     "actuador": "limite", "src": self.src, "contexto": contexto})
@@ -160,8 +197,7 @@ class Control:
             return
         ts = gdbus.ahora_iso()
         self.bus.publicar("gd/pc1/sim/cmd/fan", {"v": nuevo, "id": uuid.uuid4().hex[:12], "ts": ts, "motivo": motivo})
-        self.db.execute("insert into ventilador values (?,?,?,?,?,?,?)", (ts, self.fan_cmd, nuevo, motivo, T, T30, self.src))
-        self.db.commit()
+        self.registrar("insert into ventilador values (?,?,?,?,?,?,?)", (ts, self.fan_cmd, nuevo, motivo, T, T30, self.src))
         self.bus.publicar("gd/pc1/evento/control", {"ts": ts, "anterior": self.fan_cmd, "nuevo": nuevo, "motivo": motivo, "T": T, "T30": T30,
                                                     "modo": self.cfg["modo"], "actuador": "ventilador", "src": self.src})
         logging.info("ventilador virtual %s a %s, %s", self.fan_cmd, nuevo, motivo)
@@ -307,6 +343,7 @@ class Control:
         if self.limite is not None and self.limite < 100:          # parada ordenada, vuelta a fábrica
             self.ordenar(100, "parada del servicio de control", self.valor("PC1.CPU.temperature", 5), None)
             time.sleep(1.5)
+        self.registrar.vaciar()
         self.bus.cerrar()
 
 

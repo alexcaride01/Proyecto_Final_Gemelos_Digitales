@@ -59,7 +59,8 @@ services:
     volumes:
       - ./src:/app/src:ro
       - ./modelos:/app/modelos:ro
-    cpus: 0.2
+    # Techo, no consumo (usa menos del 1 %). Con 0,2 y la CPU del portátil al 100 % Docker lo frenaba (09/12)
+    cpus: 0.5
     mem_limit: 160m
 
   control:                        # UD-08, regla de control sobre el límite del procesador
@@ -74,7 +75,9 @@ services:
       - ./src:/app/src:ro
       - ./data/control:/app/data/control
     stop_grace_period: 10s
-    cpus: 0.1
+    # Techo, no consumo (usa menos del 1 %). Con 0,1 y la CPU del portátil al 100 % Docker lo frenó 403 veces en una
+    # hora y el control llegó a quedarse 14 s sin procesar el bus ni emitir latido (demo del 09/12)
+    cpus: 0.5
     mem_limit: 64m
 
   usuario:                        # UD-07 diagnóstico, UD-09 alertas y UD-10 escenarios en un solo proceso (D-19, REQ-0110)

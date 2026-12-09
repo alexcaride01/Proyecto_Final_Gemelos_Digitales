@@ -351,7 +351,7 @@
    "componente": "MOD",
    "ejecucion": "Docker Compose",
    "tecnologia": "Python, numpy y scipy, MOD-001 v1.1 (RC de tres nodos, presupuesto de turbo, ley del límite y observador de Kalman)",
-   "recursos": "0,2 CPU y 128 MB"
+   "recursos": "0,5 CPU de techo (desde el 09/12, con 0,2 Docker lo frenaba con la CPU al 100 %) y 160 MB"
   },
   {
    "id": "UD-07",
@@ -369,7 +369,7 @@
    "componente": "CTL",
    "ejecucion": "Docker Compose",
    "tecnologia": "Python, regla de control con histéresis y latido",
-   "recursos": "0,1 CPU y 48 MB"
+   "recursos": "0,5 CPU de techo (desde el 09/12, con 0,1 el control se quedó 14 s sin procesar el bus con la CPU al 100 %) y 64 MB"
   },
   {
    "id": "UD-09",

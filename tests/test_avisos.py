@@ -75,12 +75,64 @@ def test_se_pueden_desactivar(a):
     assert a.alerta({"codigo": "CTL-MINIMO", "nivel": "alarma", "texto": "x"})
 
 
+def test_otro_episodio_tras_la_vuelta_del_vigilante(a):
+    """Si el vigilante devuelve el 100 % por su cuenta, la siguiente bajada vuelve a avisar (demo del 09/12)."""
+    assert a.evento_control(orden(100, 99))
+    a.reloj_prueba.t += 5
+    a.alerta({"codigo": "VIG-RESTITUCION", "nivel": "aviso", "texto": "vuelta a fábrica"})
+    a.reloj_prueba.t += 5
+    assert a.evento_control(orden(100, 99))           # el control vuelve a bajar desde el 100 %
+    assert [t for t, _ in a.enviados].count("El gemelo limita el procesador") == 2
+
+
+def test_el_limite_no_espera_a_la_separacion_entre_avisos(a):
+    assert a.alerta({"codigo": "DIA-SERVICIO", "nivel": "aviso", "texto": "control sin latido"})
+    a.reloj_prueba.t += 2                               # menos de 20 s desde el último aviso
+    assert a.evento_control(orden(100, 99))
+    a.reloj_prueba.t += 2
+    assert a.evento_control(orden(99, 100))
+
+
+def test_no_avisa_de_si_mismo(a):
+    assert not a.alerta({"codigo": "DIA-SERVICIO", "nivel": "aviso", "servicio": "ihm", "texto": "ihm sin latido"})
+    assert a.enviados == []
+
+
+class PopenFalso:
+    def __init__(self, args, **k):
+        import io
+        self.args, self.k = args, k
+        self.stdin = io.BytesIO()
+        self.stdin.close = lambda: None
+
+    def poll(self):
+        return None
+
+
 def test_el_texto_no_va_dentro_del_codigo_de_powershell(monkeypatch):
-    """El título y el texto viajan en variables de entorno, así un mensaje del bus no puede inyectar órdenes."""
-    llamadas = []
-    monkeypatch.setattr(av.subprocess, "run", lambda args, **k: llamadas.append((args, k)))
+    """El título y el texto viajan como datos por la entrada estándar, así un mensaje del bus no puede inyectar órdenes."""
+    import base64
+    import json
+    procesos = []
+    monkeypatch.setattr(av.subprocess, "Popen", lambda args, **k: procesos.append(PopenFalso(args, **k)) or procesos[-1])
+    n = av.Notificador()
     malicioso = "'; Remove-Item C:\\ -Recurse; '"
-    av.mostrar_windows("Título", malicioso)
-    args, k = llamadas[0]
-    assert malicioso not in " ".join(args)
-    assert k["env"]["GD_AVISO_TEXTO"] == malicioso
+    assert n.mostrar("Título", malicioso)
+    assert n.mostrar("Otro", "segundo")
+    assert len(procesos) == 1                           # un solo PowerShell para todos los avisos
+    p = procesos[0]
+    codigo = base64.b64decode(p.args[p.args.index("-EncodedCommand") + 1]).decode("utf-16-le")
+    assert malicioso not in " ".join(p.args) and malicioso not in codigo
+    assert p.k["creationflags"] & av.POR_ENCIMA_DE_NORMAL
+    lineas = p.stdin.getvalue().splitlines()
+    assert json.loads(base64.b64decode(lineas[0])) == {"titulo": "Título", "texto": malicioso}
+
+
+def test_si_powershell_se_cierra_se_abre_otro(monkeypatch):
+    procesos = []
+    monkeypatch.setattr(av.subprocess, "Popen", lambda args, **k: procesos.append(PopenFalso(args, **k)) or procesos[-1])
+    n = av.Notificador()
+    n.preparar()
+    procesos[0].poll = lambda: 1                        # el PowerShell ha terminado
+    assert n.mostrar("Título", "texto")
+    assert len(procesos) == 2 and procesos[1].stdin.getvalue()

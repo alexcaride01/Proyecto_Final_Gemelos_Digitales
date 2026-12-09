@@ -144,9 +144,37 @@ def test_ignora_la_realimentacion_caducada(control):
 def test_cada_orden_queda_registrada_con_su_contexto(control):
     datos(control, T=75, T30=80, pico=89)
     control.decidir()
+    control.registrar.vaciar()
     fila = sqlite3.connect(ctl_mod.DB).execute("select anterior, nuevo, contexto from cambios").fetchone()
     ctx = json.loads(fila[2])
     assert fila[:2] == (100, 99) and ctx["regla"] == "bajar" and ctx["umbral_bajar"] == 88 and ctx["primera"] is True
+
+
+def test_la_orden_no_espera_al_disco(control):
+    """09/12. Con la CPU al 100 % el commit en la carpeta montada tardaba hasta 2,8 s y cortaba el latido del control."""
+    class Lenta:
+        def execute(self, *a):
+            time.sleep(0.5)
+
+        def commit(self):
+            time.sleep(0.5)
+
+    control.registrar = ctl_mod.EscritorDB(Lenta())
+    datos(control, T=75, T30=90)
+    t0 = time.monotonic()
+    control.decidir()
+    control.al_resultado("r", {"id": "x", "ok": True, "aplicado": 99, "ms": 50})
+    assert time.monotonic() - t0 < 0.2 and ordenes(control) == [99]
+
+
+def test_el_resultado_se_guarda_en_la_fila_de_su_orden(control):
+    datos(control, T=75, T30=90)
+    control.decidir()
+    orden = control.bus.temas(REAL)[-1]
+    control.al_resultado("r", {"id": orden["id"], "ok": True, "aplicado": 99, "ms": 57})
+    control.registrar.vaciar()
+    fila = sqlite3.connect(ctl_mod.DB).execute("select nuevo, ok, ms from cambios where id = ?", (orden["id"],)).fetchone()
+    assert fila == (99, 1, 57)
 
 
 # ---------------------------------------------------------------- estrategia predictiva (02/12)
